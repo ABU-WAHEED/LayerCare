@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | LayerCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="logo">
+        <div class="logo">
+<img src="../assets/LayerCare_logo.png" alt="LC">
+</div>
+        <span>LayerCare</span>
+    </a>
+    <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html" class="active">Me</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+    <section class="dashboard-welcome">
+        <div>
+            <span class="section-label">ACCOUNT</span>
+            <h1>Edit Profile</h1>
+            <p>Update your personal and farm information.</p>
+        </div>
+        <a href="settings.html" class="button button-secondary">← Back to Me</a>
+    </section>
+
+    <section class="dashboard-panel" style="max-width: 520px; margin: 0 auto;">
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input type="text" id="full_name" required minlength="2">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email (cannot be changed)</label>
+                <input type="email" id="email" disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="e.g. 08012345678">
+            </div>
+
+            <div class="form-group">
+                <label for="farm_name">Farm Name</label>
+                <input type="text" id="farm_name" placeholder="e.g. Muaz Poultry Farm">
+            </div>
+
+            <div id="message" style="margin: 12px 0; font-size: 14px;"></div>
+
+            <div class="form-actions">
+                <button type="submit" class="button button-primary">Save Changes</button>
+                <a href="settings.html" class="button button-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const user = await protectPage();
+    if (!user) return;
+
+    // Load current profile
+    try {
+        const res = await fetch("/api/settings/profile", {
+            credentials: "same-origin"
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+            const d = result.data;
+            document.getElementById("full_name").value = d.full_name || "";
+            document.getElementById("email").value = d.email || "";
+            document.getElementById("phone").value = d.phone || "";
+            document.getElementById("farm_name").value = d.farm_name || "";
+        }
+    } catch (err) {
+        console.error(err);
+    }
+
+    // Submit form
+    document.getElementById("profileForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const message = document.getElementById("message");
+
+        const payload = {
+            full_name: document.getElementById("full_name").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            farm_name: document.getElementById("farm_name").value.trim()
+        };
+
+        try {
+            const res = await fetch("/api/settings/profile", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify(payload)
+            });
+
+            const result = await res.json();
+
+            if (result.status === "success") {
+                message.style.color = "green";
+                message.textContent = "Profile updated successfully.";
+                setTimeout(() => window.location.href = "settings.html", 1200);
+            } else {
+                message.style.color = "red";
+                message.textContent = result.message || "Update failed.";
+            }
+        } catch (err) {
+            message.style.color = "red";
+            message.textContent = "Network error. Please try again.";
+        }
+    });
+});
+</script>
+</body>
+</html>

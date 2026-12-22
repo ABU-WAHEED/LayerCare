@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | LayerCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+
+    <style>
+        /* Small additions for the monthly overview; the main design
+           continues to use the shared LayerCare stylesheet. */
+        .monthly-overview {
+            margin: 24px 0;
+        }
+
+        .month-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .month-controls label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .month-controls input {
+            padding: 10px 12px;
+            border: 1px solid #d5dce5;
+            border-radius: 8px;
+            font: inherit;
+            background: #fff;
+            color: inherit;
+        }
+
+        .month-period {
+            color: #64748b;
+            margin: 8px 0 18px;
+        }
+
+        .monthly-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .monthly-stat {
+            padding: 18px;
+            border: 1px solid #e5eaf0;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .monthly-stat span {
+            display: block;
+            color: #64748b;
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+        }
+
+        .monthly-stat strong {
+            display: block;
+            font-size: 1.55rem;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .monthly-stat.balance {
+            background: #f7fafc;
+        }
+
+        .month-status {
+            min-height: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .month-controls {
+                align-items: flex-start;
+            }
+
+            .month-controls input {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo">
+                <img src="../assets/LayerCare_logo.png" alt="LC">
+            </div>
+            <span>LayerCare</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="disease-detection.html">Disease Detection</a>
+            <a href="flock-management.html">Flocks</a>
+            <a href="farm-records.html">Farm Records</a>
+            <a href="vaccination.html">Vaccination</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Me</a>
+        </nav>
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="dashboard-welcome">
+            <div>
+                <span class="section-label">FARM OVERVIEW</span>
+                <h1>Welcome to LayerCare</h1>
+                <p>
+                    Monitor your layer chickens and keep track of
+                    your farm activities from one place.
+                </p>
+            </div>
+
+            <a href="disease-detection.html" class="button button-primary">
+                + New Health Assessment
+            </a>
+        </section>
+
+
+        <!-- Current farm-wide figures -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Birds</span>
+                    <span class="stat-icon">🐔</span>
+                </div>
+                <h2 id="total-birds">0</h2>
+                <p>Current registered flock population</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Active Flocks</span>
+                    <span class="stat-icon">🐣</span>
+                </div>
+                <h2 id="active-flocks">0</h2>
+                <p>Flocks currently marked active</p>
+            </article>
+        </section>
+
+
+        <!-- Monthly Overview and History -->
+        <section class="dashboard-panel monthly-overview">
+            <div class="panel-heading month-controls">
+                <div>
+                    <h2>Monthly Farm Overview</h2>
+                    <p>Review farm performance for the current or a previous month.</p>
+                </div>
+
+                <div>
+                    <label for="month-selector">Choose month</label>
+                    <input
+                        type="month"
+                        id="month-selector"
+                        aria-label="Choose dashboard overview month"
+                    >
+                </div>
+            </div>
+
+            <p class="month-period" id="month-period">
+                Loading monthly period...
+            </p>
+
+            <div class="monthly-stats-grid">
+                <article class="monthly-stat">
+                    <span>Egg Production</span>
+                    <strong id="month-eggs">—</strong>
+                </article>
+
+                <article class="monthly-stat">
+                    <span>Mortality</span>
+                    <strong id="month-mortality">—</strong>
+                </article>
+
+                <article class="monthly-stat">
+                    <span>Feed Consumption</span>
+                    <strong id="month-feed">—</strong>
+                </article>
+
+                <article class="monthly-stat">
+                    <span>Sales</span>
+                    <strong id="month-sales">—</strong>
+                </article>
+
+                <article class="monthly-stat">
+                    <span>Expenses</span>
+                    <strong id="month-expenses">—</strong>
+                </article>
+
+                <article class="monthly-stat balance">
+                    <span>Recorded Balance (Sales − Expenses)</span>
+                    <strong id="month-balance">—</strong>
+                </article>
+
+                <article class="monthly-stat">
+                    <span>Health Assessments</span>
+                    <strong id="month-assessments">—</strong>
+                </article>
+            </div>
+
+            <p class="month-status" id="month-status" role="status" aria-live="polite"></p>
+        </section>
+
+
+        <!-- Main Dashboard Grid -->
+        <section class="dashboard-grid">
+
+            <!-- Quick Actions -->
+            <article class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Common farm management tasks</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <a href="disease-detection.html" class="action-item">
+                        <span class="action-icon">🩺</span>
+                        <span>
+                            <strong>Assess Disease Symptoms</strong>
+                            <small>Record symptoms and upload images</small>
+                        </span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="flock-management.html" class="action-item">
+                        <span class="action-icon">🐔</span>
+                        <span>
+                            <strong>Manage Flocks</strong>
+                            <small>Register and update your birds</small>
+                        </span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="farm-records.html" class="action-item">
+                        <span class="action-icon">📋</span>
+                        <span>
+                            <strong>Add Farm Record</strong>
+                            <small>Record eggs, feed, or mortality</small>
+                        </span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="vaccination.html" class="action-item">
+                        <span class="action-icon">💉</span>
+                        <span>
+                            <strong>Record Vaccination</strong>
+                            <small>Track flock vaccination history</small>
+                        </span>
+                        <span class="action-arrow">→</span>
+                    </a>
+                </div>
+            </article>
+
+
+            <!-- Health Monitoring -->
+            <article class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Health Monitoring</h2>
+                        <p>Important information to review</p>
+                    </div>
+                </div>
+
+                <div class="health-notice">
+                    <span class="notice-icon">🔎</span>
+                    <div>
+                        <h3>Check for unusual symptoms</h3>
+                        <p>
+                            Monitor changes in droppings, appetite,
+                            egg production, breathing, and behaviour.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="health-notice">
+                    <span class="notice-icon">💉</span>
+                    <div>
+                        <h3>Review vaccination records</h3>
+                        <p>
+                            Check your vaccination schedule and
+                            consult a veterinarian about appropriate
+                            preventive measures.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="health-notice">
+                    <span class="notice-icon">📊</span>
+                    <div>
+                        <h3>Monitor mortality</h3>
+                        <p>
+                            Record deaths promptly and seek veterinary
+                            advice if mortality increases unexpectedly.
+                        </p>
+                    </div>
+                </div>
+
+                <a href="disease-detection.html" class="text-link">
+                    Open Health Assessment →
+                </a>
+            </article>
+
+        </section>
+
+
+        <!-- Flock Overview -->
+        <section class="dashboard-panel flock-overview">
+            <div class="panel-heading">
+                <div>
+                    <h2>Flock Overview</h2>
+                    <p>A summary of registered flocks</p>
+                </div>
+
+                <a href="flock-management.html" class="text-link">
+                    Manage Flocks →
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Flock Name</th>
+                            <th>Birds</th>
+                            <th>Age</th>
+                            <th>Purpose</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="flock-table-body">
+                        <tr>
+                            <td colspan="5">Loading flocks...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="data-note">
+                Live data from the LayerCare SQLite database.
+            </p>
+        </section>
+
+
+        <!-- Recent Activities -->
+        <section class="dashboard-panel recent-activities">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Farm Activities</h2>
+                    <p>Your latest recorded farm activities</p>
+                </div>
+
+                <a href="farm-records.html" class="text-link">
+                    View All Records →
+                </a>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <span class="activity-icon">📋</span>
+                    <div class="activity-details">
+                        <strong>Loading activities...</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Reports and Settings -->
+        <section class="dashboard-bottom-grid">
+            <a href="reports.html" class="bottom-card">
+                <span class="bottom-card-icon">📈</span>
+                <div>
+                    <h3>Farm Reports</h3>
+                    <p>Review production and flock records.</p>
+                </div>
+                <span>→</span>
+            </a>
+
+            <a href="settings.html" class="bottom-card">
+                <span class="bottom-card-icon">⚙️</span>
+                <div>
+                    <h3>Farm Settings</h3>
+                    <p>Configure your farm profile.</p>
+                </div>
+                <span>→</span>
+            </a>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="../index.html" class="logo footer-logo">
+                <div class="logo">
+                    <img src="../assets/LayerCare_logo.png" alt="LC">
+                </div>
+                <span>LayerCare</span>
+            </a>
+
+            <p>
+                Supporting better layer chicken health
+                and farm record management.
+            </p>
+
+            <p class="copyright">
+                &copy; <span id="current-year">2026</span>
+                LayerCare. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const API_URL = "/api/dashboard";
+
+        const monthSelector = document.getElementById("month-selector");
+        const monthStatus = document.getElementById("month-status");
+        const monthPeriod = document.getElementById("month-period");
+
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        function formatNumber(value) {
+            return Number(value || 0).toLocaleString();
+        }
+
+        function formatCurrency(value) {
+            return "₦" + Number(value || 0).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatDate(value) {
+            if (!value) return "";
+            const parsed = new Date(value + "T00:00:00");
+            if (Number.isNaN(parsed.getTime())) return value;
+
+            return parsed.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        function formatMonth(value) {
+            const [year, month] = value.split("-").map(Number);
+            return new Date(year, month - 1, 1).toLocaleDateString("en-GB", {
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        function renderMonthlyOverview(data) {
+            const overview = data.monthly_overview || {};
+
+            monthPeriod.textContent =
+                `${formatDate(data.month_start)} – ${formatDate(data.month_end)} · ${formatMonth(data.selected_month)}`;
+
+            document.getElementById("month-eggs").textContent =
+                formatNumber(overview.eggs);
+
+            document.getElementById("month-mortality").textContent =
+                formatNumber(overview.mortality);
+
+            const feedByUnit = overview.feed_consumption_by_unit || [];
+            document.getElementById("month-feed").textContent = feedByUnit.length
+                ? feedByUnit.map(item =>
+                    `${formatNumber(item.quantity)} ${item.unit}`
+                  ).join(" · ")
+                : "0";
+
+            document.getElementById("month-sales").textContent =
+                formatCurrency(overview.sales);
+
+            document.getElementById("month-expenses").textContent =
+                formatCurrency(overview.expenses);
+
+            document.getElementById("month-balance").textContent =
+                formatCurrency(overview.recorded_balance);
+
+            document.getElementById("month-assessments").textContent =
+                overview.assessment_date_available
+                    ? formatNumber(overview.health_assessments)
+                    : "Date field unavailable";
+
+            if (!overview.assessment_date_available) {
+                monthStatus.textContent =
+                    "Monthly health assessment totals could not be calculated because the assessment table has no recognized date column.";
+            } else {
+                monthStatus.textContent = "";
+            }
+        }
+
+        async function loadDashboard(month = "") {
+            monthStatus.textContent = "Loading overview...";
+            monthSelector.disabled = true;
+
+            try {
+                const url = new URL(API_URL, window.location.origin);
+                if (month) {
+                    url.searchParams.set("month", month);
+                }
+
+                const response = await fetch(url.toString(), {
+                    headers: { "Accept": "application/json" }
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || result.status !== "success") {
+                    throw new Error(result.message || "Could not load dashboard data.");
+                }
+
+                const data = result.data || {};
+
+                // Current farm-wide figures
+                document.getElementById("total-birds").textContent =
+                    formatNumber(data.total_birds);
+
+                document.getElementById("active-flocks").textContent =
+                    formatNumber(data.active_flocks);
+
+                // Selected month and its figures
+                if (data.selected_month) {
+                    monthSelector.value = data.selected_month;
+                }
+
+                monthSelector.max = data.date
+                    ? data.date.slice(0, 7)
+                    : data.selected_month;
+
+                renderMonthlyOverview(data);
+
+                // Existing dashboard sections
+                renderFlockTable(data.flocks || []);
+                renderRecentActivities(data.recent_activities || []);
+
+            } catch (error) {
+                console.error(error);
+                monthStatus.textContent =
+                    error.message || "Unable to load dashboard information.";
+            } finally {
+                monthSelector.disabled = false;
+            }
+        }
+
+        function renderFlockTable(flocks) {
+            const tableBody = document.getElementById("flock-table-body");
+
+            if (!flocks.length) {
+                tableBody.innerHTML = `
+                    <tr><td colspan="5">No flocks registered yet.</td></tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = flocks.map(flock => {
+                const statusClass = flock.status === "Active"
+                    ? "status-normal"
+                    : "status-inactive";
+
+                return `
+                    <tr>
+                        <td>${escapeHTML(flock.name)}</td>
+                        <td>${formatNumber(flock.bird_count)}</td>
+                        <td>${escapeHTML(flock.age_weeks ?? "—")} weeks</td>
+                        <td>${escapeHTML(flock.purpose || "—")}</td>
+                        <td>
+                            <span class="status-badge ${statusClass}">
+                                ${escapeHTML(flock.status)}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function renderRecentActivities(activities) {
+            const container = document.querySelector(".activity-list");
+            if (!container) return;
+
+            if (!activities.length) {
+                container.innerHTML = `
+                    <div class="activity-item">
+                        <span class="activity-icon">📋</span>
+                        <div class="activity-details">
+                            <strong>No recent activities</strong>
+                            <p>Add farm records to see them here.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const iconMap = {
+                "Egg Production": "🥚",
+                "Feed Consumption": "🌾",
+                "Mortality": "📉",
+                "Water Consumption": "💧",
+                "Medication": "💊",
+                "Vaccination": "💉",
+                "Cleaning": "🧹",
+                "Expense": "💰",
+                "Sales": "🛒",
+                "Other": "📋"
+            };
+
+            container.innerHTML = activities.map(item => {
+                const icon = iconMap[item.activity] || "📋";
+                const quantityText = item.quantity
+                    ? `${formatNumber(item.quantity)}${item.unit ? " " + escapeHTML(item.unit) : ""}`
+                    : "";
+
+                return `
+                    <div class="activity-item">
+                        <span class="activity-icon">${icon}</span>
+                        <div class="activity-details">
+                            <strong>${escapeHTML(item.activity)}</strong>
+                            <p>${escapeHTML(item.description || quantityText)}</p>
+                        </div>
+                        <span class="activity-date">${escapeHTML(item.record_date)}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        monthSelector.addEventListener("change", () => {
+            if (monthSelector.value) {
+                loadDashboard(monthSelector.value);
+            }
+        });
+
+        // Initial request defaults to the current month on the server.
+        loadDashboard();
+    });
+    </script>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const user = await protectPage();
+            if (user) {
+                console.log("Logged in as:", user.full_name);
+            }
+        });
+    </script>
+</body>
+</html>

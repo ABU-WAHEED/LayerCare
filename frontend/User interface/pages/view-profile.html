@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information | LayerCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+    <style>
+        .info-section {
+            margin-bottom: 28px;
+        }
+        .info-section h3 {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #777;
+            font-size: 14px;
+        }
+        .info-value {
+            font-weight: 500;
+            color: #222;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="logo">
+        <div class="logo">
+<img src="../assets/LayerCare_logo.png" alt="LC">
+</div>
+        <span>LayerCare</span>
+    </a>
+    <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html" class="active">Me</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+    <section class="dashboard-welcome">
+        <div>
+            <span class="section-label">ACCOUNT</span>
+            <h1>Personal Information</h1>
+            <p>View your account and farm details.</p>
+        </div>
+        <div class="form-actions">
+            <a href="edit-profile.html" class="button button-primary">Edit</a>
+            <a href="settings.html" class="button button-secondary">← Back</a>
+        </div>
+    </section>
+
+    <section class="dashboard-panel" style="max-width: 520px; margin: 0 auto;">
+
+        <!-- User Details -->
+        <div class="info-section">
+            <h3>User Details</h3>
+            <div class="info-row">
+                <span class="info-label">Full Name</span>
+                <span class="info-value" id="full_name">—</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value" id="email">—</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Phone</span>
+                <span class="info-value" id="phone">—</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Role</span>
+                <span class="info-value" id="role">—</span>
+            </div>
+        </div>
+
+        <!-- Farm Details -->
+        <div class="info-section">
+            <h3>Farm Details</h3>
+            <div class="info-row">
+                <span class="info-label">Farm Name</span>
+                <span class="info-value" id="farm_name">—</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Member Since</span>
+                <span class="info-value" id="created_at">—</span>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const user = await protectPage();
+    if (!user) return;
+
+    try {
+        const res = await fetch("/api/settings/profile", {
+            credentials: "same-origin"
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+            const d = result.data;
+            document.getElementById("full_name").textContent = d.full_name || "—";
+            document.getElementById("email").textContent = d.email || "—";
+            document.getElementById("phone").textContent = d.phone || "—";
+            document.getElementById("role").textContent = d.role || "Farmer";
+            document.getElementById("farm_name").textContent = d.farm_name || "—";
+            document.getElementById("created_at").textContent = d.created_at 
+                ? d.created_at.split(" ")[0] 
+                : "—";
+        }
+    } catch (err) {
+        console.error(err);
+    }
+});
+</script>
+</body>
+</html>

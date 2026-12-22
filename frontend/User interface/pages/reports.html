@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="LayerCare farm reports, production analytics, financial summaries and flock health history.">
+
+    <title>Reports | LayerCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+    <link rel="stylesheet" href="../css/reports.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <a href="../index.html" class="logo">
+            <img
+                class="brand-image"
+                src="../assets/LayerCare_logo.png"
+                alt="LayerCare logo"
+            >
+            <span>LayerCare</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+
+            <a href="../index.html">Home</a>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="disease-detection.html">Disease Detection</a>
+
+            <a href="flock-management.html">Flocks</a>
+
+            <a href="farm-records.html">Farm Records</a>
+
+            <a href="vaccination.html">Vaccination</a>
+
+            <a href="reports.html" class="active">Reports</a>
+
+            <a href="settings.html">Me</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main
+        class="dashboard-container reports-page"
+        id="reportDocument"
+    >
+
+        <!-- =================================================
+             PAGE HEADING AND ACTIONS
+        ================================================== -->
+
+        <section class="dashboard-welcome report-welcome">
+
+            <div>
+
+                <span class="section-label">
+                    FARM ANALYTICS
+                </span>
+
+                <h1>Reports &amp; Analytics</h1>
+
+                <p>
+                    Review production, mortality, feed consumption,
+                    farm finances, vaccinations and flock health history.
+                </p>
+
+                <p
+                    class="report-period"
+                    id="reportPeriod"
+                >
+                    Showing all available records
+                </p>
+
+            </div>
+
+
+            <div class="form-actions report-actions">
+
+                <button
+                    type="button"
+                    class="button button-secondary"
+                    id="toggleFiltersBtn"
+                    aria-expanded="false"
+                    aria-controls="reportFilterPanel"
+                >
+                    Filter
+                </button>
+
+                <button
+                    type="button"
+                    class="button button-secondary"
+                    id="printReportBtn"
+                >
+                    Print Report
+                </button>
+
+                <button
+                    type="button"
+                    class="button button-primary"
+                    id="exportReportBtn"
+                >
+                    Export Farm Records CSV
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FILTER PANEL
+        ================================================== -->
+
+        <section
+            class="dashboard-panel report-filter-panel"
+            id="reportFilterPanel"
+            hidden
+        >
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Report Filters</h2>
+
+                    <p>
+                        Date and flock filters update all summaries
+                        and histories. Record type filters only
+                        the Farm Record History.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                id="reportFilterForm"
+                class="form-grid report-filter-grid"
+            >
+
+                <div class="form-group">
+
+                    <label for="startDate">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                        name="start_date"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="endDate">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                        name="end_date"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="flockFilter">
+                        Flock
+                    </label>
+
+                    <select
+                        id="flockFilter"
+                        name="flock_id"
+                    >
+
+                        <option value="all">
+                            All Flocks
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="activityFilter">
+                        Record Type
+                    </label>
+
+                    <select
+                        id="activityFilter"
+                        name="activity"
+                    >
+
+                        <option value="all">
+                            All Record Types
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-actions filter-actions">
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                        id="applyFiltersBtn"
+                    >
+                        Apply Filters
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-secondary"
+                        id="resetFiltersBtn"
+                    >
+                        Clear Filters
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p
+                class="filter-error"
+                id="filterError"
+                role="alert"
+                hidden
+            ></p>
+
+        </section>
+
+
+        <!-- =================================================
+             LOADING AND ERROR MESSAGES
+        ================================================== -->
+
+        <div
+            class="report-loading"
+            id="reportLoading"
+            role="status"
+        >
+            Loading report data…
+        </div>
+
+
+        <div
+            class="report-error"
+            id="reportError"
+            role="alert"
+            hidden
+        ></div>
+
+
+        <!-- =================================================
+             PRODUCTION AND FARM SUMMARY
+        ================================================== -->
+
+        <section
+            class="stats-grid report-stat-grid"
+            aria-label="Production and farm summaries"
+        >
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <p>Total Eggs</p>
+
+                        <h2 id="totalEggs">0</h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        🥚
+                    </div>
+
+                </div>
+
+                <p>Recorded egg production</p>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <p>Total Mortality</p>
+
+                        <h2 id="totalMortality">0</h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        🐔
+                    </div>
+
+                </div>
+
+                <p>Recorded bird deaths</p>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <p>Feed Consumed</p>
+
+                        <h2 id="totalFeed">—</h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        🌾
+                    </div>
+
+                </div>
+
+                <p>Displayed separately by unit</p>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <p>Total Expenses</p>
+
+                        <h2 id="totalExpenses">₦0</h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        💰
+                    </div>
+
+                </div>
+
+                <p>Recorded expense value</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             PRODUCTION AND ACTIVITY ANALYSIS
+        ================================================== -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Production &amp; Activity Analysis</h2>
+
+                    <p>
+                        Activity quantities and record frequency
+                        for the selected period.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="report-chart-grid">
+
+                <div class="report-chart-card">
+
+                    <h3>Production and Farm Activity</h3>
+
+                    <div
+                        id="activityChart"
+                        class="bar-chart"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+
+                <div class="report-chart-card">
+
+                    <h3>Financial Comparison</h3>
+
+                    <div
+                        id="financialChart"
+                        class="bar-chart"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FINANCIAL SUMMARY
+        ================================================== -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Financial Summary</h2>
+
+                    <p>
+                        Recorded sales and expenses for the
+                        selected date and flock.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid financial-stat-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Recorded Sales</p>
+
+                            <h2 id="totalSales">₦0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            📈
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Recorded Expenses</p>
+
+                            <h2 id="financialExpenses">₦0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            📉
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Recorded Balance</p>
+
+                            <h2 id="netBalance">₦0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🧮
+                        </div>
+
+                    </div>
+
+                    <p>Sales minus expenses</p>
+
+                </article>
+
+            </div>
+
+
+            <p class="data-note">
+
+                The recorded balance is based only on entered
+                sales and expenses. It is not a complete profit
+                calculation unless all relevant income and costs
+                have been recorded.
+
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             FLOCK HEALTH SUMMARY
+        ================================================== -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Flock Health Summary</h2>
+
+                    <p>
+                        Vaccination and disease assessment activity
+                        in the selected period.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid health-stat-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Vaccination Records</p>
+
+                            <h2 id="vaccinationCount">0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            💉
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Disease Assessments</p>
+
+                            <h2 id="assessmentCount">0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🩺
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Newcastle Vaccinations</p>
+
+                            <h2 id="newcastleCount">0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🐔
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Gumboro Vaccinations</p>
+
+                            <h2 id="gumboroCount">0</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🛡️
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DISEASE ASSESSMENT ANALYSIS
+        ================================================== -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Disease Assessment Analysis</h2>
+
+                    <p>
+                        Distribution of the final suspected disease
+                        recorded in the assessments below.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="diseaseChart"
+                class="bar-chart disease-chart"
+                aria-live="polite"
+            >
+
+                <p class="empty-state">
+                    No assessment data for this period.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FARM RECORD HISTORY
+        ================================================== -->
+
+        <section class="dashboard-panel report-table-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Farm Record History</h2>
+
+                    <p id="reportDescription">
+                        Farm records matching the selected filters.
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="record-count"
+                    id="recordCount"
+                >
+                    0 records
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Flock</th>
+
+                            <th>Activity</th>
+
+                            <th>Quantity</th>
+
+                            <th>Unit Amount</th>
+
+                            <th>Total Amount</th>
+
+                            <th>Description</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="reportTableBody">
+
+                        <tr>
+
+                            <td colspan="7">
+                                Loading farm records…
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="data-note">
+
+                For sales and expenses, total amount is calculated
+                as quantity multiplied by the amount per unit.
+
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             DISEASE ASSESSMENT HISTORY
+        ================================================== -->
+
+        <section
+            class="dashboard-panel report-table-panel"
+            id="assessmentHistorySection"
+        >
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Disease Assessment History</h2>
+
+                    <p>
+
+                        Previous assessments saved for the selected
+                        period and flock. Select an assessment to
+                        open its full result in the original
+                        assessment result layout.
+
+                    </p>
+
+                </div>
+
+
+                <div class="form-actions no-print">
+
+                    <span
+                        class="record-count"
+                        id="assessmentHistoryCount"
+                    >
+                        0 assessments
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="button button-secondary"
+                        id="printAssessmentHistoryBtn"
+                    >
+                        Print / Save as PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Flock</th>
+
+                            <th>Assessment Result</th>
+
+                            <th>Birds</th>
+
+                            <th>Affected</th>
+
+                            <th>Deaths</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="assessmentHistoryBody">
+
+                        <tr>
+
+                            <td colspan="7">
+                                Loading assessment history…
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="data-note">
+
+                Assessment results are screening outcomes and
+                should not be treated as laboratory-confirmed
+                diagnoses.
+
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             VACCINATION HISTORY
+        ================================================== -->
+
+        <section class="dashboard-panel report-table-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Vaccination History</h2>
+
+                    <p>
+                        Vaccination records for the selected
+                        period and flock.
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="record-count"
+                    id="vaccinationHistoryCount"
+                >
+                    0 records
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Flock</th>
+
+                            <th>Disease</th>
+
+                            <th>Vaccine</th>
+
+                            <th>Birds Vaccinated</th>
+
+                            <th>Method</th>
+
+                            <th>Batch</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="vaccinationHistoryBody">
+
+                        <tr>
+
+                            <td colspan="7">
+                                Loading vaccination history…
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer report-footer">
+
+        <div class="footer-content">
+
+            <a
+                href="../index.html"
+                class="footer-logo"
+            >
+
+                <img
+                    class="brand-image"
+                    src="../assets/LayerCare_logo.png"
+                    alt="LayerCare logo"
+                >
+
+                <span>LayerCare</span>
+
+            </a>
+
+
+            <p>
+                Helping poultry farmers organize flock health
+                and farm records.
+            </p>
+
+        </div>
+
+
+        <p class="copyright">
+
+            &copy;
+
+            <span id="currentYear"></span>
+
+            LayerCare. All rights reserved.
+
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/reports.js"></script>
+
+</body>
+</html>

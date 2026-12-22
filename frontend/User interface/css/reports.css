@@ -1,0 +1,651 @@
+/* =========================================
+   LAYERCARE REPORTS PAGE
+========================================= */
+
+:root {
+    --report-primary: #2e7d32;
+    --report-primary-dark: #1b5e20;
+    --report-primary-light: #e8f5e9;
+    --report-background: #f5f8f5;
+    --report-white: #ffffff;
+    --report-text: #263238;
+    --report-muted: #718096;
+    --report-border: #e2e8e4;
+    --report-danger: #d32f2f;
+    --report-warning: #ed9b24;
+    --report-radius: 12px;
+    --report-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-container {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+    padding: 28px 0 50px;
+    color: var(--report-text);
+}
+
+.dashboard-container h1,
+.dashboard-container h2,
+.dashboard-container h3 {
+    color: var(--report-text);
+}
+
+.dashboard-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.dashboard-container h2 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.dashboard-container p {
+    line-height: 1.6;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header,
+.report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-header p,
+.report-header p {
+    color: var(--report-muted);
+    margin: 0;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.dashboard-container button {
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.report-actions,
+.filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#toggleFiltersBtn,
+#applyFiltersBtn,
+#resetFiltersBtn,
+#printReportBtn,
+#printAssessmentHistoryBtn,
+#exportReportBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#toggleFiltersBtn,
+#applyFiltersBtn {
+    background: var(--report-primary);
+    color: white;
+}
+
+#toggleFiltersBtn:hover,
+#applyFiltersBtn:hover {
+    background: var(--report-primary-dark);
+}
+
+#resetFiltersBtn {
+    background: white;
+    color: var(--report-text);
+    border-color: var(--report-border);
+}
+
+#resetFiltersBtn:hover {
+    background: #f1f5f2;
+}
+
+#printReportBtn,
+#printAssessmentHistoryBtn {
+    background: white;
+    color: var(--report-primary);
+    border-color: var(--report-primary);
+}
+
+#printReportBtn:hover,
+#printAssessmentHistoryBtn:hover {
+    background: var(--report-primary-light);
+}
+
+#exportReportBtn {
+    background: #edf7ee;
+    color: var(--report-primary-dark);
+    border-color: #c8e6c9;
+}
+
+#exportReportBtn:hover {
+    background: #dff0e1;
+}
+
+/* =========================================
+   FILTER PANEL
+========================================= */
+
+#reportFilterPanel {
+    background: var(--report-white);
+    border: 1px solid var(--report-border);
+    border-radius: var(--report-radius);
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--report-shadow);
+}
+
+#reportFilterPanel[hidden] {
+    display: none !important;
+}
+
+#reportFilterForm {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+#reportFilterForm label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--report-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+#reportFilterForm input,
+#reportFilterForm select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--report-border);
+    border-radius: 7px;
+    background: white;
+    color: var(--report-text);
+    font: inherit;
+    outline: none;
+}
+
+#reportFilterForm input:focus,
+#reportFilterForm select:focus {
+    border-color: var(--report-primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+#filterError {
+    grid-column: 1 / -1;
+    color: var(--report-danger);
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+/* =========================================
+   REPORT SECTIONS
+========================================= */
+
+.report-section {
+    margin-bottom: 28px;
+}
+
+.report-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.report-section-header h2 {
+    margin: 0;
+}
+
+.report-card,
+.report-panel,
+.summary-card,
+.chart-card {
+    background: var(--report-white);
+    border: 1px solid var(--report-border);
+    border-radius: var(--report-radius);
+    box-shadow: var(--report-shadow);
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.summary-grid,
+.report-summary-grid,
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    padding: 18px;
+    min-width: 0;
+}
+
+.summary-card h3,
+.summary-card .card-label {
+    margin: 0 0 10px;
+    color: var(--report-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.summary-card .summary-value,
+.summary-card .card-value,
+.summary-card strong {
+    display: block;
+    color: var(--report-text);
+    font-size: 1.55rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.summary-card .card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: var(--report-primary-light);
+    color: var(--report-primary);
+}
+
+/* =========================================
+   FINANCIAL AND HEALTH SUMMARY
+========================================= */
+
+.financial-summary,
+.health-summary,
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.health-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.financial-summary > *,
+.health-summary > *,
+.report-summary > * {
+    min-width: 0;
+}
+
+#totalSales,
+#financialExpenses,
+#netBalance,
+#vaccinationCount,
+#assessmentCount,
+#newcastleCount,
+#gumboroCount {
+    font-weight: 700;
+}
+
+/* =========================================
+   CHARTS
+========================================= */
+
+.chart-grid,
+.charts-grid,
+.report-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.chart-card {
+    min-width: 0;
+    padding: 20px;
+}
+
+.chart-card h3 {
+    margin: 0 0 16px;
+    font-size: 1rem;
+}
+
+.chart-card canvas {
+    display: block;
+    width: 100% !important;
+    max-height: 300px;
+}
+
+/* =========================================
+   HISTORY TABLES
+========================================= */
+
+.table-container,
+.table-responsive,
+.report-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--report-border);
+    border-radius: var(--report-radius);
+    box-shadow: var(--report-shadow);
+}
+
+.dashboard-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    text-align: left;
+}
+
+.dashboard-container thead {
+    background: #f1f6f1;
+}
+
+.dashboard-container th {
+    padding: 13px 15px;
+    color: #425548;
+    font-size: 0.83rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--report-border);
+}
+
+.dashboard-container td {
+    padding: 13px 15px;
+    color: var(--report-text);
+    font-size: 0.88rem;
+    border-bottom: 1px solid #edf1ed;
+    vertical-align: middle;
+}
+
+.dashboard-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-container tbody tr:hover {
+    background: #f8fbf8;
+}
+
+.dashboard-container td button,
+.dashboard-container td a {
+    color: var(--report-primary);
+    font-weight: 600;
+}
+
+.dashboard-container .empty-state,
+.dashboard-container .no-records {
+    padding: 28px 16px;
+    color: var(--report-muted);
+    text-align: center;
+}
+
+/* =========================================
+   HISTORY SECTION HEADERS
+========================================= */
+
+#reportDescription,
+#recordCount,
+#assessmentHistoryCount,
+#vaccinationHistoryCount {
+    color: var(--report-muted);
+    font-size: 0.88rem;
+}
+
+.history-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   STATUS LABELS
+========================================= */
+
+.status-badge,
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--report-primary-light);
+    color: var(--report-primary-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.status-badge.warning,
+.badge.warning {
+    background: #fff4df;
+    color: #946200;
+}
+
+.status-badge.danger,
+.badge.danger {
+    background: #fdeaea;
+    color: #b3261e;
+}
+
+/* =========================================
+   LOADING AND ERROR STATES
+========================================= */
+
+#reportLoading,
+#reportError {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border-radius: 8px;
+}
+
+#reportLoading {
+    background: #edf7ee;
+    color: var(--report-primary-dark);
+}
+
+#reportError {
+    background: #fdeaea;
+    color: var(--report-danger);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   ASSESSMENT HISTORY PRINT AREA
+========================================= */
+
+#assessmentHistorySection {
+    scroll-margin-top: 20px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .summary-grid,
+    .report-summary-grid,
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .health-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #reportFilterForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        width: 94%;
+        padding-top: 20px;
+    }
+
+    .dashboard-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-container h2 {
+        font-size: 1.1rem;
+    }
+
+    .page-header,
+    .report-header {
+        align-items: flex-start;
+    }
+
+    .report-actions {
+        width: 100%;
+    }
+
+    .report-actions button {
+        flex: 1;
+    }
+
+    .summary-grid,
+    .report-summary-grid,
+    .summary-cards,
+    .financial-summary,
+    .health-summary,
+    .report-charts {
+        grid-template-columns: 1fr;
+    }
+
+    #reportFilterForm {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-actions button {
+        width: 100%;
+    }
+
+    .report-section-header {
+        align-items: flex-start;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card .summary-value,
+    .summary-card .card-value,
+    .summary-card strong {
+        font-size: 1.35rem;
+    }
+}
+
+/* =========================================
+   PRINT STYLES
+========================================= */
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .dashboard-container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    #toggleFiltersBtn,
+    #reportFilterPanel,
+    #printReportBtn,
+    #printAssessmentHistoryBtn,
+    #exportReportBtn,
+    .report-actions,
+    nav,
+    footer {
+        display: none !important;
+    }
+
+    .report-card,
+    .report-panel,
+    .summary-card,
+    .chart-card,
+    .table-container,
+    .table-responsive {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .dashboard-container table {
+        min-width: 0;
+        font-size: 10pt;
+    }
+
+    .dashboard-container th,
+    .dashboard-container td {
+        padding: 7px;
+        color: black !important;
+    }
+
+    .dashboard-container thead {
+        background: #eeeeee !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Print only Assessment History when its print action is used. */
+    body.print-assessment-history
+    #assessmentHistorySection {
+        display: block !important;
+    }
+
+    body.print-assessment-history
+    #assessmentHistorySection ~ * {
+        display: none !important;
+    }
+
+    body.print-assessment-history
+    #assessmentHistorySection table {
+        width: 100%;
+    }
+}

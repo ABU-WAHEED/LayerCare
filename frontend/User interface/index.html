@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LayerCare – Poultry Farm Management & Disease Assessment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/LayerCare_logo.png">
+    <style>
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 70%);
+            color: white;
+            padding: 90px 20px 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-media img,
+        .hero-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            max-width: 640px;
+            margin: 0 auto 30px;
+            line-height: 1.55;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .button-outline:hover {
+            background: white;
+            color: #2e7d32;
+        }
+
+        .section {
+            padding: 65px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.85rem;
+            margin-bottom: 10px;
+            color: #1b5e20;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #555;
+            max-width: 620px;
+            margin: 0 auto 42px;
+            line-height: 1.5;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 26px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #e8f5e9;
+            display: block;
+        }
+
+        .feature-body {
+            padding: 20px 18px 24px;
+            text-align: center;
+        }
+
+        .feature-body h3 {
+            margin: 0 0 8px;
+            font-size: 1.15rem;
+        }
+
+        .feature-body p {
+            margin: 0;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .benefits {
+            background: #f4f9f4;
+        }
+
+        .benefits-list {
+            max-width: 720px;
+            margin: 0 auto;
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            background: white;
+            margin-bottom: 12px;
+            padding: 16px 20px;
+            border-radius: 10px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .benefits-list .check {
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .cta-section {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            opacity: 0.92;
+            margin-bottom: 26px;
+        }
+
+        .landing-footer {
+            background: #111;
+            color: #bbb;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        .landing-footer a {
+            color: #81c784;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .tagline { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo">
+                <img src="assets/LayerCare_logo.png" alt="LC">
+            </div>
+            <span>LayerCare</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#benefits">Benefits</a>
+            <a href="pages/login.html">Login</a>
+            <a href="pages/register.html" class="button button-primary" style="padding: 8px 16px;">Register</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Optional: put a video or image here -->
+        <div class="hero-media">
+                <img src="assets/hero-farm.jpg" alt="Layer chickens on a farm">
+
+                <!-- video autoplay muted loop playsinline>
+                    <source src="assets/hero-farm.mp4" type="video/mp4">
+                </video -->
+        </div>
+
+        <div class="hero-content">
+            <h1>LayerCare</h1>
+            <p class="tagline">
+                A smart web application that helps poultry farmers manage their flocks,
+                track farm activities, and assess common poultry diseases early.
+            </p>
+            <div class="hero-buttons">
+                <a href="pages/register.html" class="button button-primary">Get Started – Register</a>
+                <a href="pages/login.html" class="button button-outline">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <h2 class="section-title">What LayerCare Offers</h2>
+        <p class="section-subtitle">
+            Practical tools designed for smallholder poultry farmers.
+        </p>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <!-- Replace src with your image -->
+                <img class="feature-img" src="assets/feature-flock.jpg" alt="Flock management">
+                <div class="feature-body">
+                    <h3>Flock Management</h3>
+                    <p>Register and manage your layer flocks with bird count, age, and status.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <img class="feature-img" src="assets/feature-records.jpg" alt="Farm records">
+                <div class="feature-body">
+                    <h3>Farm Records</h3>
+                    <p>Record egg production, feed, mortality, expenses and sales easily.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <img class="feature-img" src="assets/feature-vaccine.jpg" alt="Vaccination">
+                <div class="feature-body">
+                    <h3>Vaccination Tracking</h3>
+                    <p>Keep a clear history of vaccinations and never miss important schedules.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <img class="feature-img" src="assets/feature-disease.jpg" alt="Disease assessment">
+                <div class="feature-body">
+                    <h3>Disease Assessment</h3>
+                    <p>Screen for Newcastle Disease and Gumboro using symptoms and images.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <img class="feature-img" src="assets/feature-dashboard.jpg" alt="Dashboard">
+                <div class="feature-body">
+                    <h3>Dashboard & Reports</h3>
+                    <p>See farm summaries and generate simple production and expense reports.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <img class="feature-img" src="assets/feature-secure.jpg" alt="Secure">
+                <div class="feature-body">
+                    <h3>Secure & Private</h3>
+                    <p>Your farm data is protected. Only you can access your records.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section benefits" id="benefits">
+        <h2 class="section-title">Why Use LayerCare?</h2>
+        <p class="section-subtitle">
+            Built for real poultry farmers who need simple and useful tools.
+        </p>
+
+        <ul class="benefits-list">
+            <li>
+                <span class="check">✓</span>
+                <span>Keep all flock and farm records in one place instead of paper notebooks.</span>
+            </li>
+            <li>
+                <span class="check">✓</span>
+                <span>Get early decision support when birds show unusual symptoms.</span>
+            </li>
+            <li>
+                <span class="check">✓</span>
+                <span>Track vaccinations so important schedules are not missed.</span>
+            </li>
+            <li>
+                <span class="check">✓</span>
+                <span>Monitor egg production, feed use, mortality and expenses easily.</span>
+            </li>
+            <li>
+                <span class="check">✓</span>
+                <span>Works on ordinary computers and phones through any modern browser.</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <h2>Ready to organise your poultry farm better?</h2>
+        <p>Create a free account and start managing your flocks today.</p>
+        <a href="pages/register.html" class="button button-primary">Register Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <p>
+            LayerCare &copy; <span id="year"></span> —
+            Supporting better layer chicken health and farm record management.
+        </p>
+        <p style="margin-top: 8px;">
+            <a href="pages/login.html">Login</a> •
+            <a href="pages/register.html">Register</a>
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/auth.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        try {
+            const response = await fetch("/api/auth/me", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+    
+            if (response.ok) {
+                // 1. Update top navigation
+                let nav = document.querySelector(".nav-links") 
+                       || document.querySelector("nav") 
+                       || document.querySelector(".navbar nav");
+    
+                if (nav) {
+                    nav.innerHTML = `
+                        <a href="#features">Features</a>
+                        <a href="#benefits">Benefits</a>
+                        <a href="pages/dashboard.html">Dashboard</a>
+                        <a href="#" id="logout-btn" class="button button-primary" style="padding: 8px 16px; margin-left: 8px;">Logout</a>
+                    `;
+    
+                    document.getElementById("logout-btn").addEventListener("click", async (e) => {
+                        e.preventDefault();
+                        await fetch("/api/auth/logout", {
+                            method: "POST",
+                            credentials: "same-origin"
+                        });
+                        window.location.href = "index.html";
+                    });
+                }
+    
+                // 2. Update hero buttons
+                const heroButtons = document.querySelector(".hero-buttons");
+                if (heroButtons) {
+                    heroButtons.innerHTML = `
+                        <a href="pages/dashboard.html" class="button button-primary">
+                            Go to Dashboard
+                        </a>
+                    `;
+                }
+            }
+        } catch (error) {
+            console.error("Error:", error);
+        }
+    });
+    </script>
+    
+    
+    
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | LayerCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo">
+<img src="../assets/LayerCare_logo.png" alt="LC">
+</div>
+            <span>LayerCare</span>
+        </a>
+        <nav class="nav-links">
+            <a href="login.html">Login</a>
+            <a href="register.html" class="active">Register</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="section-label">CREATE ACCOUNT</span>
+                <h1>Register for LayerCare</h1>
+                <p>Create your free account to manage your poultry farm.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-panel" style="max-width: 520px; margin: 0 auto;">
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" required
+                           placeholder="e.g. Abdussalam Hamza">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required
+                           placeholder="e.g. you@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required
+                           minlength="6" placeholder="At least 6 characters">
+                </div>
+
+                <div class="form-group">
+                    <label for="farm_name">Farm Name</label>
+                    <input type="text" id="farm_name" name="farm_name"
+                           placeholder="e.g. Muaz Poultry Farm">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="e.g. 08012345678">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="button button-primary" style="width:100%">
+                        Create Account
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="register-message" role="status" aria-live="polite"
+               style="margin-top:16px; text-align:center;"></p>
+
+            <p style="text-align:center; margin-top:20px;">
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="../index.html" class="logo footer-logo">
+                <div class="logo">
+<img src="../assets/LayerCare_logo.png" alt="LC">
+</div>
+                <span>LayerCare</span>
+            </a>
+            <p class="copyright">
+                &copy; <span id="current-year"></span> LayerCare. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        const form = document.getElementById("register-form");
+        const message = document.getElementById("register-message");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const payload = {
+                full_name: document.getElementById("full_name").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value,
+                farm_name: document.getElementById("farm_name").value.trim() || null,
+                phone: document.getElementById("phone").value.trim() || null
+            };
+
+            message.style.color = "#16845b";
+            message.textContent = "Creating account…";
+
+            try {
+                const response = await fetch("/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Registration failed.");
+                }
+
+                message.style.color = "#16845b";
+                message.textContent = "Account created successfully! Redirecting to login…";
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+
+            } catch (error) {
+                message.style.color = "#b42318";
+                message.textContent = error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

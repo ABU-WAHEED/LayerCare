@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | LayerCare</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../index.html" class="logo">
+        <div class="logo">
+<img src="../assets/LayerCare_logo.png" alt="LC">
+</div>
+        <span>LayerCare</span>
+    </a>
+    <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html" class="active">Me</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+    <section class="dashboard-welcome">
+        <div>
+            <span class="section-label">INFORMATION</span>
+            <h1>About LayerCare</h1>
+            <p>Supporting better layer chicken health and farm record management.</p>
+        </div>
+        <a href="settings.html" class="button button-secondary">← Back to Me</a>
+    </section>
+
+    <section class="dashboard-panel" style="max-width: 600px; margin: 0 auto;">
+        <h2>What is LayerCare?</h2>
+        <p>
+            LayerCare is a web-based farm management and disease assessment system
+            designed for smallholder poultry farmers. It helps farmers manage flocks,
+            record daily activities, track vaccinations, and perform early screening
+            for Newcastle Disease and Gumboro.
+        </p>
+
+        <h3 style="margin-top: 24px;">Main Features</h3>
+        <ul>
+            <li>Flock registration and management</li>
+            <li>Farm activity and expense recording</li>
+            <li>Vaccination tracking</li>
+            <li>Hybrid disease assessment (questionnaire + image analysis)</li>
+            <li>Dashboard and reports</li>
+            <li>Secure multi-user data isolation</li>
+        </ul>
+
+        <h3 style="margin-top: 24px;">Important Notice</h3>
+        <p>
+            LayerCare is a decision-support tool only. It is <strong>not</strong> a
+            veterinary diagnosis. Always consult a qualified veterinarian for serious
+            health issues or high mortality.
+        </p>
+
+        <p style="margin-top: 30px; color: #666; font-size: 14px;">
+            &copy; 2026 LayerCare. All rights reserved.
+        </p>
+    </section>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    await protectPage();
+});
+</script>
+</body>
+</html>
