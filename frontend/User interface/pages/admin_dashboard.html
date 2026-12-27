@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | LayerCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+
+<body class="admin-dashboard-page">
+
+<div class="admin-layout" id="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+        <div class="admin-sidebar-brand">
+            <a href="admin_dashboard.html" class="admin-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                <span>LayerCare</span>
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="admin-sidebar-close"
+                    aria-label="Close navigation">
+                &times;
+            </button>
+        </div>
+
+        <div class="admin-sidebar-label">ADMINISTRATION</div>
+
+        <nav class="admin-navigation">
+
+            <a href="admin_dashboard.html" class="admin-nav-link active">
+                <span class="admin-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin_visitors.html" class="admin-nav-link">
+                <span class="admin-nav-icon">◉</span>
+                <span>Visitor Analytics</span>
+            </a>
+
+            <a href="admin_users.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+
+            <a href="admin_assessments.html" class="admin-nav-link">
+                <span class="admin-nav-icon">▤</span>
+                <span>Disease Assessments</span>
+            </a>
+
+            <a href="admin_flocks.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♧</span>
+                <span>Flock Statistics</span>
+            </a>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">✉</span>
+                <span>Feedback</span>
+            </div>
+
+            <div class="admin-nav-divider"></div>
+
+            <div class="admin-sidebar-label">SYSTEM</div>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">◷</span>
+                <span>Activity Logs</span>
+            </div>
+
+            <a href="admin_settings.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⚙</span>
+                <span>Admin Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+
+            <div class="admin-sidebar-user">
+                <div class="admin-avatar" id="sidebar-admin-avatar">A</div>
+
+                <div class="admin-sidebar-user-info">
+                    <strong id="sidebar-admin-name">Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button">
+                <span>↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="admin-sidebar-overlay"
+         id="admin-sidebar-overlay"></div>
+
+    <!-- MAIN AREA -->
+    <div class="admin-main-area">
+
+        <!-- HEADER -->
+        <header class="admin-topbar">
+
+            <div class="admin-topbar-left">
+
+                <button type="button"
+                        class="admin-menu-button"
+                        id="admin-menu-button"
+                        aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="admin-topbar-label">
+                        LAYERCARE ADMINISTRATION
+                    </span>
+                    <h2>Dashboard</h2>
+                </div>
+
+            </div>
+
+            <div class="admin-topbar-right">
+
+                <div class="admin-topbar-profile">
+                    <div class="admin-avatar" id="header-admin-avatar">A</div>
+
+                    <div class="admin-profile-info">
+                        <strong id="header-admin-name">Administrator</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <main class="admin-content">
+
+            <section class="admin-welcome-section">
+                <div>
+                    <span class="section-label">
+                        ADMINISTRATION OVERVIEW
+                    </span>
+
+                    <h1>
+                        Welcome back,
+                        <span id="welcome-admin-name">Administrator</span>!
+                    </h1>
+
+                    <p>
+                        Monitor LayerCare activities and manage
+                        the platform from one place.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="admin-refresh-button"
+                        id="admin-refresh-button">
+                    ↻ Refresh data
+                </button>
+            </section>
+
+            <!-- LOADING / ERROR MESSAGE -->
+            <div class="admin-dashboard-message"
+                 id="dashboard-message"
+                 role="status"
+                 aria-live="polite">
+                Loading dashboard statistics...
+            </div>
+
+            <!-- PLATFORM SUMMARY CARDS -->
+            <section class="admin-stats-grid"
+                     id="admin-stats-grid"
+                     aria-label="Platform statistics">
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">♙</div>
+                    <div>
+                        <span>Registered Farmers</span>
+                        <strong id="stat-registered-farmers">—</strong>
+                        <small>Farmer accounts</small>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">▤</div>
+                    <div>
+                        <span>Total Assessments</span>
+                        <strong id="stat-total-assessments">—</strong>
+                        <small>All recorded assessments</small>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">✓</div>
+                    <div>
+                        <span>Completed Assessments</span>
+                        <strong id="stat-completed-assessments">—</strong>
+                        <small>Assessments marked completed</small>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">♧</div>
+                    <div>
+                        <span>Active Flocks</span>
+                        <strong id="stat-active-flocks">—</strong>
+                        <small id="stat-total-flocks">— total flocks</small>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">!</div>
+                    <div>
+                        <span>Completed With Suspected Disease</span>
+                        <strong id="stat-with-suspected">—</strong>
+                        <small>Distinct completed assessments</small>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">○</div>
+                    <div>
+                        <span>Completed Without Suspected Disease</span>
+                        <strong id="stat-without-suspected">—</strong>
+                        <small>Distinct completed assessments</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- VISITOR SUMMARY -->
+            <section class="admin-visitor-summary-section">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Visitor Page Views</h2>
+                        <p>
+                            Aggregate page views recorded across LayerCare.
+                        </p>
+                    </div>
+
+                    <a href="admin_visitors.html">
+                        View analytics
+                    </a>
+                </div>
+
+                <div class="admin-stats-grid"
+                     id="visitor-summary-grid"
+                     aria-label="Visitor page-view summary">
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon">◉</div>
+                        <div>
+                            <span>Today</span>
+                            <strong id="visitor-today-views">—</strong>
+                            <small>Page views today</small>
+                        </div>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon">▦</div>
+                        <div>
+                            <span>This Week</span>
+                            <strong id="visitor-week-views">—</strong>
+                            <small>Monday to today</small>
+                        </div>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon">▣</div>
+                        <div>
+                            <span>This Month</span>
+                            <strong id="visitor-month-views">—</strong>
+                            <small>First day of the month to today</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p id="visitor-summary-message"
+                   class="admin-empty-state"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+            </section>
+
+            <!-- CHARTS -->
+            <section class="admin-dashboard-charts">
+
+                <article class="admin-dashboard-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Disease Distribution</h2>
+                            <p>Assessments grouped by suspected disease</p>
+                        </div>
+                    </div>
+
+                    <div id="disease-distribution-chart"
+                         class="admin-disease-chart">
+                        <p class="admin-empty-state">
+                            Loading disease distribution...
+                        </p>
+                    </div>
+                </article>
+
+                <article class="admin-dashboard-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Monthly Activity</h2>
+                            <p>Platform activity over the last six months</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-chart-legend">
+                        <span><i class="legend-registration"></i> Registrations</span>
+                        <span><i class="legend-assessment"></i> Assessments</span>
+                        <span><i class="legend-record"></i> Farm records</span>
+                    </div>
+
+                    <div id="monthly-activity-chart"
+                         class="admin-monthly-chart">
+                        <p class="admin-empty-state">
+                            Loading monthly activity...
+                        </p>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- RECENT TABLES -->
+            <section class="admin-dashboard-tables">
+
+                <article class="admin-dashboard-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Recent Registrations</h2>
+                            <p>Latest farmer accounts created</p>
+                        </div>
+
+                        <a href="admin_users.html">View all</a>
+                    </div>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Farmer</th>
+                                    <th>Farm</th>
+                                    <th>Registered</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-registrations-body">
+                                <tr>
+                                    <td colspan="3" class="admin-empty-cell">
+                                        Loading registrations...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="admin-dashboard-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Recent Assessments</h2>
+                            <p>Latest poultry disease assessments</p>
+                        </div>
+
+                        <a href="admin_assessments.html">View all</a>
+                    </div>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Farmer</th>
+                                    <th>Suspected Disease</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-assessments-body">
+                                <tr>
+                                    <td colspan="3" class="admin-empty-cell">
+                                        Loading assessments...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+            </section>
+
+        </main>
+
+        <footer class="admin-footer">
+            <p>
+                &copy; <span id="admin-current-year"></span>
+                LayerCare. All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="../js/admin_dashboard.js"></script>
+
+</body>
+</html>

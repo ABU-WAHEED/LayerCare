@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,8 +11,6 @@
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 
     <style>
-        /* Small additions for the monthly overview; the main design
-           continues to use the shared LayerCare stylesheet. */
         .monthly-overview {
             margin: 24px 0;
         }
@@ -95,346 +94,481 @@
     </style>
 </head>
 
-<body>
+<body class="farmer-app-page">
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="../index.html" class="logo">
-            <div class="logo">
-                <img src="../assets/LayerCare_logo.png" alt="LC">
-            </div>
-            <span>LayerCare</span>
-        </a>
+    <div class="farmer-layout" id="farmer-layout">
 
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="disease-detection.html">Disease Detection</a>
-            <a href="flock-management.html">Flocks</a>
-            <a href="farm-records.html">Farm Records</a>
-            <a href="vaccination.html">Vaccination</a>
-            <a href="reports.html">Reports</a>
-            <a href="settings.html">Me</a>
-        </nav>
-    </header>
+        <!-- Sidebar -->
+        <aside class="farmer-sidebar" id="farmer-sidebar">
 
+            <div class="farmer-sidebar-brand">
+                <a href="../index.html" class="farmer-brand">
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                    <span>LayerCare</span>
+                </a>
 
-    <main class="dashboard-container">
-
-        <!-- Welcome Section -->
-        <section class="dashboard-welcome">
-            <div>
-                <span class="section-label">FARM OVERVIEW</span>
-                <h1>Welcome to LayerCare</h1>
-                <p>
-                    Monitor your layer chickens and keep track of
-                    your farm activities from one place.
-                </p>
+                <button
+                    type="button"
+                    class="farmer-sidebar-close"
+                    id="farmer-sidebar-close"
+                    aria-label="Close navigation"
+                >
+                    &times;
+                </button>
             </div>
 
-            <a href="disease-detection.html" class="button button-primary">
-                + New Health Assessment
-            </a>
-        </section>
+            <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
 
+            <nav class="farmer-navigation" aria-label="Farmer navigation">
 
-        <!-- Current farm-wide figures -->
-        <section class="stats-grid">
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Total Birds</span>
-                    <span class="stat-icon">🐔</span>
-                </div>
-                <h2 id="total-birds">0</h2>
-                <p>Current registered flock population</p>
-            </article>
+                <!--a href="../index.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⌂</span>
+                    <span>Home</span>
+                </a-->
 
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Active Flocks</span>
-                    <span class="stat-icon">🐣</span>
-                </div>
-                <h2 id="active-flocks">0</h2>
-                <p>Flocks currently marked active</p>
-            </article>
-        </section>
+                <a href="dashboard.html" class="farmer-nav-link active"
+                   aria-current="page">
+                    <span class="farmer-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
 
+                <a href="disease-detection.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">✚</span>
+                    <span>Disease Detection</span>
+                </a>
 
-        <!-- Monthly Overview and History -->
-        <section class="dashboard-panel monthly-overview">
-            <div class="panel-heading month-controls">
+                <a href="flock-management.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">🐔</span>
+                    <span>Flocks</span>
+                </a>
+
+                <a href="farm-records.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▤</span>
+                    <span>Farm Records</span>
+                </a>
+
+                <a href="vaccination.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">💉</span>
+                    <span>Vaccination</span>
+                </a>
+
+                <div class="farmer-nav-divider"></div>
+
+                <a href="reports.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▥</span>
+                    <span>Reports</span>
+                </a>
+
+                <a href="settings.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⚙</span>
+                    <span>Me / Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="farmer-sidebar-footer">
+                <img
+                    src="../assets/LayerCare_logo.png"
+                    alt="LayerCare logo"
+                    class="farmer-sidebar-footer-logo"
+                >
                 <div>
-                    <h2>Monthly Farm Overview</h2>
-                    <p>Review farm performance for the current or a previous month.</p>
+                    <strong>LayerCare</strong>
+                    <span>Farm Management</span>
                 </div>
+            </div>
 
-                <div>
-                    <label for="month-selector">Choose month</label>
-                    <input
-                        type="month"
-                        id="month-selector"
-                        aria-label="Choose dashboard overview month"
+        </aside>
+
+        <!-- Mobile sidebar overlay -->
+        <button
+            type="button"
+            class="farmer-sidebar-overlay"
+            id="farmer-sidebar-overlay"
+            aria-label="Close navigation menu"
+            tabindex="-1"
+        ></button>
+
+        <!-- Main application area -->
+        <div class="farmer-main-area">
+
+            <!-- Topbar -->
+            <header class="farmer-topbar">
+
+                <div class="farmer-topbar-left">
+                    <button
+                        type="button"
+                        class="farmer-menu-button"
+                        id="farmer-menu-button"
+                        aria-label="Open navigation menu"
+                        aria-controls="farmer-sidebar"
+                        aria-expanded="false"
                     >
-                </div>
-            </div>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
 
-            <p class="month-period" id="month-period">
-                Loading monthly period...
-            </p>
-
-            <div class="monthly-stats-grid">
-                <article class="monthly-stat">
-                    <span>Egg Production</span>
-                    <strong id="month-eggs">—</strong>
-                </article>
-
-                <article class="monthly-stat">
-                    <span>Mortality</span>
-                    <strong id="month-mortality">—</strong>
-                </article>
-
-                <article class="monthly-stat">
-                    <span>Feed Consumption</span>
-                    <strong id="month-feed">—</strong>
-                </article>
-
-                <article class="monthly-stat">
-                    <span>Sales</span>
-                    <strong id="month-sales">—</strong>
-                </article>
-
-                <article class="monthly-stat">
-                    <span>Expenses</span>
-                    <strong id="month-expenses">—</strong>
-                </article>
-
-                <article class="monthly-stat balance">
-                    <span>Recorded Balance (Sales − Expenses)</span>
-                    <strong id="month-balance">—</strong>
-                </article>
-
-                <article class="monthly-stat">
-                    <span>Health Assessments</span>
-                    <strong id="month-assessments">—</strong>
-                </article>
-            </div>
-
-            <p class="month-status" id="month-status" role="status" aria-live="polite"></p>
-        </section>
-
-
-        <!-- Main Dashboard Grid -->
-        <section class="dashboard-grid">
-
-            <!-- Quick Actions -->
-            <article class="dashboard-panel">
-                <div class="panel-heading">
                     <div>
-                        <h2>Quick Actions</h2>
-                        <p>Common farm management tasks</p>
+                        <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                        <h2>Dashboard</h2>
                     </div>
                 </div>
 
-                <div class="quick-actions">
-                    <a href="disease-detection.html" class="action-item">
-                        <span class="action-icon">🩺</span>
-                        <span>
-                            <strong>Assess Disease Symptoms</strong>
-                            <small>Record symptoms and upload images</small>
-                        </span>
-                        <span class="action-arrow">→</span>
-                    </a>
+                <a href="settings.html" class="farmer-topbar-profile">
+                    <span class="farmer-profile-icon">👤</span>
+                    <span>My Account</span>
+                </a>
 
-                    <a href="flock-management.html" class="action-item">
-                        <span class="action-icon">🐔</span>
-                        <span>
-                            <strong>Manage Flocks</strong>
-                            <small>Register and update your birds</small>
-                        </span>
-                        <span class="action-arrow">→</span>
-                    </a>
+            </header>
 
-                    <a href="farm-records.html" class="action-item">
-                        <span class="action-icon">📋</span>
-                        <span>
-                            <strong>Add Farm Record</strong>
-                            <small>Record eggs, feed, or mortality</small>
-                        </span>
-                        <span class="action-arrow">→</span>
-                    </a>
+            <!-- Dashboard content -->
+            <main class="dashboard-container">
 
-                    <a href="vaccination.html" class="action-item">
-                        <span class="action-icon">💉</span>
-                        <span>
-                            <strong>Record Vaccination</strong>
-                            <small>Track flock vaccination history</small>
-                        </span>
-                        <span class="action-arrow">→</span>
-                    </a>
-                </div>
-            </article>
-
-
-            <!-- Health Monitoring -->
-            <article class="dashboard-panel">
-                <div class="panel-heading">
+                <!-- Welcome Section -->
+                <section class="dashboard-welcome">
                     <div>
-                        <h2>Health Monitoring</h2>
-                        <p>Important information to review</p>
-                    </div>
-                </div>
-
-                <div class="health-notice">
-                    <span class="notice-icon">🔎</span>
-                    <div>
-                        <h3>Check for unusual symptoms</h3>
+                        <span class="section-label">FARM OVERVIEW</span>
+                        <h1>Welcome to LayerCare</h1>
                         <p>
-                            Monitor changes in droppings, appetite,
-                            egg production, breathing, and behaviour.
+                            Monitor your layer chickens and keep track of
+                            your farm activities from one place.
                         </p>
                     </div>
-                </div>
 
-                <div class="health-notice">
-                    <span class="notice-icon">💉</span>
-                    <div>
-                        <h3>Review vaccination records</h3>
-                        <p>
-                            Check your vaccination schedule and
-                            consult a veterinarian about appropriate
-                            preventive measures.
-                        </p>
+                    <a href="disease-detection.html" class="button button-primary">
+                        + New Health Assessment
+                    </a>
+                </section>
+
+                <!-- Current farm-wide figures -->
+                <section class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Birds</span>
+                            <span class="stat-icon">🐔</span>
+                        </div>
+                        <h2 id="total-birds">0</h2>
+                        <p>Current registered flock population</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Active Flocks</span>
+                            <span class="stat-icon">🐣</span>
+                        </div>
+                        <h2 id="active-flocks">0</h2>
+                        <p>Flocks currently marked active</p>
+                    </article>
+                </section>
+
+                <!-- Monthly Overview and History -->
+                <section class="dashboard-panel monthly-overview">
+                    <div class="panel-heading month-controls">
+                        <div>
+                            <h2>Monthly Farm Overview</h2>
+                            <p>Review farm performance for the current or a previous month.</p>
+                        </div>
+
+                        <div>
+                            <label for="month-selector">Choose month</label>
+                            <input
+                                type="month"
+                                id="month-selector"
+                                aria-label="Choose dashboard overview month"
+                            >
+                        </div>
                     </div>
-                </div>
 
-                <div class="health-notice">
-                    <span class="notice-icon">📊</span>
-                    <div>
-                        <h3>Monitor mortality</h3>
-                        <p>
-                            Record deaths promptly and seek veterinary
-                            advice if mortality increases unexpectedly.
-                        </p>
+                    <p class="month-period" id="month-period">
+                        Loading monthly period...
+                    </p>
+
+                    <div class="monthly-stats-grid">
+                        <article class="monthly-stat">
+                            <span>Egg Production</span>
+                            <strong id="month-eggs">—</strong>
+                        </article>
+
+                        <article class="monthly-stat">
+                            <span>Mortality</span>
+                            <strong id="month-mortality">—</strong>
+                        </article>
+
+                        <article class="monthly-stat">
+                            <span>Feed Consumption</span>
+                            <strong id="month-feed">—</strong>
+                        </article>
+
+                        <article class="monthly-stat">
+                            <span>Sales</span>
+                            <strong id="month-sales">—</strong>
+                        </article>
+
+                        <article class="monthly-stat">
+                            <span>Expenses</span>
+                            <strong id="month-expenses">—</strong>
+                        </article>
+
+                        <article class="monthly-stat balance">
+                            <span>Recorded Balance (Sales − Expenses)</span>
+                            <strong id="month-balance">—</strong>
+                        </article>
+
+                        <article class="monthly-stat">
+                            <span>Health Assessments</span>
+                            <strong id="month-assessments">—</strong>
+                        </article>
                     </div>
-                </div>
 
-                <a href="disease-detection.html" class="text-link">
-                    Open Health Assessment →
-                </a>
-            </article>
+                    <p class="month-status" id="month-status"
+                       role="status" aria-live="polite"></p>
+                </section>
 
-        </section>
+                <!-- Main Dashboard Grid -->
+                <section class="dashboard-grid">
 
+                    <!-- Quick Actions -->
+                    <article class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Quick Actions</h2>
+                                <p>Common farm management tasks</p>
+                            </div>
+                        </div>
 
-        <!-- Flock Overview -->
-        <section class="dashboard-panel flock-overview">
-            <div class="panel-heading">
-                <div>
-                    <h2>Flock Overview</h2>
-                    <p>A summary of registered flocks</p>
-                </div>
+                        <div class="quick-actions">
+                            <a href="disease-detection.html" class="action-item">
+                                <span class="action-icon">🩺</span>
+                                <span>
+                                    <strong>Assess Disease Symptoms</strong>
+                                    <small>Record symptoms and upload images</small>
+                                </span>
+                                <span class="action-arrow">→</span>
+                            </a>
 
-                <a href="flock-management.html" class="text-link">
-                    Manage Flocks →
-                </a>
-            </div>
+                            <a href="flock-management.html" class="action-item">
+                                <span class="action-icon">🐔</span>
+                                <span>
+                                    <strong>Manage Flocks</strong>
+                                    <small>Register and update your birds</small>
+                                </span>
+                                <span class="action-arrow">→</span>
+                            </a>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Flock Name</th>
-                            <th>Birds</th>
-                            <th>Age</th>
-                            <th>Purpose</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="flock-table-body">
-                        <tr>
-                            <td colspan="5">Loading flocks...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                            <a href="farm-records.html" class="action-item">
+                                <span class="action-icon">📋</span>
+                                <span>
+                                    <strong>Add Farm Record</strong>
+                                    <small>Record eggs, feed, or mortality</small>
+                                </span>
+                                <span class="action-arrow">→</span>
+                            </a>
 
-            <p class="data-note">
-                Live data from the LayerCare SQLite database.
-            </p>
-        </section>
+                            <a href="vaccination.html" class="action-item">
+                                <span class="action-icon">💉</span>
+                                <span>
+                                    <strong>Record Vaccination</strong>
+                                    <small>Track flock vaccination history</small>
+                                </span>
+                                <span class="action-arrow">→</span>
+                            </a>
+                        </div>
+                    </article>
 
+                    <!-- Health Monitoring -->
+                    <article class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Health Monitoring</h2>
+                                <p>Important information to review</p>
+                            </div>
+                        </div>
 
-        <!-- Recent Activities -->
-        <section class="dashboard-panel recent-activities">
-            <div class="panel-heading">
-                <div>
-                    <h2>Recent Farm Activities</h2>
-                    <p>Your latest recorded farm activities</p>
-                </div>
+                        <div class="health-notice">
+                            <span class="notice-icon">🔎</span>
+                            <div>
+                                <h3>Check for unusual symptoms</h3>
+                                <p>
+                                    Monitor changes in droppings, appetite,
+                                    egg production, breathing, and behaviour.
+                                </p>
+                            </div>
+                        </div>
 
-                <a href="farm-records.html" class="text-link">
-                    View All Records →
-                </a>
-            </div>
+                        <div class="health-notice">
+                            <span class="notice-icon">💉</span>
+                            <div>
+                                <h3>Review vaccination records</h3>
+                                <p>
+                                    Check your vaccination schedule and
+                                    consult a veterinarian about appropriate
+                                    preventive measures.
+                                </p>
+                            </div>
+                        </div>
 
-            <div class="activity-list">
-                <div class="activity-item">
-                    <span class="activity-icon">📋</span>
-                    <div class="activity-details">
-                        <strong>Loading activities...</strong>
+                        <div class="health-notice">
+                            <span class="notice-icon">📊</span>
+                            <div>
+                                <h3>Monitor mortality</h3>
+                                <p>
+                                    Record deaths promptly and seek veterinary
+                                    advice if mortality increases unexpectedly.
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="disease-detection.html" class="text-link">
+                            Open Health Assessment →
+                        </a>
+                    </article>
+
+                </section>
+
+                <!-- Flock Overview -->
+                <section class="dashboard-panel flock-overview">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Flock Overview</h2>
+                            <p>A summary of registered flocks</p>
+                        </div>
+
+                        <a href="flock-management.html" class="text-link">
+                            Manage Flocks →
+                        </a>
                     </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Flock Name</th>
+                                    <th>Birds</th>
+                                    <th>Age</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="flock-table-body">
+                                <tr>
+                                    <td colspan="5">Loading flocks...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="data-note">
+                        Live data from the LayerCare SQLite database.
+                    </p>
+                </section>
+
+                <!-- Recent Activities -->
+                <section class="dashboard-panel recent-activities">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Farm Activities</h2>
+                            <p>Your latest recorded farm activities</p>
+                        </div>
+
+                        <a href="farm-records.html" class="text-link">
+                            View All Records →
+                        </a>
+                    </div>
+
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">📋</span>
+                            <div class="activity-details">
+                                <strong>Loading activities...</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports and Settings -->
+                <section class="dashboard-bottom-grid">
+                    <a href="reports.html" class="bottom-card">
+                        <span class="bottom-card-icon">📈</span>
+                        <div>
+                            <h3>Farm Reports</h3>
+                            <p>Review production and flock records.</p>
+                        </div>
+                        <span>→</span>
+                    </a>
+
+                    <a href="settings.html" class="bottom-card">
+                        <span class="bottom-card-icon">⚙️</span>
+                        <div>
+                            <h3>Farm Settings</h3>
+                            <p>Configure your farm profile.</p>
+                        </div>
+                        <span>→</span>
+                    </a>
+                </section>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <a href="../index.html" class="logo footer-logo">
+                        <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                        <span>LayerCare</span>
+                    </a>
+
+                    <p>
+                        Supporting better layer chicken health
+                        and farm record management.
+                    </p>
+
+                    <p class="copyright">
+                        &copy; <span id="current-year">2026</span>
+                        LayerCare. All rights reserved.
+                    </p>
                 </div>
-            </div>
-        </section>
+            </footer>
 
-
-        <!-- Reports and Settings -->
-        <section class="dashboard-bottom-grid">
-            <a href="reports.html" class="bottom-card">
-                <span class="bottom-card-icon">📈</span>
-                <div>
-                    <h3>Farm Reports</h3>
-                    <p>Review production and flock records.</p>
-                </div>
-                <span>→</span>
-            </a>
-
-            <a href="settings.html" class="bottom-card">
-                <span class="bottom-card-icon">⚙️</span>
-                <div>
-                    <h3>Farm Settings</h3>
-                    <p>Configure your farm profile.</p>
-                </div>
-                <span>→</span>
-            </a>
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <a href="../index.html" class="logo footer-logo">
-                <div class="logo">
-                    <img src="../assets/LayerCare_logo.png" alt="LC">
-                </div>
-                <span>LayerCare</span>
-            </a>
-
-            <p>
-                Supporting better layer chicken health
-                and farm record management.
-            </p>
-
-            <p class="copyright">
-                &copy; <span id="current-year">2026</span>
-                LayerCare. All rights reserved.
-            </p>
         </div>
-    </footer>
+    </div>
 
+    <!-- Sidebar interaction -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const layout = document.getElementById("farmer-layout");
+        const menuButton = document.getElementById("farmer-menu-button");
+        const closeButton = document.getElementById("farmer-sidebar-close");
+        const overlay = document.getElementById("farmer-sidebar-overlay");
 
+        function openSidebar() {
+            layout.classList.add("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "true");
+            closeButton.focus();
+        }
+
+        function closeSidebar() {
+            layout.classList.remove("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        menuButton.addEventListener("click", openSidebar);
+        closeButton.addEventListener("click", closeSidebar);
+        overlay.addEventListener("click", closeSidebar);
+
+        document.querySelectorAll(".farmer-nav-link").forEach(link => {
+            link.addEventListener("click", closeSidebar);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && layout.classList.contains("sidebar-open")) {
+                closeSidebar();
+                menuButton.focus();
+            }
+        });
+    });
+    </script>
+
+    <!-- Existing dashboard data functionality -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
         const API_URL = "/api/dashboard";
@@ -550,14 +684,12 @@
 
                 const data = result.data || {};
 
-                // Current farm-wide figures
                 document.getElementById("total-birds").textContent =
                     formatNumber(data.total_birds);
 
                 document.getElementById("active-flocks").textContent =
                     formatNumber(data.active_flocks);
 
-                // Selected month and its figures
                 if (data.selected_month) {
                     monthSelector.value = data.selected_month;
                 }
@@ -568,7 +700,6 @@
 
                 renderMonthlyOverview(data);
 
-                // Existing dashboard sections
                 renderFlockTable(data.flocks || []);
                 renderRecentActivities(data.recent_activities || []);
 
@@ -667,7 +798,6 @@
             }
         });
 
-        // Initial request defaults to the current month on the server.
         loadDashboard();
     });
     </script>
@@ -681,5 +811,6 @@
             }
         });
     </script>
+
 </body>
 </html>

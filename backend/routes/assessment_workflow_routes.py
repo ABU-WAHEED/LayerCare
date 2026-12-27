@@ -383,16 +383,18 @@ def create_workflow_assessment():
                     """
                     SELECT id
                     FROM flocks
-                    WHERE id = ? AND user_id = ?
+                    WHERE id = ?
+                      AND user_id = ?
+                      AND LOWER(TRIM(status)) = 'active'
                     """,
                     (flock_id, user_id),
                 ).fetchone()
 
                 if flock is None:
                     raise AssessmentWorkflowError(
-                        "The selected flock was not found for this user."
+                        "The selected flock is unavailable. "
+                        "Please select an active flock."
                     )
-
             cursor = connection.execute(
                 """
                 INSERT INTO disease_assessments (

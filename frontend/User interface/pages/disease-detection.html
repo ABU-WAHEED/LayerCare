@@ -2,850 +2,1341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preliminary Disease Assessment | LayerCare</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
+    <title>Preliminary Disease Assessment | LayerCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+
+    <style>
+
+        .progress-step {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            background: #e8ecef;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .progress-step.active {
+            background: var(--primary-light, #e2f4ec);
+            color: #16845b;
+            border: 1px solid #16845b;
+        }
+
+        .assessment-message {
+            display: none;
+            padding: 14px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .assessment-message.error {
+            display: block;
+            background: #fde8e6;
+            color: #9b2c2c;
+        }
+
+        .assessment-message.success {
+            display: block;
+            background: #e2f4ec;
+            color: #166534;
+        }
+
+        .form-help {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .image-preview {
+            min-height: 100px;
+            padding: 12px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .upload-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .upload-actions button {
+            cursor: pointer;
+        }
+
+        .form-section {
+            margin-bottom: 22px;
+        }
+
+        .dynamic-options {
+            display: grid;
+            gap: 9px;
+        }
+
+        .dynamic-option {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .dynamic-option input {
+            width: auto;
+        }
+
+        .required-note {
+            color: #b45309;
+            font-size: 13px;
+        }
+
+        .button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        
+.assessment-progress {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.progress-step {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    border-radius: 8px;
+    background: #e8ecef;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.progress-step.active {
+    background: var(--primary-light, #e2f4ec);
+    color: #16845b;
+    border: 1px solid #16845b;
+}
+
+@media (max-width: 600px) {
     .assessment-progress {
-      display: flex;
-      gap: 12px;
-      margin: 20px 0;
+        flex-direction: row;
+        gap: 6px;
     }
 
     .progress-step {
-      flex: 1;
-      padding: 12px;
-      border-radius: 8px;
-      background: #e8ecef;
-      text-align: center;
-      font-weight: 600;
-      font-size: 14px;
+        padding: 10px 4px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
     }
+}
 
-    .progress-step.active {
-      background: var(--primary-light, #e2f4ec);
-      color: #16845b;
-      border: 1px solid #16845b;
-    }
-
-    .assessment-message {
-      display: none;
-      padding: 14px;
-      margin: 15px 0;
-      border-radius: 8px;
-    }
-
-    .assessment-message.error {
-      display: block;
-      background: #fde8e6;
-      color: #9b2c2c;
-    }
-
-    .assessment-message.success {
-      display: block;
-      background: #e2f4ec;
-      color: #166534;
-    }
-
-    .form-help {
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    .image-preview {
-      min-height: 100px;
-      padding: 12px;
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      color: #64748b;
-      margin-top: 10px;
-    }
-
-    .image-preview img {
-      max-width: 100%;
-      max-height: 260px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .upload-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .upload-actions button {
-      cursor: pointer;
-    }
-
-    .form-section {
-      margin-bottom: 22px;
-    }
-
-    .dynamic-options {
-      display: grid;
-      gap: 9px;
-    }
-
-    .dynamic-option {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-    }
-
-    .dynamic-option input {
-      width: auto;
-    }
-
-    .required-note {
-      color: #b45309;
-      font-size: 13px;
-    }
-
-    .button:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 600px) {
-      .assessment-progress {
-        flex-direction: column;
-      }
-    }
-  </style>
+    </style>
 </head>
 
-<body>
+<body class="farmer-dashboard-page">
 
-<header class="navbar">
-  <a href="../index.html" class="logo">
-    <div class="logo">
-      <img src="../assets/LayerCare_logo.png" alt="LayerCare">
-    </div>
-    <span>LayerCare</span>
-  </a>
+<div class="farmer-layout" id="farmer-layout">
 
-  <nav class="nav-links">
-    <a href="../index.html">Home</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="disease-detection.html" class="active">Disease Detection</a>
-    <a href="flock-management.html">Flocks</a>
-    <a href="farm-records.html">Farm Records</a>
-    <a href="vaccination.html">Vaccination</a>
-    <a href="reports.html">Reports</a>
-    <a href="settings.html">Me</a>
-  </nav>
-</header>
+    <!-- =====================================================
+         FARMER SIDEBAR
+    ====================================================== -->
 
-<main class="dashboard-container">
+    <aside class="farmer-sidebar" id="farmer-sidebar">
 
-  <section class="dashboard-welcome">
-    <div>
-      <span class="section-label">FLOCK HEALTH</span>
-      <h1>Preliminary Disease Assessment</h1>
-      <p>
-        Provide basic information about the affected chickens and upload
-        a clear photograph of their fresh droppings.
-      </p>
-    </div>
-
-    <a href="dashboard.html" class="button button-secondary">
-      ← Back to Dashboard
-    </a>
-  </section>
-
-  <section class="assessment-progress">
-    <div class="progress-step active">1. Preliminary Assessment</div>
-    <div class="progress-step">2. Follow-up Questions</div>
-    <div class="progress-step">3. Assessment Results</div>
-  </section>
-
-  <section class="assessment-notice">
-    <strong>Important health notice</strong>
-    <p>
-      This assessment supports preliminary disease evaluation and does not
-      confirm a diagnosis. Contact a qualified veterinarian promptly if
-      chickens are dying unexpectedly or showing severe symptoms.
-    </p>
-  </section>
-
-  <section class="dashboard-panel">
-
-    <div class="panel-heading">
-      <div>
-        <h2>Flock Health Information</h2>
-        <p>Complete the required information to begin your assessment.</p>
-      </div>
-    </div>
-
-    <div
-      id="assessment-message"
-      class="assessment-message"
-      role="alert"
-      aria-live="polite">
-    </div>
-
-    <form id="assessment-form">
-
-      <fieldset class="form-section">
-        <legend>Flock Size & Impact</legend>
-        <p class="form-help">
-          These figures provide basic context for the assessment.
-        </p>
-
-        <!-- Flock Selection -->
-        <div class="form-group">
-          <label for="flock-id">Select Flock *</label>
-
-          <select id="flock-id" required>
-            <option value="">Loading registered flocks...</option>
-          </select>
-        </div>
-
-        <div class="form-grid">
-
-          <div class="form-group">
-            <label for="total-birds">Total birds in flock *</label>
-            <input
-              type="number"
-              id="total-birds"
-              min="1"
-              step="1"
-              required
-              placeholder="e.g. 500">
-          </div>
-
-          <div class="form-group">
-            <label for="affected-birds">Number of affected birds</label>
-            <input
-              type="number"
-              id="affected-birds"
-              min="0"
-              step="1"
-              value="0"
-              required>
-          </div>
-
-          <div class="form-group">
-            <label for="dead-birds">Number of deaths</label>
-            <input
-              type="number"
-              id="dead-birds"
-              min="0"
-              step="1"
-              value="0"
-              required>
-          </div>
-
-        </div>
-      </fieldset>
-
-      <fieldset class="form-section">
-        <legend>Preliminary Questions</legend>
-        <p class="form-help">
-          Answer based on the chickens currently showing signs of illness.
-        </p>
-
-        <div class="form-group">
-          <label for="bird-age-group">
-            1. How old are the chickens showing signs of illness? *
-          </label>
-
-          <p class="form-help">
-            If your flock contains different age groups, assess each age
-            group separately.
-          </p>
-
-          <select id="bird-age-group" required>
-            <option value="">Select age group</option>
-            <option value="1_to_2_weeks">1–2 weeks</option>
-            <option value="3_to_6_weeks">3–6 weeks</option>
-            <option value="7_to_8_weeks">7–8 weeks</option>
-            <option value="9_to_14_weeks">9–14 weeks</option>
-            <option value="15_to_20_weeks">15–20 weeks</option>
-            <option value="above_20_weeks">Above 20 weeks</option>
-            <option value="unknown">Not sure</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="vaccination-status">
-            2. Have the chickens received any vaccinations? *
-          </label>
-
-          <select id="vaccination-status" required>
-            <option value="">Select vaccination status</option>
-            <option value="fully_vaccinated">Yes, fully vaccinated</option>
-            <option value="partially_vaccinated">Yes, partially vaccinated</option>
-            <option value="not_vaccinated">No vaccination</option>
-            <option value="unknown">I don't know</option>
-          </select>
-        </div>
-
-        <div class="form-group" id="vaccines-group">
-          <label>3. Which vaccines have the chickens received?</label>
-          <p class="form-help">Select all that apply.</p>
-
-          <div class="dynamic-options" id="vaccines-options">
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="newcastle">
-              Newcastle Disease vaccine
-            </label>
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="gumboro">
-              Gumboro vaccine
-            </label>
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="salmonellosis">
-              Salmonellosis vaccine
-            </label>
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="fowl_cholera">
-              Fowl Cholera vaccine
-            </label>
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="coccidiosis">
-              Coccidiosis vaccine
-            </label>
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="other">
-              Other vaccine
-            </label>
-
-            <label class="dynamic-option">
-              <input type="checkbox" name="vaccines" value="unknown">
-              I don't know
-            </label>
-
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="last-vaccination-date">
-            4. When did they receive their most recent vaccination?
-          </label>
-
-          <input type="date" id="last-vaccination-date">
-
-          <p class="form-help">
-            Leave blank if they have not been vaccinated or you do not
-            know the date.
-          </p>
-        </div>
-
-      </fieldset>
-
-      <fieldset class="form-section">
-        <legend>Droppings Photograph</legend>
-
-        <p class="form-help">
-          Upload a clear photograph of fresh chicken droppings. Take the
-          photograph in a well-lit area and ensure the droppings are visible.
-          Avoid taking the photograph from too far away.
-        </p>
-
-        <div class="form-group">
-
-          <label for="droppings-image">
-            5. Upload droppings photograph *
-          </label>
-
-          <input
-            type="file"
-            id="droppings-image"
-            accept="image/jpeg,image/png,image/webp"
-            capture="environment"
-            required>
-
-          <div class="upload-actions">
+        <div class="farmer-sidebar-brand">
+            <a href="../index.html" class="farmer-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                <span>LayerCare</span>
+            </a>
 
             <button
-              type="button"
-              class="button button-secondary"
-              id="choose-image-button">
-              Choose photograph
+                type="button"
+                class="farmer-sidebar-close"
+                id="farmer-sidebar-close"
+                aria-label="Close navigation"
+            >
+                &times;
             </button>
-
-            <button
-              type="button"
-              class="button button-secondary"
-              id="replace-image-button"
-              hidden>
-              Replace photograph
-            </button>
-
-          </div>
-
-          <div id="droppings-preview" class="image-preview">
-            Your selected droppings photograph will appear here.
-          </div>
-
-          <p class="form-help">
-            Accepted formats: JPG, PNG or WEBP. Maximum size: 10 MB.
-          </p>
-
         </div>
-      </fieldset>
 
-      <div class="form-actions">
+        <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
 
-        <button
-          type="reset"
-          class="button button-secondary"
-          id="reset-button">
-          Clear Form
-        </button>
+        <nav class="farmer-navigation" aria-label="Farmer navigation">
 
-        <button
-          type="submit"
-          class="button button-primary"
-          id="submit-button">
-          Continue to Follow-up Questions →
-        </button>
+            <a href="dashboard.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
 
-      </div>
+            <a
+                href="disease-detection.html"
+                class="farmer-nav-link active"
+                aria-current="page"
+            >
+                <span class="farmer-nav-icon">✚</span>
+                <span>Disease Detection</span>
+            </a>
 
-    </form>
-  </section>
-</main>
+            <a href="flock-management.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">🐔</span>
+                <span>Flocks</span>
+            </a>
 
-<footer class="footer">
-  <div class="footer-content">
+            <a href="farm-records.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▤</span>
+                <span>Farm Records</span>
+            </a>
 
-    <a href="../index.html" class="logo footer-logo">
-      <div class="logo">
-        <img src="../assets/LayerCare_logo.png" alt="LayerCare">
-      </div>
-      <span>LayerCare</span>
-    </a>
+            <a href="vaccination.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">💉</span>
+                <span>Vaccination</span>
+            </a>
 
-    <p>
-      Supporting better layer chicken health and farm record management.
-    </p>
+            <div class="farmer-nav-divider"></div>
 
-    <p class="copyright">
-      &copy; <span id="current-year">2026</span>
-      LayerCare. All rights reserved.
-    </p>
+            <a href="reports.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
 
-  </div>
-</footer>
+            <a href="settings.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⚙</span>
+                <span>Me / Settings</span>
+            </a>
 
-<script src="../js/auth.js"></script>
+        </nav>
+
+        <!-- Sidebar footer using the actual LayerCare logo -->
+        <div class="farmer-sidebar-footer">
+            <img
+                src="../assets/LayerCare_logo.png"
+                alt="LayerCare logo"
+                class="farmer-sidebar-footer-logo"
+            >
+
+            <div>
+                <strong>LayerCare</strong>
+                <span>Farm Management</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- =====================================================
+         SIDEBAR OVERLAY
+    ====================================================== -->
+
+    <button
+        type="button"
+        class="farmer-sidebar-overlay"
+        id="farmer-sidebar-overlay"
+        aria-label="Close navigation menu"
+        tabindex="-1"
+    ></button>
+
+    <!-- =====================================================
+         MAIN AREA
+    ====================================================== -->
+
+    <div class="farmer-main-area">
+
+        <!-- TOPBAR -->
+
+        <header class="farmer-topbar">
+
+            <div class="farmer-topbar-left">
+
+                <button
+                    type="button"
+                    class="farmer-menu-button"
+                    id="farmer-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-controls="farmer-sidebar"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                    <h2>Disease Detection</h2>
+                </div>
+
+            </div>
+
+            <a href="settings.html" class="farmer-topbar-profile">
+                <span class="farmer-profile-icon">👤</span>
+                <span>My Account</span>
+            </a>
+
+        </header>
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <main class="dashboard-container">
+
+            <section class="dashboard-welcome">
+                <div>
+                    <span class="section-label">FLOCK HEALTH</span>
+
+                    <h1>Preliminary Disease Assessment</h1>
+
+                    <p>
+                        Provide basic information about the affected chickens
+                        and upload a clear photograph of their fresh droppings.
+                    </p>
+                </div>
+
+            </section>
+
+            <section class="assessment-progress">
+                <div class="progress-step active">
+                    1. Preliminary Assessment
+                </div>
+
+                <div class="progress-step">
+                    2. Follow-up Questions
+                </div>
+
+                <div class="progress-step">
+                    3. Assessment Results
+                </div>
+            </section>
+
+            <section class="assessment-notice">
+                <strong>Important health notice</strong>
+
+                <p>
+                    This assessment supports preliminary disease evaluation
+                    and does not confirm a diagnosis. Contact a qualified
+                    veterinarian promptly if chickens are dying unexpectedly
+                    or showing severe symptoms.
+                </p>
+            </section>
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Flock Health Information</h2>
+                        <p>
+                            Complete the required information to begin your
+                            assessment.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    id="assessment-message"
+                    class="assessment-message"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+                <form id="assessment-form">
+
+                    <!-- FLOCK SIZE AND IMPACT -->
+
+                    <fieldset class="form-section">
+
+                        <legend>Flock Size &amp; Impact</legend>
+
+                        <p class="form-help">
+                            These figures provide basic context for the
+                            assessment.
+                        </p>
+
+                        <div class="form-group">
+                            <label for="flock-id">Select Flock *</label>
+
+                            <select id="flock-id" required>
+                                <option value="">
+                                    Loading registered flocks...
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="total-birds">
+                                    Total birds in flock *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="total-birds"
+                                    min="1"
+                                    step="1"
+                                    required
+                                    placeholder="e.g. 500"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="affected-birds">
+                                    Number of affected birds
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="affected-birds"
+                                    min="0"
+                                    step="1"
+                                    value="0"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dead-birds">
+                                    Number of deaths
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="dead-birds"
+                                    min="0"
+                                    step="1"
+                                    value="0"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- PRELIMINARY QUESTIONS -->
+
+                    <fieldset class="form-section">
+
+                        <legend>Preliminary Questions</legend>
+
+                        <p class="form-help">
+                            Answer based on the chickens currently showing
+                            signs of illness.
+                        </p>
+
+                        <div class="form-group">
+
+                            <label for="bird-age-group">
+                                1. How old are the chickens showing signs
+                                of illness? *
+                            </label>
+
+                            <p class="form-help">
+                                If your flock contains different age groups,
+                                assess each age group separately.
+                            </p>
+
+                            <select id="bird-age-group" required>
+                                <option value="">Select age group</option>
+                                <option value="1_to_2_weeks">1–2 weeks</option>
+                                <option value="3_to_6_weeks">3–6 weeks</option>
+                                <option value="7_to_8_weeks">7–8 weeks</option>
+                                <option value="9_to_14_weeks">9–14 weeks</option>
+                                <option value="15_to_20_weeks">15–20 weeks</option>
+                                <option value="above_20_weeks">Above 20 weeks</option>
+                                <option value="unknown">Not sure</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="vaccination-status">
+                                2. Have the chickens received any vaccinations? *
+                            </label>
+
+                            <select id="vaccination-status" required>
+                                <option value="">Select vaccination status</option>
+                                <option value="fully_vaccinated">
+                                    Yes, fully vaccinated
+                                </option>
+                                <option value="partially_vaccinated">
+                                    Yes, partially vaccinated
+                                </option>
+                                <option value="not_vaccinated">
+                                    No vaccination
+                                </option>
+                                <option value="unknown">I don't know</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group" id="vaccines-group">
+
+                            <label>
+                                3. Which vaccines have the chickens received?
+                            </label>
+
+                            <p class="form-help">Select all that apply.</p>
+
+                            <div class="dynamic-options" id="vaccines-options">
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="newcastle"
+                                    >
+                                    Newcastle Disease vaccine
+                                </label>
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="gumboro"
+                                    >
+                                    Gumboro vaccine
+                                </label>
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="salmonellosis"
+                                    >
+                                    Salmonellosis vaccine
+                                </label>
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="fowl_cholera"
+                                    >
+                                    Fowl Cholera vaccine
+                                </label>
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="coccidiosis"
+                                    >
+                                    Coccidiosis vaccine
+                                </label>
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="other"
+                                    >
+                                    Other vaccine
+                                </label>
+
+                                <label class="dynamic-option">
+                                    <input
+                                        type="checkbox"
+                                        name="vaccines"
+                                        value="unknown"
+                                    >
+                                    I don't know
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="last-vaccination-date">
+                                4. When did they receive their most recent
+                                vaccination?
+                            </label>
+
+                            <input
+                                type="date"
+                                id="last-vaccination-date"
+                            >
+
+                            <p class="form-help">
+                                Leave blank if they have not been vaccinated
+                                or you do not know the date.
+                            </p>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- DROPPINGS PHOTOGRAPH -->
+
+                    <fieldset class="form-section">
+
+                        <legend>Droppings Photograph</legend>
+
+                        <p class="form-help">
+                            Upload a clear photograph of fresh chicken
+                            droppings. Take the photograph in a well-lit
+                            area and ensure the droppings are visible.
+                            Avoid taking the photograph from too far away.
+                        </p>
+
+                        <div class="form-group">
+
+                            <label for="droppings-image">
+                                5. Upload droppings photograph *
+                            </label>
+
+                            <input
+                                type="file"
+                                id="droppings-image"
+                                accept="image/jpeg,image/png,image/webp"
+                                capture="environment"
+                                required
+                            >
+
+                            <div class="upload-actions">
+
+                                <button
+                                    type="button"
+                                    class="button button-secondary"
+                                    id="choose-image-button"
+                                >
+                                    Choose photograph
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="button button-secondary"
+                                    id="replace-image-button"
+                                    hidden
+                                >
+                                    Replace photograph
+                                </button>
+
+                            </div>
+
+                            <div
+                                id="droppings-preview"
+                                class="image-preview"
+                            >
+                                Your selected droppings photograph will
+                                appear here.
+                            </div>
+
+                            <p class="form-help">
+                                Accepted formats: JPG, PNG or WEBP.
+                                Maximum size: 10 MB.
+                            </p>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="button button-secondary"
+                            id="reset-button"
+                        >
+                            Clear Form
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                            id="submit-button"
+                        >
+                            Continue to Follow-up Questions →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <a href="../index.html" class="logo footer-logo">
+                    <img
+                        src="../assets/LayerCare_logo.png"
+                        alt="LayerCare logo"
+                    >
+                    <span>LayerCare</span>
+                </a>
+
+                <p>
+                    Supporting better layer chicken health
+                    and farm record management.
+                </p>
+
+                <p class="copyright">
+                    &copy; <span id="current-year">2026</span>
+                    LayerCare. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     SIDEBAR INTERACTIONS
+========================================================== -->
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const API_BASE = "/api/assess/workflow";
+    const layout = document.getElementById("farmer-layout");
+    const menuButton = document.getElementById("farmer-menu-button");
+    const closeButton = document.getElementById("farmer-sidebar-close");
+    const overlay = document.getElementById("farmer-sidebar-overlay");
 
-  const form = document.getElementById("assessment-form");
-  const messageBox = document.getElementById("assessment-message");
-  const submitButton = document.getElementById("submit-button");
-  const imageInput = document.getElementById("droppings-image");
-  const preview = document.getElementById("droppings-preview");
-  const chooseImageButton = document.getElementById("choose-image-button");
-  const replaceImageButton = document.getElementById("replace-image-button");
-  const vaccinationStatus = document.getElementById("vaccination-status");
-  const vaccinationDate = document.getElementById("last-vaccination-date");
-  const vaccinesGroup = document.getElementById("vaccines-group");
-
-  // Flock selection
-  const flockSelect = document.getElementById("flock-id");
-
-  const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
-  const ALLOWED_IMAGE_TYPES = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
-  let selectedImage = null;
-
-  document.getElementById("current-year").textContent =
-    new Date().getFullYear();
-
-  function showMessage(message, type = "error") {
-    messageBox.textContent = message;
-    messageBox.className = "assessment-message " + type;
-    messageBox.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }
-
-  function clearMessage() {
-    messageBox.textContent = "";
-    messageBox.className = "assessment-message";
-  }
-
-  async function apiRequest(url, options = {}) {
-    const response = await fetch(url, {
-      credentials: "same-origin",
-      ...options,
-      headers: {
-        ...(options.headers || {})
-      }
-    });
-
-    let result;
-
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error("The server returned an invalid response.");
+    function openSidebar() {
+        layout.classList.add("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "true");
+        closeButton.focus();
     }
 
-    if (!response.ok || result.status === "error" || result.success === false) {
-      throw new Error(result.message || "The request failed.");
+    function closeSidebar() {
+        layout.classList.remove("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "false");
     }
 
-    return result;
-  }
+    menuButton.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
 
-  // --------------------------------------------------
-  // LOAD REGISTERED FLOCKS
-  // --------------------------------------------------
+    document.querySelectorAll(".farmer-nav-link").forEach(link => {
+        link.addEventListener("click", closeSidebar);
+    });
 
-  async function loadFlocks() {
-    try {
-      const result = await apiRequest("/api/flocks");
+    document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            layout.classList.contains("sidebar-open")
+        ) {
+            closeSidebar();
+            menuButton.focus();
+        }
+    });
+});
+</script>
 
-      const flocks = Array.isArray(result.data)
+<!-- =========================================================
+     AUTHENTICATION
+========================================================== -->
+
+<script src="../js/auth.js"></script>
+
+<!-- =========================================================
+     PRELIMINARY ASSESSMENT
+========================================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const API_BASE = "/api/assess/workflow";
+
+    const form = document.getElementById("assessment-form");
+    const messageBox = document.getElementById("assessment-message");
+    const submitButton = document.getElementById("submit-button");
+    const imageInput = document.getElementById("droppings-image");
+    const preview = document.getElementById("droppings-preview");
+    const chooseImageButton = document.getElementById("choose-image-button");
+    const replaceImageButton = document.getElementById("replace-image-button");
+    const vaccinationStatus = document.getElementById("vaccination-status");
+    const vaccinationDate = document.getElementById("last-vaccination-date");
+    const vaccinesGroup = document.getElementById("vaccines-group");
+
+    const flockSelect = document.getElementById("flock-id");
+
+    const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+
+    const ALLOWED_IMAGE_TYPES = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    let selectedImage = null;
+
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+    function showMessage(message, type = "error") {
+        messageBox.textContent = message;
+        messageBox.className = "assessment-message " + type;
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    function clearMessage() {
+        messageBox.textContent = "";
+        messageBox.className = "assessment-message";
+    }
+
+    async function apiRequest(url, options = {}) {
+
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.headers || {})
+            }
+        });
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("The server returned an invalid response.");
+        }
+
+        if (
+            !response.ok ||
+            result.status === "error" ||
+            result.success === false
+        ) {
+            throw new Error(result.message || "The request failed.");
+        }
+
+        return result;
+    }
+
+    // --------------------------------------------------
+    // LOAD REGISTERED FLOCKS
+    // --------------------------------------------------
+// --------------------------------------------------
+// LOAD ACTIVE FLOCKS ONLY
+// --------------------------------------------------
+
+async function loadFlocks() {
+
+try {
+
+    const result = await apiRequest("/api/flocks");
+
+    const flocks = Array.isArray(result.data)
         ? result.data
         : [];
 
-      flockSelect.replaceChildren();
+    // Keep only active flocks.
+    const activeFlocks = flocks.filter(flock =>
+        String(flock.status || "").trim().toLowerCase() === "active"
+    );
 
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "Select a flock";
-      flockSelect.appendChild(placeholder);
+    flockSelect.replaceChildren();
 
-      flocks.forEach(flock => {
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select an active flock";
+
+    flockSelect.appendChild(placeholder);
+
+    if (activeFlocks.length === 0) {
+
+        const option = document.createElement("option");
+
+        option.value = "";
+        option.textContent = "No active flocks available";
+
+        option.disabled = true;
+
+        flockSelect.appendChild(option);
+
+        return;
+    }
+
+    activeFlocks.forEach(flock => {
+
         const option = document.createElement("option");
 
         option.value = String(flock.id);
         option.textContent = flock.name;
 
         flockSelect.appendChild(option);
-      });
 
-      // Add Other after all registered flocks.
-      const otherOption = document.createElement("option");
-      otherOption.value = "other";
-      otherOption.textContent = "Other";
-
-      flockSelect.appendChild(otherOption);
-
-    } catch (error) {
-      flockSelect.replaceChildren();
-
-      const option = document.createElement("option");
-      option.value = "";
-      option.textContent = "Unable to load flocks";
-
-      flockSelect.appendChild(option);
-
-      throw new Error(
-        "Unable to load registered flocks: " + error.message
-      );
-    }
-  }
-
-  function resetImagePreview() {
-    selectedImage = null;
-    imageInput.value = "";
-    preview.textContent =
-      "Your selected droppings photograph will appear here.";
-    replaceImageButton.hidden = true;
-  }
-
-  function displayImage(file) {
-    clearMessage();
-
-    if (!file) {
-      return;
-    }
-
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      showMessage("Please select a JPG, PNG or WEBP image.");
-      resetImagePreview();
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_SIZE) {
-      showMessage("The image must be 10 MB or smaller.");
-      resetImagePreview();
-      return;
-    }
-
-    selectedImage = file;
-
-    const reader = new FileReader();
-
-    reader.onload = event => {
-      preview.replaceChildren();
-
-      const image = document.createElement("img");
-      image.src = event.target.result;
-      image.alt = "Droppings photograph preview";
-
-      preview.appendChild(image);
-      replaceImageButton.hidden = false;
-    };
-
-    reader.onerror = () => {
-      resetImagePreview();
-      showMessage("Unable to preview this image. Please choose another.");
-    };
-
-    reader.readAsDataURL(file);
-  }
-
-  imageInput.addEventListener("change", () => {
-    displayImage(imageInput.files[0]);
-  });
-
-  chooseImageButton.addEventListener("click", () => {
-    imageInput.click();
-  });
-
-  replaceImageButton.addEventListener("click", () => {
-    imageInput.click();
-  });
-
-  vaccinationStatus.addEventListener("change", event => {
-    const noVaccination = event.target.value === "not_vaccinated";
-
-    document.querySelectorAll('input[name="vaccines"]').forEach(input => {
-      input.checked = false;
-      input.disabled = noVaccination;
     });
 
-    vaccinesGroup.style.opacity = noVaccination ? "0.55" : "1";
-    vaccinationDate.disabled = noVaccination;
+} catch (error) {
 
-    if (noVaccination) {
-      vaccinationDate.value = "";
-    }
-  });
+    flockSelect.replaceChildren();
 
-  function collectAnswers() {
-    return {
-      bird_age_group: document.getElementById("bird-age-group").value,
+    const option = document.createElement("option");
 
-      vaccination_status: vaccinationStatus.value,
+    option.value = "";
+    option.textContent = "Unable to load active flocks";
 
-      vaccines_received: Array.from(
-        document.querySelectorAll('input[name="vaccines"]:checked')
-      ).map(input => input.value),
+    flockSelect.appendChild(option);
 
-      last_vaccination_date: vaccinationDate.value
-    };
-  }
-
-  function validateForm(totalBirds, affectedBirds, deaths, answers) {
-    if (!flockSelect.value) {
-      throw new Error("Please select a flock.");
-    }
-
-    if (!Number.isInteger(totalBirds) || totalBirds < 1) {
-      throw new Error("Enter a valid total number of birds.");
-    }
-
-    if (
-      !Number.isInteger(affectedBirds) ||
-      !Number.isInteger(deaths) ||
-      affectedBirds < 0 ||
-      deaths < 0 ||
-      affectedBirds > totalBirds ||
-      deaths > totalBirds ||
-      affectedBirds + deaths > totalBirds
-    ) {
-      throw new Error(
-        "Affected birds and deaths must be valid numbers. " +
-        "Their combined number cannot exceed the total flock size."
-      );
-    }
-
-    if (!answers.bird_age_group || !answers.vaccination_status) {
-      throw new Error(
-        "Please answer the chicken age and vaccination status questions."
-      );
-    }
-
-    if (!selectedImage) {
-      throw new Error(
-        "Please upload a photograph of fresh chicken droppings."
-      );
-    }
-
-    if (
-      answers.vaccination_status === "not_vaccinated" &&
-      answers.vaccines_received.length
-    ) {
-      answers.vaccines_received = [];
-    }
-  }
-
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    clearMessage();
-
-    const totalBirds = Number(
-      document.getElementById("total-birds").value
+    throw new Error(
+        "Unable to load active flocks: " + error.message
     );
+}
+}    // --------------------------------------------------
+    // IMAGE PREVIEW
+    // --------------------------------------------------
 
-    const affectedBirds = Number(
-      document.getElementById("affected-birds").value
-    );
+    function resetImagePreview() {
 
-    const deaths = Number(
-      document.getElementById("dead-birds").value
-    );
+        selectedImage = null;
+        imageInput.value = "";
 
-    const answers = collectAnswers();
+        preview.textContent =
+            "Your selected droppings photograph will appear here.";
 
-    try {
-      validateForm(totalBirds, affectedBirds, deaths, answers);
-    } catch (error) {
-      showMessage(error.message);
-      return;
+        replaceImageButton.hidden = true;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Processing assessment...";
+    function displayImage(file) {
 
-    try {
-      // 1. Create the master assessment.
-      const selectedFlock = flockSelect.value;
+        clearMessage();
 
-      const created = await apiRequest(API_BASE, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          flock_id: selectedFlock === "other"
-            ? null
-            : Number(selectedFlock),
-
-          assessment_notes: selectedFlock === "other"
-            ? "Other"
-            : null,
-
-          total_birds: totalBirds,
-          affected_birds: affectedBirds,
-          deaths: deaths
-        })
-      });
-
-      const assessmentId = created.assessment_id;
-
-      if (!assessmentId) {
-        throw new Error(
-          "The server did not return an assessment ID."
-        );
-      }
-
-      // 2. Save preliminary question answers.
-      await apiRequest(`${API_BASE}/${assessmentId}/answers`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          stage: "preliminary",
-          answers,
-          require_all_required: true
-        })
-      });
-
-      // 3. Upload the droppings image.
-      const imageData = new FormData();
-      imageData.append("droppings_image", selectedImage);
-
-      await apiRequest(`${API_BASE}/${assessmentId}/images`, {
-        method: "POST",
-        body: imageData
-      });
-
-      // 4. Run preliminary evaluation.
-      const evaluation = await apiRequest(
-        `${API_BASE}/${assessmentId}/evaluate`,
-        {
-          method: "POST"
+        if (!file) {
+            return;
         }
-      );
 
-      if (
-        evaluation.rules_status &&
-        evaluation.rules_status !== "awaiting_follow_up"
-      ) {
-        throw new Error(
-          evaluation.message ||
-          "The preliminary assessment could not proceed to follow-up."
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+
+            showMessage("Please select a JPG, PNG or WEBP image.");
+
+            resetImagePreview();
+
+            return;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE) {
+
+            showMessage("The image must be 10 MB or smaller.");
+
+            resetImagePreview();
+
+            return;
+        }
+
+        selectedImage = file;
+
+        const reader = new FileReader();
+
+        reader.onload = event => {
+
+            preview.replaceChildren();
+
+            const image = document.createElement("img");
+
+            image.src = event.target.result;
+            image.alt = "Droppings photograph preview";
+
+            preview.appendChild(image);
+
+            replaceImageButton.hidden = false;
+        };
+
+        reader.onerror = () => {
+
+            resetImagePreview();
+
+            showMessage(
+                "Unable to preview this image. Please choose another."
+            );
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    imageInput.addEventListener("change", () => {
+        displayImage(imageInput.files[0]);
+    });
+
+    chooseImageButton.addEventListener("click", () => {
+        imageInput.click();
+    });
+
+    replaceImageButton.addEventListener("click", () => {
+        imageInput.click();
+    });
+
+    // --------------------------------------------------
+    // VACCINATION INPUTS
+    // --------------------------------------------------
+
+    vaccinationStatus.addEventListener("change", event => {
+
+        const noVaccination =
+            event.target.value === "not_vaccinated";
+
+        document.querySelectorAll('input[name="vaccines"]').forEach(input => {
+
+            input.checked = false;
+            input.disabled = noVaccination;
+
+        });
+
+        vaccinesGroup.style.opacity =
+            noVaccination ? "0.55" : "1";
+
+        vaccinationDate.disabled = noVaccination;
+
+        if (noVaccination) {
+            vaccinationDate.value = "";
+        }
+    });
+
+    // --------------------------------------------------
+    // COLLECT PRELIMINARY ANSWERS
+    // --------------------------------------------------
+
+    function collectAnswers() {
+
+        return {
+
+            bird_age_group:
+                document.getElementById("bird-age-group").value,
+
+            vaccination_status:
+                vaccinationStatus.value,
+
+            vaccines_received: Array.from(
+                document.querySelectorAll(
+                    'input[name="vaccines"]:checked'
+                )
+            ).map(input => input.value),
+
+            last_vaccination_date:
+                vaccinationDate.value
+
+        };
+    }
+
+    // --------------------------------------------------
+    // VALIDATION
+    // --------------------------------------------------
+
+    function validateForm(
+        totalBirds,
+        affectedBirds,
+        deaths,
+        answers
+    ) {
+
+        if (!flockSelect.value) {
+            throw new Error("Please select a flock.");
+        }
+
+        if (
+            !Number.isInteger(totalBirds) ||
+            totalBirds < 1
+        ) {
+            throw new Error(
+                "Enter a valid total number of birds."
+            );
+        }
+
+        if (
+            !Number.isInteger(affectedBirds) ||
+            !Number.isInteger(deaths) ||
+            affectedBirds < 0 ||
+            deaths < 0 ||
+            affectedBirds > totalBirds ||
+            deaths > totalBirds ||
+            affectedBirds + deaths > totalBirds
+        ) {
+
+            throw new Error(
+                "Affected birds and deaths must be valid numbers. " +
+                "Their combined number cannot exceed the total flock size."
+            );
+        }
+
+        if (
+            !answers.bird_age_group ||
+            !answers.vaccination_status
+        ) {
+
+            throw new Error(
+                "Please answer the chicken age and vaccination status questions."
+            );
+        }
+
+        if (!selectedImage) {
+
+            throw new Error(
+                "Please upload a photograph of fresh chicken droppings."
+            );
+        }
+
+        if (
+            answers.vaccination_status === "not_vaccinated" &&
+            answers.vaccines_received.length
+        ) {
+            answers.vaccines_received = [];
+        }
+    }
+
+    // --------------------------------------------------
+    // SUBMIT PRELIMINARY ASSESSMENT
+    // --------------------------------------------------
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        const totalBirds = Number(
+            document.getElementById("total-birds").value
         );
-      }
 
-      // 5. Continue with the same assessment ID.
-      window.location.href =
-        `disease-continuation.html?assessment_id=${encodeURIComponent(assessmentId)}`;
+        const affectedBirds = Number(
+            document.getElementById("affected-birds").value
+        );
 
-    } catch (error) {
-      showMessage(error.message);
+        const deaths = Number(
+            document.getElementById("dead-birds").value
+        );
 
-      submitButton.disabled = false;
-      submitButton.textContent =
-        "Continue to Follow-up Questions →";
+        const answers = collectAnswers();
+
+        try {
+
+            validateForm(
+                totalBirds,
+                affectedBirds,
+                deaths,
+                answers
+            );
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+            return;
+        }
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = "Processing assessment...";
+
+        try {
+
+            // 1. Create the master assessment.
+
+            const selectedFlock = flockSelect.value;
+
+            const created = await apiRequest(API_BASE, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    flock_id: selectedFlock === "other"
+                        ? null
+                        : Number(selectedFlock),
+
+                    assessment_notes: selectedFlock === "other"
+                        ? "Other"
+                        : null,
+
+                    total_birds: totalBirds,
+
+                    affected_birds: affectedBirds,
+
+                    deaths: deaths
+
+                })
+
+            });
+
+            const assessmentId = created.assessment_id;
+
+            if (!assessmentId) {
+
+                throw new Error(
+                    "The server did not return an assessment ID."
+                );
+            }
+
+            // 2. Save preliminary question answers.
+
+            await apiRequest(
+                `${API_BASE}/${assessmentId}/answers`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        stage: "preliminary",
+
+                        answers,
+
+                        require_all_required: true
+
+                    })
+
+                }
+            );
+
+            // 3. Upload the droppings image.
+
+            const imageData = new FormData();
+
+            imageData.append(
+                "droppings_image",
+                selectedImage
+            );
+
+            await apiRequest(
+                `${API_BASE}/${assessmentId}/images`,
+                {
+
+                    method: "POST",
+
+                    body: imageData
+
+                }
+            );
+
+            // 4. Run preliminary evaluation.
+
+            const evaluation = await apiRequest(
+                `${API_BASE}/${assessmentId}/evaluate`,
+                {
+                    method: "POST"
+                }
+            );
+
+            if (
+                evaluation.rules_status &&
+                evaluation.rules_status !== "awaiting_follow_up"
+            ) {
+
+                throw new Error(
+                    evaluation.message ||
+                    "The preliminary assessment could not proceed to follow-up."
+                );
+            }
+
+            // 5. Continue with the same assessment ID.
+
+            window.location.href =
+                `disease-continuation.html?assessment_id=${
+                    encodeURIComponent(assessmentId)
+                }`;
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+            submitButton.disabled = false;
+
+            submitButton.textContent =
+                "Continue to Follow-up Questions →";
+
+        }
+
+    });
+
+    // --------------------------------------------------
+    // RESET FORM
+    // --------------------------------------------------
+
+    form.addEventListener("reset", () => {
+
+        clearMessage();
+
+        setTimeout(() => {
+
+            resetImagePreview();
+
+            vaccinesGroup.style.opacity = "1";
+
+            document.querySelectorAll('input[name="vaccines"]').forEach(input => {
+
+                input.disabled = false;
+
+            });
+
+            vaccinationDate.disabled = false;
+
+        }, 0);
+
+    });
+
+    // --------------------------------------------------
+    // INITIALISE PAGE
+    // --------------------------------------------------
+
+    async function initialisePage() {
+
+        if (typeof protectPage === "function") {
+
+            const user = await protectPage();
+
+            if (!user) {
+                return;
+            }
+        }
+
+        await loadFlocks();
     }
-  });
 
-  form.addEventListener("reset", () => {
-    clearMessage();
+    initialisePage().catch(error => {
 
-    setTimeout(() => {
-      resetImagePreview();
+        showMessage(
+            error.message ||
+            "Unable to initialise the assessment page."
+        );
 
-      vaccinesGroup.style.opacity = "1";
+    });
 
-      document.querySelectorAll('input[name="vaccines"]').forEach(input => {
-        input.disabled = false;
-      });
-
-      vaccinationDate.disabled = false;
-    }, 0);
-  });
-
-  async function initialisePage() {
-    if (typeof protectPage === "function") {
-      const user = await protectPage();
-
-      if (!user) {
-        return;
-      }
-    }
-
-    await loadFlocks();
-  }
-
-  initialisePage().catch(error => {
-    showMessage(
-      error.message || "Unable to initialise the assessment page."
-    );
-  });
 });
 </script>
 

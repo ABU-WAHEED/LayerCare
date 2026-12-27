@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Login | LayerCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+
+<body class="admin-login-page">
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <div class="logo">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+            </div>
+            <span>LayerCare</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="admin-login-container">
+
+        <section class="admin-login-heading">
+            <span class="section-label">RESTRICTED ACCESS</span>
+
+            <h1>Administrator Login</h1>
+
+            <p>
+                Sign in to access the LayerCare administration
+                dashboard and system management tools.
+            </p>
+        </section>
+
+        <section class="admin-login-panel">
+
+            <div class="admin-login-icon">
+                <img src="../assets/LayerCare_logo.png" alt="">
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="admin-login-description">
+                Enter your administrator credentials to continue.
+            </p>
+
+            <form id="admin-login-form">
+
+                <div class="form-group">
+                    <label for="admin-email">Email Address *</label>
+
+                    <input
+                        type="email"
+                        id="admin-email"
+                        name="email"
+                        placeholder="Enter administrator email"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="admin-password">Password *</label>
+
+                    <input
+                        type="password"
+                        id="admin-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="admin-login-actions">
+                    <button
+                        type="submit"
+                        id="admin-login-button"
+                        class="button button-primary"
+                    >
+                        Login as Administrator
+                    </button>
+                </div>
+
+            </form>
+
+            <p
+                id="admin-login-message"
+                class="admin-login-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <div class="admin-login-notice">
+                <span>Security notice</span>
+                <p>
+                    This area is restricted to authorized LayerCare
+                    administrators. Unauthorized access is prohibited.
+                </p>
+            </div>
+
+        </section>
+
+        <p class="admin-login-back">
+            <a href="../index.html">&larr; Back to LayerCare homepage</a>
+        </p>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+
+            <a href="../index.html" class="logo footer-logo">
+                <div class="logo">
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                </div>
+                <span>LayerCare</span>
+            </a>
+
+            <p class="copyright">
+                &copy;
+                <span id="current-year"></span>
+                LayerCare. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="../js/admin_login.js"></script>
+    <script>
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -3,131 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | LayerCare</title>
+
+    <title>Farmer Login | LayerCare</title>
+
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 </head>
-<body>
 
+<body class="admin-login-page">
+
+    <!-- HEADER -->
     <header class="navbar">
+
         <a href="../index.html" class="logo">
             <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+            </div>
             <span>LayerCare</span>
         </a>
+
         <nav class="nav-links">
-            <a href="login.html" class="active">Login</a>
-            <a href="register.html">Register</a>
+            <a href="../index.html">&larr; Back to LayerCare homepage</a>
         </nav>
+
     </header>
 
-    <main class="dashboard-container">
 
-        <section class="dashboard-welcome">
-            <div>
-                <span class="section-label">WELCOME BACK</span>
-                <h1>Login to LayerCare</h1>
-                <p>Access your farm dashboard and management tools.</p>
-            </div>
+    <!-- MAIN CONTENT -->
+    <main class="admin-login-container">
+
+        <section class="admin-login-heading">
+
+            <span class="section-label">FARMER ACCESS</span>
+
+            <h1>Farmer Login</h1>
+
+            <p>
+                Sign in to access your LayerCare farm dashboard,
+                manage your flocks, and monitor your farm activities.
+            </p>
+
         </section>
 
-        <section class="dashboard-panel" style="max-width: 480px; margin: 0 auto;">
+
+        <!-- LOGIN PANEL -->
+        <section class="admin-login-panel">
+
+            <div class="admin-login-icon">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="admin-login-description">
+                Enter your account credentials to continue.
+            </p>
+
 
             <form id="login-form">
 
                 <div class="form-group">
+
                     <label for="email">Email Address *</label>
-                    <input type="email" id="email" name="email" required
-                           placeholder="e.g. you@example.com">
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="username"
+                        required
+                    >
+
                 </div>
+
 
                 <div class="form-group">
+
                     <label for="password">Password *</label>
-                    <input type="password" id="password" name="password" required
-                           placeholder="Enter your password">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
                 </div>
 
-                <div class="form-actions">
-                    <button type="submit" class="button button-primary" style="width:100%">
+
+                <div class="admin-login-actions">
+
+                    <button
+                        type="submit"
+                        id="login-button"
+                        class="button button-primary"
+                    >
                         Login
                     </button>
+
                 </div>
 
             </form>
 
-            <p id="login-message" role="status" aria-live="polite"
-               style="margin-top:16px; text-align:center;"></p>
 
-            <p style="text-align:center; margin-top:20px;">
-                Don’t have an account?
-                <a href="register.html">Register here</a>
-            </p>
+            <!-- API RESPONSE MESSAGE -->
+            <p
+                id="login-message"
+                class="admin-login-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- REGISTER LINK -->
+            <div class="admin-login-notice">
+
+                <span>New to LayerCare?</span>
+
+                <p>
+                    Don't have an account?
+                    <a href="register.html">Register here</a>
+                </p>
+
+            </div>
 
         </section>
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer class="footer">
+
         <div class="footer-content">
+
             <a href="../index.html" class="logo footer-logo">
                 <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                </div>
                 <span>LayerCare</span>
             </a>
+
             <p class="copyright">
-                &copy; <span id="current-year"></span> LayerCare. All rights reserved.
+                &copy;
+                <span id="current-year"></span>
+                LayerCare. All rights reserved.
             </p>
+
         </div>
+
     </footer>
 
-    <script>
-        document.getElementById("current-year").textContent = new Date().getFullYear();
 
-        const form = document.getElementById("login-form");
-        const message = document.getElementById("login-message");
-
-        form.addEventListener("submit", async function (event) {
-            event.preventDefault();
-
-            const payload = {
-                email: document.getElementById("email").value.trim(),
-                password: document.getElementById("password").value
-            };
-
-            message.style.color = "#16845b";
-            message.textContent = "Logging in…";
-
-            try {
-                const response = await fetch("/api/auth/login", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Login failed.");
-                }
-
-                // Optional: store user info in localStorage for the UI
-                localStorage.setItem("layercareUser", JSON.stringify(result.data));
-
-                message.style.color = "#16845b";
-                message.textContent = "Login successful! Redirecting to dashboard…";
-
-                setTimeout(() => {
-                    window.location.href = "dashboard.html";
-                }, 1000);
-
-            } catch (error) {
-                message.style.color = "#b42318";
-                message.textContent = error.message;
-            }
-        });
-    </script>
+    <!-- SCRIPTS -->
+    <script src="../js/login.js"></script>
+    <script src="../js/visitor_tracking.js" defer></script>
 
 </body>
 </html>

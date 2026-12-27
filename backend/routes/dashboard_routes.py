@@ -123,9 +123,9 @@ def get_dashboard_summary():
             """
             SELECT COALESCE(SUM(bird_count), 0) AS total
             FROM flocks
-            WHERE user_id = ?
+            WHERE status=? AND user_id = ?
             """,
-            (user_id,)
+            ("Active", user_id,)
         ).fetchone()
         total_birds = total_birds_row["total"] or 0
 

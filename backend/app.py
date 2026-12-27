@@ -6,6 +6,8 @@ from routes.report_routes import report_bp
 from routes.settings_routes import settings_bp
 from routes.auth_routes import auth_bp
 from routes.assessment_workflow_routes import assessment_workflow_bp
+from routes.admin_routes import admin_bp
+from routes.visitor_routes import visitor_bp
 
 from config import get_config, UPLOAD_DIR
 from database import init_db
@@ -42,7 +44,6 @@ app = Flask(__name__)
 app.config.from_object(get_config())
 app.config["JSON_SORT_KEYS"] = False
 
-app.secret_key = "layercare-dev-secret-key-change-later"
 
 # Keep the existing database and flock API
 init_db(app.config["DATABASE_PATH"])
@@ -56,6 +57,8 @@ app.register_blueprint(disease_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(report_bp)
 app.register_blueprint(assessment_workflow_bp)
+app.register_blueprint(admin_bp)
+app.register_blueprint(visitor_bp)
 
 # ============================================================
 # FRONTEND PAGES
@@ -145,6 +148,7 @@ def api_information():
             "flocks": "/api/flocks",
             "farm_records": "/api/farm-records",
             "vaccinations": "/api/vaccinations",
+            "visitor_tracking": "/api/visitors/page-view",
             "disease_assessment": "/api/assess"
         },
         "note": "Some endpoints are planned and are not implemented yet."

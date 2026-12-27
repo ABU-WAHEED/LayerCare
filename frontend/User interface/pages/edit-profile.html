@@ -1,96 +1,401 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Profile | LayerCare</title>
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 </head>
-<body>
 
-<header class="navbar">
-    <a href="../index.html" class="logo">
-        <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-        <span>LayerCare</span>
-    </a>
-    <nav class="nav-links">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="settings.html" class="active">Me</a>
-    </nav>
-</header>
+<body class="farmer-dashboard-page">
 
-<main class="dashboard-container">
-    <section class="dashboard-welcome">
-        <div>
-            <span class="section-label">ACCOUNT</span>
-            <h1>Edit Profile</h1>
-            <p>Update your personal and farm information.</p>
+<div class="farmer-layout" id="farmer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="farmer-sidebar" id="farmer-sidebar">
+
+        <div class="farmer-sidebar-brand">
+
+            <a href="../index.html" class="farmer-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                <span>LayerCare</span>
+            </a>
+
+            <button
+                type="button"
+                class="farmer-sidebar-close"
+                id="farmer-sidebar-close"
+                aria-label="Close navigation"
+            >
+                &times;
+            </button>
+
         </div>
-        <a href="settings.html" class="button button-secondary">← Back to Me</a>
-    </section>
 
-    <section class="dashboard-panel" style="max-width: 520px; margin: 0 auto;">
-        <form id="profileForm">
-            <div class="form-group">
-                <label for="full_name">Full Name</label>
-                <input type="text" id="full_name" required minlength="2">
+        <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
+
+        <nav class="farmer-navigation" aria-label="Farmer navigation">
+
+            <a href="dashboard.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="disease-detection.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">✚</span>
+                <span>Disease Detection</span>
+            </a>
+
+            <a href="flock-management.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">🐔</span>
+                <span>Flocks</span>
+            </a>
+
+            <a href="farm-records.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▤</span>
+                <span>Farm Records</span>
+            </a>
+
+            <a href="vaccination.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">💉</span>
+                <span>Vaccination</span>
+            </a>
+
+            <div class="farmer-nav-divider"></div>
+
+            <a href="reports.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <a
+                href="settings.html"
+                class="farmer-nav-link active"
+                aria-current="page"
+            >
+                <span class="farmer-nav-icon">⚙</span>
+                <span>Me / Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="farmer-sidebar-footer">
+
+            <img
+                src="../assets/LayerCare_logo.png"
+                alt="LayerCare logo"
+                class="farmer-sidebar-footer-logo"
+            >
+
+            <div>
+                <strong>LayerCare</strong>
+                <span>Farm Management</span>
             </div>
 
-            <div class="form-group">
-                <label for="email">Email (cannot be changed)</label>
-                <input type="email" id="email" disabled>
+        </div>
+
+    </aside>
+
+    <!-- SIDEBAR OVERLAY -->
+    <button
+        type="button"
+        class="farmer-sidebar-overlay"
+        id="farmer-sidebar-overlay"
+        aria-label="Close navigation menu"
+        tabindex="-1"
+    ></button>
+
+    <!-- MAIN AREA -->
+    <div class="farmer-main-area">
+
+        <!-- TOPBAR -->
+        <header class="farmer-topbar">
+
+            <div class="farmer-topbar-left">
+
+                <button
+                    type="button"
+                    class="farmer-menu-button"
+                    id="farmer-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-controls="farmer-sidebar"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                    <h2>Edit Profile</h2>
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" placeholder="e.g. 08012345678">
+            <a href="settings.html" class="farmer-topbar-profile">
+                <span class="farmer-profile-icon">👤</span>
+                <span>My Account</span>
+            </a>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="dashboard-container">
+
+            <!-- PAGE HEADING -->
+            <section class="dashboard-welcome">
+
+                <div>
+                    <span class="section-label">ACCOUNT</span>
+                    <h1>Edit Profile</h1>
+                    <p>Update your personal and farm information.</p>
+                </div>
+
+                <a href="settings.html" class="button button-secondary">
+                    &larr; Back to Me
+                </a>
+
+            </section>
+
+            <!-- EDIT PROFILE FORM -->
+            <section
+                class="dashboard-panel"
+                style="max-width: 520px; margin: 0 auto;"
+            >
+
+                <form id="profileForm">
+
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (cannot be changed)</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            disabled
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="e.g. 08012345678"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farm_name">Farm Name</label>
+
+                        <input
+                            type="text"
+                            id="farm_name"
+                            placeholder="e.g. Muaz Poultry Farm"
+                        >
+                    </div>
+
+                    <div
+                        id="message"
+                        role="status"
+                        aria-live="polite"
+                        style="margin: 12px 0; font-size: 14px;"
+                    ></div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                            id="saveProfileButton"
+                        >
+                            Save Changes
+                        </button>
+
+                        <a
+                            href="settings.html"
+                            class="button button-secondary"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <p class="copyright">
+                    &copy;
+                    <span id="current-year">2026</span>
+                    LayerCare. All rights reserved.
+                </p>
+
             </div>
 
-            <div class="form-group">
-                <label for="farm_name">Farm Name</label>
-                <input type="text" id="farm_name" placeholder="e.g. Muaz Poultry Farm">
-            </div>
+        </footer>
 
-            <div id="message" style="margin: 12px 0; font-size: 14px;"></div>
+    </div>
 
-            <div class="form-actions">
-                <button type="submit" class="button button-primary">Save Changes</button>
-                <a href="settings.html" class="button button-secondary">Cancel</a>
-            </div>
-        </form>
-    </section>
-</main>
+</div>
 
+<!-- AUTHENTICATION -->
 <script src="../js/auth.js"></script>
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const user = await protectPage();
-    if (!user) return;
 
-    // Load current profile
-    try {
-        const res = await fetch("/api/settings/profile", {
-            credentials: "same-origin"
-        });
-        const result = await res.json();
-        if (result.status === "success") {
-            const d = result.data;
-            document.getElementById("full_name").value = d.full_name || "";
-            document.getElementById("email").value = d.email || "";
-            document.getElementById("phone").value = d.phone || "";
-            document.getElementById("farm_name").value = d.farm_name || "";
-        }
-    } catch (err) {
-        console.error(err);
+    // ========================================================
+    // CURRENT YEAR
+    // ========================================================
+
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+
+    // ========================================================
+    // SIDEBAR INTERACTIONS
+    // ========================================================
+
+    const layout = document.getElementById("farmer-layout");
+    const menuButton = document.getElementById("farmer-menu-button");
+    const closeButton = document.getElementById("farmer-sidebar-close");
+    const overlay = document.getElementById("farmer-sidebar-overlay");
+
+    function openSidebar() {
+        layout.classList.add("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "true");
+        closeButton.focus();
     }
 
-    // Submit form
-    document.getElementById("profileForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const message = document.getElementById("message");
+    function closeSidebar() {
+        layout.classList.remove("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+
+    menuButton.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    document.querySelectorAll(".farmer-nav-link").forEach(link => {
+        link.addEventListener("click", closeSidebar);
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            layout.classList.contains("sidebar-open")
+        ) {
+            closeSidebar();
+            menuButton.focus();
+        }
+
+    });
+
+
+    // ========================================================
+    // AUTHENTICATION
+    // ========================================================
+
+    const user = await protectPage();
+
+    if (!user) return;
+
+
+    // ========================================================
+    // ELEMENT REFERENCES
+    // ========================================================
+
+    const profileForm = document.getElementById("profileForm");
+    const message = document.getElementById("message");
+    const saveButton = document.getElementById("saveProfileButton");
+
+
+    // ========================================================
+    // LOAD CURRENT PROFILE
+    // ========================================================
+
+    async function loadProfile() {
+
+        try {
+
+            const res = await fetch("/api/settings/profile", {
+                credentials: "same-origin"
+            });
+
+            const result = await res.json();
+
+            if (!res.ok || result.status !== "success") {
+
+                message.style.color = "red";
+                message.textContent =
+                    result.message || "Unable to load profile information.";
+
+                return;
+
+            }
+
+            const d = result.data;
+
+            document.getElementById("full_name").value =
+                d.full_name || "";
+
+            document.getElementById("email").value =
+                d.email || "";
+
+            document.getElementById("phone").value =
+                d.phone || "";
+
+            document.getElementById("farm_name").value =
+                d.farm_name || "";
+
+        } catch (err) {
+
+            console.error("Profile loading error:", err);
+
+            message.style.color = "red";
+            message.textContent =
+                "Unable to load profile. Please refresh the page.";
+
+        }
+
+    }
+
+
+    // ========================================================
+    // UPDATE PROFILE
+    // ========================================================
+
+    profileForm.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        message.textContent = "";
 
         const payload = {
             full_name: document.getElementById("full_name").value.trim(),
@@ -98,30 +403,77 @@ document.addEventListener("DOMContentLoaded", async () => {
             farm_name: document.getElementById("farm_name").value.trim()
         };
 
+        if (payload.full_name.length < 2) {
+
+            message.style.color = "red";
+            message.textContent =
+                "Full name must contain at least 2 characters.";
+
+            return;
+
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
         try {
+
             const res = await fetch("/api/settings/profile", {
                 method: "PUT",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 credentials: "same-origin",
                 body: JSON.stringify(payload)
             });
 
             const result = await res.json();
 
-            if (result.status === "success") {
+            if (res.ok && result.status === "success") {
+
                 message.style.color = "green";
-                message.textContent = "Profile updated successfully.";
-                setTimeout(() => window.location.href = "settings.html", 1200);
+                message.textContent =
+                    "Profile updated successfully.";
+
+                setTimeout(() => {
+                    window.location.href = "settings.html";
+                }, 1200);
+
             } else {
+
                 message.style.color = "red";
-                message.textContent = result.message || "Update failed.";
+                message.textContent =
+                    result.message || "Profile update failed.";
+
+                saveButton.disabled = false;
+                saveButton.textContent = "Save Changes";
+
             }
+
         } catch (err) {
+
+            console.error("Profile update error:", err);
+
             message.style.color = "red";
-            message.textContent = "Network error. Please try again.";
+            message.textContent =
+                "Network error. Please try again.";
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Changes";
+
         }
+
     });
+
+
+    // ========================================================
+    // INITIALIZE PAGE
+    // ========================================================
+
+    await loadProfile();
+
 });
 </script>
+
 </body>
 </html>

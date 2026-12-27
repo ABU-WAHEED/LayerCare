@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Me | LayerCare</title>
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+
     <style>
         .profile-header {
             text-align: center;
@@ -32,6 +36,7 @@
             font-weight: 600;
             object-fit: cover;
             border: 3px solid #e8f5e9;
+            overflow: hidden;
         }
 
         .profile-avatar img {
@@ -56,6 +61,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .change-photo-btn:hover {
+            background: #1b5e20;
         }
 
         .profile-name {
@@ -131,149 +140,458 @@
         #pictureInput {
             display: none;
         }
-    </style>
-</head>
-<body>
 
-<header class="navbar">
-    <a href="../index.html" class="logo">
-        <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-        <span>LayerCare</span>
-    </a>
-    <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="disease-detection.html">Disease Detection</a>
-        <a href="flock-management.html">Flocks</a>
-        <a href="farm-records.html">Farm Records</a>
-        <a href="vaccination.html">Vaccination</a>
-        <a href="reports.html">Reports</a>
-        <a href="settings.html" class="active">Me</a>
-    </nav>
-</header>
+        @media (max-width: 600px) {
+            .profile-header {
+                padding-top: 24px;
+            }
 
-<main class="dashboard-container">
+            .profile-menu {
+                width: 100%;
+            }
 
-    <!-- Profile Header -->
-    <div class="profile-header">
-        <div class="profile-avatar-wrapper">
-            <div class="profile-avatar" id="avatarContainer">
-                <span id="user-initials">A</span>
-            </div>
-            <button class="change-photo-btn" id="changePhotoBtn" title="Change photo">📷</button>
-            <input type="file" id="pictureInput" accept="image/jpeg,image/png,image/webp">
-        </div>
-
-        <h1 class="profile-name" id="user-name">Loading...</h1>
-        <p class="profile-farm" id="user-farm">—</p>
-    </div>
-
-    <!-- Account -->
-    <p class="section-title">Account</p>
-    <div class="profile-menu">
-        <a href="view-profile.html" class="menu-item">
-            <div class="menu-left">
-                <span class="menu-icon">👤</span>
-                <span>Personal Information</span>
-            </div>
-            <span class="menu-arrow">›</span>
-        </a>
-    </div>
-
-    <!-- Security -->
-    <p class="section-title">Security</p>
-    <div class="profile-menu">
-        <a href="change-password.html" class="menu-item">
-            <div class="menu-left">
-                <span class="menu-icon">🔒</span>
-                <span>Change Password</span>
-            </div>
-            <span class="menu-arrow">›</span>
-        </a>
-    </div>
-
-    <!-- About -->
-    <p class="section-title">About</p>
-    <div class="profile-menu">
-        <a href="about.html" class="menu-item">
-            <div class="menu-left">
-                <span class="menu-icon">ℹ️</span>
-                <span>About LayerCare</span>
-            </div>
-            <span class="menu-arrow">›</span>
-        </a>
-    </div>
-
-    <!-- Logout -->
-    <div class="profile-menu" style="margin-top: 24px;">
-        <a href="#" class="menu-item danger" onclick="logout(); return false;">
-            <div class="menu-left">
-                <span class="menu-icon">🚪</span>
-                <span>Logout</span>
-            </div>
-        </a>
-    </div>
-
-</main>
-
-<footer class="footer">
-    <div class="footer-content">
-        <p class="copyright">
-            &copy; <span id="current-year">2026</span> LayerCare. All rights reserved.
-        </p>
-    </div>
-</footer>
-
-<script src="../js/auth.js"></script>
-<script>
-document.getElementById("current-year").textContent = new Date().getFullYear();
-
-document.addEventListener("DOMContentLoaded", async () => {
-    const user = await protectPage();
-    if (!user) return;
-
-    // Load full profile (including picture)
-    try {
-        const res = await fetch("/api/settings/profile", {
-            credentials: "same-origin"
-        });
-        const result = await res.json();
-
-        if (result.status === "success") {
-            const d = result.data;
-
-            document.getElementById("user-name").textContent = d.full_name || "User";
-            document.getElementById("user-farm").textContent = d.farm_name || "No farm name set";
-
-            const container = document.getElementById("avatarContainer");
-
-            if (d.profile_picture) {
-                container.innerHTML = `<img src="/uploads/${d.profile_picture}" alt="Profile">`;
-            } else {
-                const names = (d.full_name || "U").split(" ");
-                const initials = names.map(n => n[0]).join("").substring(0, 2).toUpperCase();
-                container.innerHTML = `<span id="user-initials">${initials}</span>`;
+            .section-title {
+                margin-left: 4px;
             }
         }
-    } catch (err) {
-        console.error(err);
+    </style>
+</head>
+
+<body class="farmer-dashboard-page">
+
+<div class="farmer-layout" id="farmer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="farmer-sidebar" id="farmer-sidebar">
+
+        <div class="farmer-sidebar-brand">
+            <a href="../index.html" class="farmer-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                <span>LayerCare</span>
+            </a>
+
+            <button
+                type="button"
+                class="farmer-sidebar-close"
+                id="farmer-sidebar-close"
+                aria-label="Close navigation"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
+
+        <nav class="farmer-navigation" aria-label="Farmer navigation">
+
+            <a href="dashboard.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="disease-detection.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">✚</span>
+                <span>Disease Detection</span>
+            </a>
+
+            <a href="flock-management.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">🐔</span>
+                <span>Flocks</span>
+            </a>
+
+            <a href="farm-records.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▤</span>
+                <span>Farm Records</span>
+            </a>
+
+            <a href="vaccination.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">💉</span>
+                <span>Vaccination</span>
+            </a>
+
+            <div class="farmer-nav-divider"></div>
+
+            <a href="reports.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <a
+                href="settings.html"
+                class="farmer-nav-link active"
+                aria-current="page"
+            >
+                <span class="farmer-nav-icon">⚙</span>
+                <span>Me / Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="farmer-sidebar-footer">
+            <img
+                src="../assets/LayerCare_logo.png"
+                alt="LayerCare logo"
+                class="farmer-sidebar-footer-logo"
+            >
+            <div>
+                <strong>LayerCare</strong>
+                <span>Farm Management</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- SIDEBAR OVERLAY -->
+    <button
+        type="button"
+        class="farmer-sidebar-overlay"
+        id="farmer-sidebar-overlay"
+        aria-label="Close navigation menu"
+        tabindex="-1"
+    ></button>
+
+    <!-- MAIN AREA -->
+    <div class="farmer-main-area">
+
+        <!-- TOPBAR -->
+        <header class="farmer-topbar">
+
+            <div class="farmer-topbar-left">
+
+                <button
+                    type="button"
+                    class="farmer-menu-button"
+                    id="farmer-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-controls="farmer-sidebar"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                    <h2>Me / Settings</h2>
+                </div>
+
+            </div>
+
+            <a href="settings.html" class="farmer-topbar-profile">
+                <span class="farmer-profile-icon">👤</span>
+                <span>My Account</span>
+            </a>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="dashboard-container">
+
+            <!-- PROFILE HEADER -->
+            <div class="profile-header">
+
+                <div class="profile-avatar-wrapper">
+
+                    <div class="profile-avatar" id="avatarContainer">
+                        <span id="user-initials">A</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="change-photo-btn"
+                        id="changePhotoBtn"
+                        title="Change photo"
+                        aria-label="Change profile photo"
+                    >
+                        📷
+                    </button>
+
+                    <input
+                        type="file"
+                        id="pictureInput"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                </div>
+
+                <h1 class="profile-name" id="user-name">Loading...</h1>
+                <p class="profile-farm" id="user-farm">—</p>
+
+            </div>
+
+            <!-- ACCOUNT -->
+            <p class="section-title">Account</p>
+
+            <div class="profile-menu">
+
+                <a href="view-profile.html" class="menu-item">
+
+                    <div class="menu-left">
+                        <span class="menu-icon">👤</span>
+                        <span>Personal Information</span>
+                    </div>
+
+                    <span class="menu-arrow">›</span>
+
+                </a>
+
+            </div>
+
+            <!-- SECURITY -->
+            <p class="section-title">Security</p>
+
+            <div class="profile-menu">
+
+                <a href="change-password.html" class="menu-item">
+
+                    <div class="menu-left">
+                        <span class="menu-icon">🔒</span>
+                        <span>Change Password</span>
+                    </div>
+
+                    <span class="menu-arrow">›</span>
+
+                </a>
+
+            </div>
+
+            <!-- ABOUT -->
+            <p class="section-title">About</p>
+
+            <div class="profile-menu">
+
+                <a href="about.html" class="menu-item">
+
+                    <div class="menu-left">
+                        <span class="menu-icon">ℹ️</span>
+                        <span>About LayerCare</span>
+                    </div>
+
+                    <span class="menu-arrow">›</span>
+
+                </a>
+
+            </div>
+
+            <!-- LOGOUT -->
+            <div class="profile-menu" style="margin-top: 24px;">
+
+                <a
+                    href="#"
+                    class="menu-item danger"
+                    id="logout-link"
+                >
+
+                    <div class="menu-left">
+                        <span class="menu-icon">🚪</span>
+                        <span>Logout</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <p class="copyright">
+                    &copy;
+                    <span id="current-year">2026</span>
+                    LayerCare. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+<!-- AUTHENTICATION -->
+<script src="../js/auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // ========================================================
+    // CURRENT YEAR
+    // ========================================================
+
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+
+    // ========================================================
+    // SIDEBAR INTERACTIONS
+    // ========================================================
+
+    const layout = document.getElementById("farmer-layout");
+    const menuButton = document.getElementById("farmer-menu-button");
+    const closeButton = document.getElementById("farmer-sidebar-close");
+    const overlay = document.getElementById("farmer-sidebar-overlay");
+
+    function openSidebar() {
+        layout.classList.add("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "true");
+        closeButton.focus();
     }
 
-    // Change photo button
-    document.getElementById("changePhotoBtn").addEventListener("click", () => {
-        document.getElementById("pictureInput").click();
+    function closeSidebar() {
+        layout.classList.remove("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+
+    menuButton.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    document.querySelectorAll(".farmer-nav-link").forEach(link => {
+        link.addEventListener("click", closeSidebar);
     });
 
-    document.getElementById("pictureInput").addEventListener("change", async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+    document.addEventListener("keydown", event => {
 
-        const formData = new FormData();
-        formData.append("picture", file);
+        if (
+            event.key === "Escape" &&
+            layout.classList.contains("sidebar-open")
+        ) {
+            closeSidebar();
+            menuButton.focus();
+        }
+
+    });
+
+
+    // ========================================================
+    // AUTHENTICATION
+    // ========================================================
+
+    const user = await protectPage();
+
+    if (!user) return;
+
+
+    // ========================================================
+    // LOAD PROFILE INFORMATION
+    // ========================================================
+
+    async function loadProfile() {
 
         try {
+
+            const res = await fetch("/api/settings/profile", {
+                credentials: "same-origin"
+            });
+
+            const result = await res.json();
+
+            if (!res.ok || result.status !== "success") {
+                console.error(
+                    result.message || "Unable to load profile."
+                );
+                return;
+            }
+
+            const d = result.data;
+
+            document.getElementById("user-name").textContent =
+                d.full_name || "User";
+
+            document.getElementById("user-farm").textContent =
+                d.farm_name || "No farm name set";
+
+            const container =
+                document.getElementById("avatarContainer");
+
+            if (d.profile_picture) {
+
+                const image = document.createElement("img");
+
+                image.src = `/uploads/${encodeURIComponent(d.profile_picture)}`;
+                image.alt = "Profile picture";
+
+                container.replaceChildren(image);
+
+            } else {
+
+                const names = (d.full_name || "U")
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean);
+
+                const initials = names
+                    .map(name => name[0])
+                    .join("")
+                    .substring(0, 2)
+                    .toUpperCase();
+
+                const span = document.createElement("span");
+
+                span.textContent = initials || "U";
+
+                container.replaceChildren(span);
+
+            }
+
+        } catch (err) {
+
+            console.error("Profile loading error:", err);
+
+        }
+
+    }
+
+
+    // ========================================================
+    // CHANGE PROFILE PHOTO
+    // ========================================================
+
+    const changePhotoBtn =
+        document.getElementById("changePhotoBtn");
+
+    const pictureInput =
+        document.getElementById("pictureInput");
+
+    changePhotoBtn.addEventListener("click", () => {
+        pictureInput.click();
+    });
+
+    pictureInput.addEventListener("change", async event => {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert("Please select a JPG, PNG, or WebP image.");
+
+            pictureInput.value = "";
+            return;
+
+        }
+
+        const formData = new FormData();
+
+        formData.append("picture", file);
+
+        changePhotoBtn.disabled = true;
+
+        try {
+
             const res = await fetch("/api/settings/profile-picture", {
                 method: "POST",
                 credentials: "same-origin",
@@ -282,17 +600,60 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const result = await res.json();
 
-            if (result.status === "success") {
-                // Refresh the page to show new picture
+            if (res.ok && result.status === "success") {
+
                 window.location.reload();
+
             } else {
-                alert(result.message || "Upload failed");
+
+                alert(result.message || "Upload failed.");
+
             }
+
         } catch (err) {
-            alert("Network error while uploading picture");
+
+            console.error("Profile picture upload error:", err);
+
+            alert("Network error while uploading picture.");
+
+        } finally {
+
+            changePhotoBtn.disabled = false;
+            pictureInput.value = "";
+
         }
+
     });
+
+
+    // ========================================================
+    // LOGOUT
+    // ========================================================
+
+    document.getElementById("logout-link").addEventListener(
+        "click",
+        event => {
+
+            event.preventDefault();
+
+            if (typeof logout === "function") {
+                logout();
+            } else {
+                console.error("Logout function is unavailable.");
+            }
+
+        }
+    );
+
+
+    // ========================================================
+    // INITIALIZE PAGE
+    // ========================================================
+
+    await loadProfile();
+
 });
 </script>
+
 </body>
 </html>

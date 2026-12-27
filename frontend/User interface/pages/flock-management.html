@@ -4,307 +4,501 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Flock Management | LayerCare</title>
-    <link rel="stylesheet" href="../css/style.css">
+
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body>
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="../index.html" class="logo">
-            <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-            <span>LayerCare</span>
-        </a>
+<body class="farmer-app-page">
 
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="disease-detection.html">Disease Detection</a>
-            <a href="flock-management.html">Flocks</a>
-            <a href="farm-records.html">Farm Records</a>
-            <a href="vaccination.html">Vaccination</a>
-            <a href="reports.html">Reports</a>
-            <a href="settings.html">Me</a>
-        </nav>
-    </header>
+    <div class="farmer-layout" id="farmer-layout">
 
-    <!-- Main Content -->
-    <main class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="farmer-sidebar" id="farmer-sidebar">
 
-        <!-- Page Heading -->
-        <section class="dashboard-welcome">
-            <div>
-                <span class="section-label">FARM MANAGEMENT</span>
-                <h1>Flock Management</h1>
-                <p>
-                    Register your layer flocks and manage their
-                    population, age, and production information.
-                </p>
-            </div>
-
-            <a href="dashboard.html" class="button button-secondary">
-                ← Back to Dashboard
-            </a>
-        </section>
-
-        <!-- API Message -->
-        <p
-            id="flockApiMessage"
-            role="status"
-            aria-live="polite"
-            hidden
-        ></p>
-
-        <!-- Summary Cards -->
-        <section class="stats-grid">
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Registered Flocks</span>
-                    <span class="stat-icon">🐔</span>
-                </div>
-                <h2 id="flock-count" data-flock-summary="totalFlocks">0</h2>
-                <p>Total registered groups</p>
-            </article>
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Total Birds</span>
-                    <span class="stat-icon">📊</span>
-                </div>
-                <h2 id="bird-count" data-flock-summary="totalBirds">0</h2>
-                <p>Birds in registered flocks</p>
-            </article>
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Active Flocks</span>
-                    <span class="stat-icon">✓</span>
-                </div>
-                <h2 id="active-count" data-flock-summary="activeFlocks">0</h2>
-                <p>Flocks currently active</p>
-            </article>
-
-        </section>
-
-        <!-- Register / Edit Flock -->
-        <section class="dashboard-panel" id="flock-form-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h2 id="flock-form-title">Register a New Flock</h2>
-                    <p>Enter the basic information for a flock.</p>
-                </div>
-            </div>
-
-            <form id="flockForm">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="flock-name">Flock Name *</label>
-                        <input
-                            type="text"
-                            id="flock-name"
-                            name="name"
-                            placeholder="e.g. Layer Flock A"
-                            maxlength="100"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bird-count-input">Number of Birds *</label>
-                        <input
-                            type="number"
-                            id="bird-count-input"
-                            name="bird_count"
-                            min="0"
-                            step="1"
-                            placeholder="e.g. 500"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="flock-age">Average Age (weeks) *</label>
-                        <input
-                            type="number"
-                            id="flock-age"
-                            name="age_weeks"
-                            min="0"
-                            step="0.1"
-                            placeholder="e.g. 24"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="flock-purpose">Purpose *</label>
-                        <select id="flock-purpose" name="purpose" required>
-                            <option value="">Select purpose</option>
-                            <option value="Egg production">Egg production</option>
-                            <option value="Replacement pullets">Replacement pullets</option>
-                            <option value="Breeding">Breeding</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="flock-date">Date Acquired</label>
-                        <input
-                            type="date"
-                            id="flock-date"
-                            name="acquired_date"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="flock-status">Flock Status</label>
-                        <select id="flock-status" name="status">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                            <option value="Sold">Sold</option>
-                            <option value="Completed">Completed</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="flock-notes">Additional Notes</label>
-                        <textarea
-                            id="flock-notes"
-                            name="notes"
-                            rows="3"
-                            maxlength="2000"
-                            placeholder="Optional information about this flock"
-                        ></textarea>
-                    </div>
-
-                </div>
-
-                <div class="form-actions">
-                    <button
-                        type="button"
-                        id="cancel-edit-button"
-                        class="button button-secondary"
-                        hidden
-                    >
-                        Cancel Edit
-                    </button>
-
-                    <button
-                        type="reset"
-                        id="clear-form-button"
-                        class="button button-secondary"
-                    >
-                        Clear Form
-                    </button>
-
-                    <button
-                        type="submit"
-                        id="flock-submit-button"
-                        class="button button-primary"
-                    >
-                        Register Flock
-                    </button>
-                </div>
-
-            </form>
-
-        </section>
-
-        <!-- Flock List -->
-        <section class="dashboard-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h2>Registered Flocks</h2>
-                    <p>Search and review your flock information.</p>
-                </div>
+            <div class="farmer-sidebar-brand">
+                <a href="../index.html" class="farmer-brand">
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                    <span>LayerCare</span>
+                </a>
 
                 <button
                     type="button"
-                    id="refresh-flocks-button"
-                    class="button button-secondary"
+                    class="farmer-sidebar-close"
+                    id="farmer-sidebar-close"
+                    aria-label="Close navigation menu"
                 >
-                    Refresh
+                    &times;
                 </button>
             </div>
 
-            <div class="form-group search-group">
-                <label for="flockSearch">Search Flocks</label>
-                <input
-                    type="search"
-                    id="flockSearch"
-                    placeholder="Search by name, purpose, or status..."
+            <p class="farmer-sidebar-label">FARM MANAGEMENT</p>
+
+            <nav class="farmer-navigation" aria-label="Farmer navigation">
+
+                <a href="dashboard.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="disease-detection.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">✚</span>
+                    <span>Disease Detection</span>
+                </a>
+
+                <a
+                    href="flock-management.html"
+                    class="farmer-nav-link active"
+                    aria-current="page"
                 >
+                    <span class="farmer-nav-icon">🐔</span>
+                    <span>Flocks</span>
+                </a>
+
+                <a href="farm-records.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▤</span>
+                    <span>Farm Records</span>
+                </a>
+
+                <a href="vaccination.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">💉</span>
+                    <span>Vaccination</span>
+                </a>
+
+                <div class="farmer-nav-divider"></div>
+
+                <a href="reports.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▥</span>
+                    <span>Reports</span>
+                </a>
+
+                <a href="settings.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⚙</span>
+                    <span>Me / Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="farmer-sidebar-footer">
+                <img
+                    src="../assets/LayerCare_logo.png"
+                    alt="LayerCare logo"
+                    class="farmer-sidebar-footer-logo"
+                >
+                <div>
+                    <strong>LayerCare</strong>
+                    <span>Farm Management</span>
+                </div>
             </div>
+        </aside>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Flock Name</th>
-                            <th>Birds</th>
-                            <th>Age (weeks)</th>
-                            <th>Purpose</th>
-                            <th>Date Acquired</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div
+            class="farmer-sidebar-overlay"
+            id="farmer-sidebar-overlay"
+        ></div>
 
-                    <tbody id="flockTableBody">
-                        <tr>
-                            <td colspan="7">Loading flock records...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <!-- MAIN AREA -->
+        <div class="farmer-main-area">
 
-            <p id="empty-message" hidden>
-                No flocks registered yet. Use the form above to add one.
-            </p>
+            <!-- TOPBAR -->
+            <header class="farmer-topbar">
 
-            <p class="data-note">
-                Flock records are saved in the LayerCare SQLite database
-                through the Flask backend.
-            </p>
+                <div class="farmer-topbar-left">
 
-        </section>
+                    <button
+                        type="button"
+                        class="farmer-menu-button"
+                        id="farmer-menu-button"
+                        aria-label="Open navigation menu"
+                        aria-controls="farmer-sidebar"
+                        aria-expanded="false"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
 
-    </main>
+                    <div>
+                        <span class="farmer-topbar-label">
+                            FARM MANAGEMENT
+                        </span>
+                        <h2>Flock Management</h2>
+                    </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
+                </div>
 
-            <a href="../index.html" class="logo footer-logo">
-                <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-                <span>LayerCare</span>
-            </a>
+                <a href="settings.html" class="farmer-topbar-profile">
+                    <span class="farmer-profile-icon">👤</span>
+                    <span>My Account</span>
+                </a>
 
-            <p>
-                Supporting better layer chicken health
-                and farm record management.
-            </p>
+            </header>
 
-            <p class="copyright">
-                &copy; <span id="current-year">2026</span>
-                LayerCare. All rights reserved.
-            </p>
+            <!-- MAIN CONTENT -->
+            <main class="dashboard-container">
+
+                <!-- PAGE HEADING -->
+                <section class="dashboard-welcome">
+                    <div>
+                        <span class="section-label">FARM MANAGEMENT</span>
+                        <h1>Flock Management</h1>
+                        <p>
+                            Register your layer flocks and manage their
+                            population, age, and production information.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- API MESSAGE -->
+                <p
+                    id="flockApiMessage"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+                <!-- SUMMARY CARDS -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Registered Flocks</span>
+                            <span class="stat-icon">🐔</span>
+                        </div>
+                        <h2
+                            id="flock-count"
+                            data-flock-summary="totalFlocks"
+                        >0</h2>
+                        <p>Total registered groups</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Birds</span>
+                            <span class="stat-icon">📊</span>
+                        </div>
+                        <h2
+                            id="bird-count"
+                            data-flock-summary="totalBirds"
+                        >0</h2>
+                        <p>Birds in active flocks</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Active Flocks</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <h2
+                            id="active-count"
+                            data-flock-summary="activeFlocks"
+                        >0</h2>
+                        <p>Flocks currently active</p>
+                    </article>
+
+                </section>
+
+                
+                <!-- FLOCK LIST -->
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Registered Flocks</h2>
+                            <p>
+                                Search and review your flock information.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refresh-flocks-button"
+                            class="button button-secondary"
+                        >
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="form-group search-group">
+                        <label for="flockSearch">Search Flocks</label>
+                        <input
+                            type="search"
+                            id="flockSearch"
+                            placeholder="Search by name, purpose, or status..."
+                        >
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Flock Name</th>
+                                    <th>Birds</th>
+                                    <th>Age (weeks)</th>
+                                    <th>Purpose</th>
+                                    <th>Date Acquired</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="flockTableBody">
+                                <tr>
+                                    <td colspan="7">
+                                        Loading flock records...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="empty-message" hidden>
+                        No flocks registered yet.
+                        Use the form above to add one.
+                    </p>
+                </section>
+
+                <!-- REGISTER / EDIT FLOCK -->
+                <section
+                    class="dashboard-panel"
+                    id="flock-form-panel"
+                >
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2 id="flock-form-title">
+                                Register a New Flock
+                            </h2>
+                            <p>
+                                Enter the basic information for a flock.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="flockForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="flock-name">
+                                    Flock Name *
+                                </label>
+                                <input
+                                    type="text"
+                                    id="flock-name"
+                                    name="name"
+                                    placeholder="e.g. Layer Flock A"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bird-count-input">
+                                    Number of Birds *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="bird-count-input"
+                                    name="bird_count"
+                                    min="0"
+                                    step="1"
+                                    placeholder="e.g. 500"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="flock-age">
+                                    Average Age (weeks) *
+                                </label>
+                                <input
+                                    type="number"
+                                    id="flock-age"
+                                    name="age_weeks"
+                                    min="0"
+                                    step="0.1"
+                                    placeholder="e.g. 24"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="flock-purpose">
+                                    Purpose *
+                                </label>
+                                <select
+                                    id="flock-purpose"
+                                    name="purpose"
+                                    required
+                                >
+                                    <option value="">Select purpose</option>
+                                    <option value="Egg production">
+                                        Egg production
+                                    </option>
+                                    <option value="Replacement pullets">
+                                        Replacement pullets
+                                    </option>
+                                    <option value="Breeding">Breeding</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="flock-date">
+                                    Date Acquired
+                                </label>
+                                <input
+                                    type="date"
+                                    id="flock-date"
+                                    name="acquired_date"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="flock-status">
+                                    Flock Status
+                                </label>
+                                <select
+                                    id="flock-status"
+                                    name="status"
+                                >
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Sold">Sold</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="flock-notes">
+                                    Additional Notes
+                                </label>
+                                <textarea
+                                    id="flock-notes"
+                                    name="notes"
+                                    rows="3"
+                                    maxlength="2000"
+                                    placeholder="Optional information about this flock"
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                id="cancel-edit-button"
+                                class="button button-secondary"
+                                hidden
+                            >
+                                Cancel Edit
+                            </button>
+
+                            <button
+                                type="reset"
+                                id="clear-form-button"
+                                class="button button-secondary"
+                            >
+                                Clear Form
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="flock-submit-button"
+                                class="button button-primary"
+                            >
+                                Register Flock
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div class="footer-content">
+
+                    <a href="../index.html" class="logo footer-logo">
+                        <img
+                            src="../assets/LayerCare_logo.png"
+                            alt="LayerCare"
+                        >
+                        <span>LayerCare</span>
+                    </a>
+
+                    <p>
+                        Supporting better layer chicken health
+                        and farm record management.
+                    </p>
+
+                    <p class="copyright">
+                        &copy;
+                        <span id="current-year">2026</span>
+                        LayerCare. All rights reserved.
+                    </p>
+
+                </div>
+            </footer>
 
         </div>
-    </footer>
 
-    <!-- Page JavaScript -->
+    </div>
+
+    <!-- SIDEBAR JAVASCRIPT -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
+
+        const layout = document.getElementById("farmer-layout");
+        const menuButton = document.getElementById("farmer-menu-button");
+        const closeButton = document.getElementById("farmer-sidebar-close");
+        const overlay = document.getElementById("farmer-sidebar-overlay");
+
+        function openSidebar() {
+            layout.classList.add("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "true");
+            closeButton.focus();
+        }
+
+        function closeSidebar() {
+            layout.classList.remove("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        menuButton.addEventListener("click", openSidebar);
+        closeButton.addEventListener("click", closeSidebar);
+        overlay.addEventListener("click", closeSidebar);
+
+        document.querySelectorAll(".farmer-nav-link").forEach(link => {
+            link.addEventListener("click", closeSidebar);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                layout.classList.contains("sidebar-open")
+            ) {
+                closeSidebar();
+                menuButton.focus();
+            }
+        });
+
+    });
+    </script>
+
+    <!-- FLOCK MANAGEMENT JAVASCRIPT -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
         const API_URL = "/api/flocks";
 
         const form = document.getElementById("flockForm");
@@ -323,14 +517,14 @@
         let editingFlockId = null;
         let isLoading = false;
 
-        // Display status and error messages.
         function showMessage(message, isError = false) {
             messageElement.textContent = message;
             messageElement.hidden = !message;
-            messageElement.style.color = isError ? "#b42318" : "#16845b";
+            messageElement.style.color = isError
+                ? "#b42318"
+                : "#16845b";
         }
 
-        // Safely display values in the HTML table.
         function escapeHTML(value) {
             return String(value ?? "").replace(/[&<>"']/g, char => ({
                 "&": "&amp;",
@@ -341,7 +535,6 @@
             })[char]);
         }
 
-        // Send requests to the Flask API.
         async function apiRequest(url, options = {}) {
             const response = await fetch(url, {
                 ...options,
@@ -354,61 +547,74 @@
                 }
             });
 
-            const contentType = response.headers.get("content-type") || "";
+            const contentType =
+                response.headers.get("content-type") || "";
+
             let result;
 
             if (contentType.includes("application/json")) {
                 result = await response.json();
             } else {
-                const text = await response.text();
+                const responseText = await response.text();
+
                 throw new Error(
-                    text || `The server returned HTTP ${response.status}.`
+                    responseText ||
+                    `The server returned HTTP ${response.status}.`
                 );
             }
 
             if (!response.ok) {
                 throw new Error(
-                    result.message || `Request failed: HTTP ${response.status}.`
+                    result.message ||
+                    `Request failed: HTTP ${response.status}.`
                 );
             }
 
             return result;
         }
 
-        // Read a field using its HTML name attribute.
         function getFieldValue(name) {
             const field = form.elements.namedItem(name);
             return field ? field.value.trim() : "";
         }
 
-        // Update the summary cards.
         function updateSummary() {
+
             const totalFlocks = flocks.length;
 
-            const totalBirds = flocks.reduce(
-                (total, flock) => total + Number(flock.bird_count || 0),
-                0
-            );
+            // Count birds from active flocks only.
+            const totalBirds = flocks
+                .filter(flock => flock.status === "Active")
+                .reduce(
+                    (total, flock) =>
+                        total + Number(flock.bird_count || 0),
+                    0
+                );
 
             const activeFlocks = flocks.filter(
                 flock => flock.status === "Active"
             ).length;
 
-            document.querySelector('[data-flock-summary="totalFlocks"]')
-                .textContent = totalFlocks.toLocaleString();
+            document.querySelector(
+                '[data-flock-summary="totalFlocks"]'
+            ).textContent = totalFlocks.toLocaleString();
 
-            document.querySelector('[data-flock-summary="totalBirds"]')
-                .textContent = totalBirds.toLocaleString();
+            document.querySelector(
+                '[data-flock-summary="totalBirds"]'
+            ).textContent = totalBirds.toLocaleString();
 
-            document.querySelector('[data-flock-summary="activeFlocks"]')
-                .textContent = activeFlocks.toLocaleString();
+            document.querySelector(
+                '[data-flock-summary="activeFlocks"]'
+            ).textContent = activeFlocks.toLocaleString();
         }
-
-        // Render the flock table and apply the search filter.
+                        
         function renderFlocks() {
-            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            const searchTerm =
+                searchInput.value.trim().toLowerCase();
 
             const filteredFlocks = flocks.filter(flock => {
+
                 const searchableValues = [
                     flock.name,
                     flock.purpose,
@@ -418,11 +624,14 @@
                 ];
 
                 return searchableValues.some(value =>
-                    String(value || "").toLowerCase().includes(searchTerm)
+                    String(value || "")
+                        .toLowerCase()
+                        .includes(searchTerm)
                 );
             });
 
             if (filteredFlocks.length === 0) {
+
                 tableBody.innerHTML = `
                     <tr>
                         <td colspan="7">
@@ -440,13 +649,19 @@
             emptyMessage.hidden = true;
 
             tableBody.innerHTML = filteredFlocks.map(flock => `
+
                 <tr>
                     <td>${escapeHTML(flock.name)}</td>
-                    <td>${Number(flock.bird_count).toLocaleString()}</td>
+
+                    <td>
+                        ${Number(flock.bird_count).toLocaleString()}
+                    </td>
+
                     <td>${escapeHTML(flock.age_weeks)}</td>
                     <td>${escapeHTML(flock.purpose || "—")}</td>
                     <td>${escapeHTML(flock.acquired_date || "—")}</td>
                     <td>${escapeHTML(flock.status)}</td>
+
                     <td>
                         <button
                             type="button"
@@ -454,6 +669,15 @@
                             data-action="edit"
                             data-id="${Number(flock.id)}"
                         >Edit</button>
+
+                        ${flock.status === "Active" ? `
+                            <button
+                                type="button"
+                                class="button button-secondary"
+                                data-action="deactivate"
+                                data-id="${Number(flock.id)}"
+                            >Deactivate</button>
+                        ` : ""}
 
                         <button
                             type="button"
@@ -463,23 +687,30 @@
                         >Delete</button>
                     </td>
                 </tr>
+
             `).join("");
         }
 
-        // Load flock records from SQLite via Flask.
         async function loadFlocks() {
+
             if (isLoading) return;
 
             isLoading = true;
             refreshButton.disabled = true;
 
             try {
+
                 const result = await apiRequest(API_URL);
-                flocks = Array.isArray(result.data) ? result.data : [];
+
+                flocks = Array.isArray(result.data)
+                    ? result.data
+                    : [];
 
                 renderFlocks();
                 updateSummary();
+
             } catch (error) {
+
                 showMessage(
                     "Could not load flock records: " + error.message,
                     true
@@ -488,28 +719,33 @@
                 tableBody.innerHTML = `
                     <tr>
                         <td colspan="7">
-                            Could not load records. Please try refreshing.
+                            Could not load records.
+                            Please try refreshing.
                         </td>
                     </tr>
                 `;
+
             } finally {
+
                 isLoading = false;
                 refreshButton.disabled = false;
             }
         }
 
-        // Reset form and exit editing mode.
         function resetFlockForm() {
+
             form.reset();
             editingFlockId = null;
+
             formTitle.textContent = "Register a New Flock";
             submitButton.textContent = "Register Flock";
+
             cancelEditButton.hidden = true;
             clearFormButton.hidden = false;
         }
 
-        // Handle adding a new flock or updating an existing one.
         form.addEventListener("submit", async event => {
+
             event.preventDefault();
 
             const payload = {
@@ -517,7 +753,8 @@
                 bird_count: Number(getFieldValue("bird_count")),
                 age_weeks: Number(getFieldValue("age_weeks")),
                 purpose: getFieldValue("purpose"),
-                acquired_date: getFieldValue("acquired_date") || null,
+                acquired_date:
+                    getFieldValue("acquired_date") || null,
                 status: getFieldValue("status") || "Active",
                 notes: getFieldValue("notes")
             };
@@ -555,14 +792,21 @@
             cancelEditButton.disabled = true;
 
             try {
+
                 if (isEditing) {
-                    await apiRequest(`${API_URL}/${editingFlockId}`, {
-                        method: "PATCH",
-                        body: JSON.stringify(payload)
-                    });
+
+                    await apiRequest(
+                        `${API_URL}/${editingFlockId}`,
+                        {
+                            method: "PATCH",
+                            body: JSON.stringify(payload)
+                        }
+                    );
 
                     showMessage("Flock updated successfully.");
+
                 } else {
+
                     await apiRequest(API_URL, {
                         method: "POST",
                         body: JSON.stringify(payload)
@@ -573,65 +817,141 @@
 
                 resetFlockForm();
                 await loadFlocks();
+
             } catch (error) {
+
                 showMessage(error.message, true);
+
             } finally {
+
                 submitButton.disabled = false;
                 cancelEditButton.disabled = false;
             }
         });
 
-        // Handle clicks on Edit and Delete buttons.
         tableBody.addEventListener("click", async event => {
-            const button = event.target.closest("button[data-action]");
+
+            const button =
+                event.target.closest("button[data-action]");
 
             if (!button) return;
 
             const flockId = Number(button.dataset.id);
             const action = button.dataset.action;
-            const flock = flocks.find(item => Number(item.id) === flockId);
+
+            const flock = flocks.find(
+                item => Number(item.id) === flockId
+            );
 
             if (!flock) {
+
                 showMessage(
                     "Flock record not found. Please refresh the page.",
                     true
                 );
+
                 return;
             }
 
             if (action === "edit") {
+
                 editingFlockId = flockId;
 
-                form.elements.namedItem("name").value = flock.name || "";
+                form.elements.namedItem("name").value =
+                    flock.name || "";
+
                 form.elements.namedItem("bird_count").value =
                     flock.bird_count ?? 0;
+
                 form.elements.namedItem("age_weeks").value =
                     flock.age_weeks ?? 0;
+
                 form.elements.namedItem("purpose").value =
                     flock.purpose || "";
+
                 form.elements.namedItem("acquired_date").value =
                     flock.acquired_date || "";
+
                 form.elements.namedItem("status").value =
                     flock.status || "Active";
+
                 form.elements.namedItem("notes").value =
                     flock.notes || "";
 
                 formTitle.textContent = "Edit Flock";
                 submitButton.textContent = "Save Changes";
+
                 cancelEditButton.hidden = false;
                 clearFormButton.hidden = true;
 
                 showMessage(`Editing ${flock.name}.`);
+
                 formPanel.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
 
                 form.elements.namedItem("name").focus();
+
+                return;
+            }
+
+            if (action === "deactivate") {
+
+                if (flock.status !== "Active") {
+                    showMessage(
+                        "This flock is no longer active. Please refresh the records.",
+                        true
+                    );
+                    return;
+                }
+
+                const confirmed = window.confirm(
+                    `Are you sure you want to deactivate "${flock.name}"? ` +
+                    "The flock record and its associated history will be preserved."
+                );
+
+                if (!confirmed) return;
+
+                button.disabled = true;
+
+                try {
+
+                    await apiRequest(
+                        `${API_URL}/${flockId}`,
+                        {
+                            method: "PATCH",
+                            body: JSON.stringify({
+                                status: "Inactive"
+                            })
+                        }
+                    );
+
+                    if (editingFlockId === flockId) {
+                        resetFlockForm();
+                    }
+
+                    showMessage(
+                        `${flock.name} has been marked as Inactive.`
+                    );
+
+                    await loadFlocks();
+
+                } catch (error) {
+
+                    showMessage(
+                        "Could not deactivate flock: " + error.message,
+                        true
+                    );
+
+                    button.disabled = false;
+                }
+
                 return;
             }
 
             if (action === "delete") {
+
                 const confirmed = window.confirm(
                     `Are you sure you want to delete "${flock.name}"? ` +
                     "This action cannot be undone."
@@ -642,66 +962,77 @@
                 button.disabled = true;
 
                 try {
-                    await apiRequest(`${API_URL}/${flockId}`, {
-                        method: "DELETE"
-                    });
+
+                    await apiRequest(
+                        `${API_URL}/${flockId}`,
+                        {
+                            method: "DELETE"
+                        }
+                    );
 
                     if (editingFlockId === flockId) {
                         resetFlockForm();
                     }
 
                     showMessage("Flock deleted successfully.");
+
                     await loadFlocks();
+
                 } catch (error) {
+
                     showMessage(error.message, true);
                     button.disabled = false;
                 }
             }
         });
 
-        // Search without making a new API request.
         searchInput.addEventListener("input", renderFlocks);
 
-        // Cancel editing.
         cancelEditButton.addEventListener("click", () => {
+
             resetFlockForm();
             showMessage("Editing cancelled.");
         });
 
-        // Clear form and exit editing mode.
         clearFormButton.addEventListener("click", () => {
+
             editingFlockId = null;
+
             formTitle.textContent = "Register a New Flock";
             submitButton.textContent = "Register Flock";
+
             cancelEditButton.hidden = true;
             clearFormButton.hidden = false;
+
             showMessage("");
         });
 
-        // Refresh records from the server.
         refreshButton.addEventListener("click", loadFlocks);
 
-        // Footer year.
         document.getElementById("current-year").textContent =
             new Date().getFullYear();
 
-        // Initial load.
         loadFlocks();
     });
     </script>
 
+    <!-- SHARED APPLICATION JAVASCRIPT -->
     <script src="../js/app.js"></script>
 
+    <!-- AUTHENTICATION -->
     <script src="../js/auth.js"></script>
-<script>
+
+    <script>
     document.addEventListener("DOMContentLoaded", async () => {
+
         const user = await protectPage();
+
         if (user) {
-            // Optional: show the user's name somewhere
             console.log("Logged in as:", user.full_name);
         }
+
     });
-</script>
+    </script>
 
 </body>
 </html>

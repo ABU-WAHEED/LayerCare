@@ -1,0 +1,33 @@
+﻿# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and backups
+backend/instance/*.db
+backend/instance/*.db-*
+backend/instance/*backup*
+
+# Uploaded user files
+backend/uploads/
+
+# Local administrator creation script
+backend/create_admin.py
+
+# Test and temporary files
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.DS_Store
+Thumbs.db

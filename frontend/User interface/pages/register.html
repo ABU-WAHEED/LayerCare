@@ -3,149 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | LayerCare</title>
+
+    <title>Farmer Registration | LayerCare</title>
+
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 </head>
-<body>
 
+<body class="admin-login-page">
+
+    <!-- HEADER -->
     <header class="navbar">
+
         <a href="../index.html" class="logo">
             <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+            </div>
             <span>LayerCare</span>
         </a>
+
         <nav class="nav-links">
-            <a href="login.html">Login</a>
-            <a href="register.html" class="active">Register</a>
+            <a href="../index.html">&larr; Back to LayerCare homepage</a>
         </nav>
+
     </header>
 
-    <main class="dashboard-container">
 
-        <section class="dashboard-welcome">
-            <div>
-                <span class="section-label">CREATE ACCOUNT</span>
-                <h1>Register for LayerCare</h1>
-                <p>Create your free account to manage your poultry farm.</p>
-            </div>
+    <!-- MAIN CONTENT -->
+    <main class="admin-login-container">
+
+        <section class="admin-login-heading">
+
+            <span class="section-label">CREATE ACCOUNT</span>
+
+            <h1>Farmer Registration</h1>
+
+            <p>
+                Create your LayerCare account to manage your poultry
+                farm, monitor your flocks, and keep track of farm activities.
+            </p>
+
         </section>
 
-        <section class="dashboard-panel" style="max-width: 520px; margin: 0 auto;">
+
+        <!-- REGISTRATION PANEL -->
+        <section class="admin-login-panel">
+
+            <div class="admin-login-icon">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+            </div>
+
+            <h2>Get Started</h2>
+
+            <p class="admin-login-description">
+                Enter your details to create your farmer account.
+            </p>
+
 
             <form id="register-form">
 
                 <div class="form-group">
+
                     <label for="full_name">Full Name *</label>
-                    <input type="text" id="full_name" name="full_name" required
-                           placeholder="e.g. Abdussalam Hamza">
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
                 </div>
 
+
                 <div class="form-group">
+
                     <label for="email">Email Address *</label>
-                    <input type="email" id="email" name="email" required
-                           placeholder="e.g. you@example.com">
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
                 </div>
 
+
                 <div class="form-group">
+
                     <label for="password">Password *</label>
-                    <input type="password" id="password" name="password" required
-                           minlength="6" placeholder="At least 6 characters">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="At least 6 characters"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    >
+
                 </div>
 
+
                 <div class="form-group">
+
                     <label for="farm_name">Farm Name</label>
-                    <input type="text" id="farm_name" name="farm_name"
-                           placeholder="e.g. Muaz Poultry Farm">
+
+                    <input
+                        type="text"
+                        id="farm_name"
+                        name="farm_name"
+                        placeholder="Enter your farm name"
+                    >
+
                 </div>
+
 
                 <div class="form-group">
+
                     <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone"
-                           placeholder="e.g. 08012345678">
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="e.g. 08012345678"
+                        autocomplete="tel"
+                    >
+
                 </div>
 
-                <div class="form-actions">
-                    <button type="submit" class="button button-primary" style="width:100%">
+
+                <div class="admin-login-actions">
+
+                    <button
+                        type="submit"
+                        id="register-button"
+                        class="button button-primary"
+                    >
                         Create Account
                     </button>
+
                 </div>
 
             </form>
 
-            <p id="register-message" role="status" aria-live="polite"
-               style="margin-top:16px; text-align:center;"></p>
 
-            <p style="text-align:center; margin-top:20px;">
-                Already have an account?
-                <a href="login.html">Login here</a>
-            </p>
+            <!-- API RESPONSE MESSAGE -->
+            <p
+                id="register-message"
+                class="admin-login-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- LOGIN LINK -->
+            <div class="admin-login-notice">
+
+                <span>Already Registered?</span>
+
+                <p>
+                    Already have an account?
+                    <a href="login.html">Login here</a>
+                </p>
+
+            </div>
 
         </section>
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer class="footer">
+
         <div class="footer-content">
+
             <a href="../index.html" class="logo footer-logo">
+
                 <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                </div>
+
                 <span>LayerCare</span>
+
             </a>
+
             <p class="copyright">
-                &copy; <span id="current-year"></span> LayerCare. All rights reserved.
+                &copy;
+                <span id="current-year"></span>
+                LayerCare. All rights reserved.
             </p>
+
         </div>
+
     </footer>
 
-    <script>
-        document.getElementById("current-year").textContent = new Date().getFullYear();
 
-        const form = document.getElementById("register-form");
-        const message = document.getElementById("register-message");
-
-        form.addEventListener("submit", async function (event) {
-            event.preventDefault();
-
-            const payload = {
-                full_name: document.getElementById("full_name").value.trim(),
-                email: document.getElementById("email").value.trim(),
-                password: document.getElementById("password").value,
-                farm_name: document.getElementById("farm_name").value.trim() || null,
-                phone: document.getElementById("phone").value.trim() || null
-            };
-
-            message.style.color = "#16845b";
-            message.textContent = "Creating account…";
-
-            try {
-                const response = await fetch("/api/auth/register", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Registration failed.");
-                }
-
-                message.style.color = "#16845b";
-                message.textContent = "Account created successfully! Redirecting to login…";
-
-                setTimeout(() => {
-                    window.location.href = "login.html";
-                }, 1500);
-
-            } catch (error) {
-                message.style.color = "#b42318";
-                message.textContent = error.message;
-            }
-        });
-    </script>
+    <!-- SCRIPTS -->
+    <script src="../js/register.js"></script>
+    <script src="../js/visitor_tracking.js" defer></script>
 
 </body>
 </html>

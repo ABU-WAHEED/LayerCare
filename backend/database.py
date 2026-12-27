@@ -1,5 +1,6 @@
 
 import json
+import re
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -478,6 +479,118 @@ def _migrate_assessment_answers(connection):
     )
 
 
+def _migrate_flock_name_constraint(connection):
+    """
+    Allow flock names to be reused after a flock is no longer Active.
+
+    Older databases used UNIQUE(user_id, name), which applies to every
+    historical flock. Rebuild that table without the table-level
+    constraint, preserve all flock IDs and data, then enforce uniqueness
+    only for Active flocks with a partial unique index.
+    """
+    table_row = connection.execute(
+        """
+        SELECT sql
+        FROM sqlite_master
+        WHERE type = 'table' AND name = 'flocks'
+        """
+    ).fetchone()
+
+    if table_row is None:
+        return
+
+    table_sql = re.sub(r"\s+", "", table_row["sql"] or "").lower()
+    has_legacy_unique_constraint = "unique(user_id,name)" in table_sql
+
+    if not has_legacy_unique_constraint:
+        connection.execute(
+            """
+            CREATE UNIQUE INDEX IF NOT EXISTS
+                idx_unique_active_flock_name
+            ON flocks (user_id, name)
+            WHERE status = 'Active'
+            """
+        )
+        return
+
+    # PRAGMA foreign_keys can only be changed outside a transaction.
+    # The schema script has completed before this migration is called.
+    connection.commit()
+    connection.execute("PRAGMA foreign_keys = OFF")
+
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+
+        connection.execute(
+            """
+            CREATE TABLE flocks_new (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                name TEXT NOT NULL,
+                bird_count INTEGER NOT NULL DEFAULT 0
+                    CHECK (bird_count >= 0),
+                age_weeks REAL NOT NULL DEFAULT 0
+                    CHECK (age_weeks >= 0),
+                purpose TEXT,
+                acquired_date TEXT,
+                status TEXT NOT NULL DEFAULT 'Active',
+                notes TEXT,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id) ON DELETE CASCADE
+            )
+            """
+        )
+
+        connection.execute(
+            """
+            INSERT INTO flocks_new (
+                id, user_id, name, bird_count, age_weeks,
+                purpose, acquired_date, status, notes,
+                created_at, updated_at
+            )
+            SELECT
+                id, user_id, name, bird_count, age_weeks,
+                purpose, acquired_date, status, notes,
+                created_at, updated_at
+            FROM flocks
+            """
+        )
+
+        connection.execute("DROP TABLE flocks")
+        connection.execute(
+            "ALTER TABLE flocks_new RENAME TO flocks"
+        )
+
+        connection.execute(
+            """
+            CREATE UNIQUE INDEX idx_unique_active_flock_name
+            ON flocks (user_id, name)
+            WHERE status = 'Active'
+            """
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.execute("PRAGMA foreign_keys = ON")
+
+    violations = connection.execute(
+        "PRAGMA foreign_key_check"
+    ).fetchall()
+
+    if violations:
+        raise sqlite3.IntegrityError(
+            "Foreign-key validation failed after the flock table migration."
+        )
+
+
 # ============================================================
 # DATABASE INITIALIZATION
 # ============================================================
@@ -487,8 +600,8 @@ def init_db(db_path=None):
     Create LayerCare tables and initialize the assessment database.
 
     Existing users, sessions, flocks, farm records, vaccinations,
-    disease assessments, predictions, and historical answers are
-    preserved.
+    disease assessments, predictions, historical answers, and
+    aggregate page-view analytics are preserved.
     """
     with get_db_connection(db_path) as connection:
 
@@ -520,6 +633,21 @@ def init_db(db_path=None):
                     REFERENCES users(id) ON DELETE CASCADE
             );
 
+            CREATE TABLE IF NOT EXISTS page_view_counts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                page_path TEXT NOT NULL,
+                view_date TEXT NOT NULL,
+
+                view_count INTEGER NOT NULL DEFAULT 0
+                CHECK (view_count >= 0),
+
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                UNIQUE (page_path, view_date)
+            );
+
             CREATE TABLE IF NOT EXISTS flocks (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id INTEGER NOT NULL,
@@ -536,8 +664,7 @@ def init_db(db_path=None):
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
                 FOREIGN KEY (user_id)
-                    REFERENCES users(id) ON DELETE CASCADE,
-                UNIQUE (user_id, name)
+                    REFERENCES users(id) ON DELETE CASCADE
             );
 
             CREATE TABLE IF NOT EXISTS farm_records (
@@ -818,6 +945,7 @@ def init_db(db_path=None):
             """
         )
 
+        _migrate_flock_name_constraint(connection)
         _migrate_disease_assessments(connection)
         _migrate_assessment_answers(connection)
 
@@ -963,4 +1091,86 @@ def test_assessment_schema(db_path=None):
             "missing_preliminary_columns":
                 missing_preliminary_columns,
             "symptom_column_count": len(SYMPTOM_COLUMNS),
+        }
+
+
+def test_visitor_analytics_schema(db_path=None):
+    """
+    Verify that aggregate page-view analytics storage is ready.
+    """
+    with get_db_connection(db_path) as connection:
+        existing_tables = {
+            row["name"]
+            for row in connection.execute(
+                """
+                SELECT name
+                FROM sqlite_master
+                WHERE type = 'table'
+                """
+            ).fetchall()
+        }
+
+        table_exists = "page_view_counts" in existing_tables
+
+        if not table_exists:
+            return {
+                "visitor_analytics_ready": False,
+                "table_exists": False,
+                "missing_columns": [
+                    "page_path",
+                    "view_date",
+                    "view_count",
+                ],
+            }
+
+        columns = _get_columns(
+            connection,
+            "page_view_counts",
+        )
+
+        required_columns = {
+            "id",
+            "page_path",
+            "view_date",
+            "view_count",
+            "created_at",
+            "updated_at",
+        }
+
+        missing_columns = sorted(
+            required_columns - columns
+        )
+
+        unique_constraint_exists = False
+
+        indexes = connection.execute(
+            "PRAGMA index_list(page_view_counts)"
+        ).fetchall()
+
+        for index in indexes:
+            if index["unique"]:
+                index_columns = connection.execute(
+                    f"PRAGMA index_info('{index['name']}')"
+                ).fetchall()
+
+                indexed_columns = [
+                    row["name"] for row in index_columns
+                ]
+
+                if indexed_columns == [
+                    "page_path",
+                    "view_date",
+                ]:
+                    unique_constraint_exists = True
+                    break
+
+        return {
+            "visitor_analytics_ready": (
+                not missing_columns
+                and unique_constraint_exists
+            ),
+            "table_exists": table_exists,
+            "missing_columns": missing_columns,
+            "unique_page_date_constraint":
+                unique_constraint_exists,
         }

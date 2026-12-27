@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disease Assessments | LayerCare Admin</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+
+<body class="admin-dashboard-page">
+
+<div class="admin-layout" id="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+        <div class="admin-sidebar-brand">
+            <a href="admin_dashboard.html" class="admin-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                <span>LayerCare</span>
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="admin-sidebar-close"
+                    aria-label="Close navigation">
+                &times;
+            </button>
+        </div>
+
+        <div class="admin-sidebar-label">ADMINISTRATION</div>
+
+        <nav class="admin-navigation">
+
+            <a href="admin_dashboard.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin_visitors.html" class="admin-nav-link">
+                <span class="admin-nav-icon">◉</span>
+                <span>Visitor Analytics</span>
+            </a>
+
+            <a href="admin_users.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+
+            <a href="admin_assessments.html" class="admin-nav-link active">
+                <span class="admin-nav-icon">▤</span>
+                <span>Disease Assessments</span>
+            </a>
+
+            <a href="admin_flocks.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♧</span>
+                <span>Flock Statistics</span>
+            </a>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">✉</span>
+                <span>Feedback</span>
+            </div>
+
+            <div class="admin-nav-divider"></div>
+
+            <div class="admin-sidebar-label">SYSTEM</div>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">◷</span>
+                <span>Activity Logs</span>
+            </div>
+
+            <a href="admin_settings.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⚙</span>
+                <span>Admin Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+
+            <div class="admin-sidebar-user">
+                <div class="admin-avatar" id="sidebar-admin-avatar">A</div>
+
+                <div class="admin-sidebar-user-info">
+                    <strong id="sidebar-admin-name">Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button">
+                <span>↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="admin-sidebar-overlay"
+         id="admin-sidebar-overlay"></div>
+
+    <!-- MAIN AREA -->
+    <div class="admin-main-area">
+
+        <header class="admin-topbar">
+
+            <div class="admin-topbar-left">
+
+                <button type="button"
+                        class="admin-menu-button"
+                        id="admin-menu-button"
+                        aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="admin-topbar-label">
+                        LAYERCARE ADMINISTRATION
+                    </span>
+                    <h2>Disease Assessments</h2>
+                </div>
+
+            </div>
+
+            <div class="admin-topbar-right">
+
+                <div class="admin-topbar-profile">
+                    <div class="admin-avatar" id="header-admin-avatar">A</div>
+
+                    <div class="admin-profile-info">
+                        <strong id="header-admin-name">Administrator</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="admin-content">
+
+            <!-- PAGE HEADING AND REFRESH -->
+            <section class="admin-welcome-section">
+
+                <div class="admin-welcome-content">
+                    <span class="section-label">ANALYTICS</span>
+
+                    <h1>Disease Assessment Analytics</h1>
+
+                    <p>
+                        Monitor disease assessments, review final
+                        suspected disease distribution and analyse
+                        assessment activity over time.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="admin-refresh-button"
+                        id="refresh-assessments-button">
+                    ↻ Refresh data
+                </button>
+
+            </section>
+
+            <!-- ERROR MESSAGE -->
+            <div id="assessment-error"
+                 class="assessment-error-message"
+                 role="alert"
+                 hidden>
+                Unable to retrieve assessment analytics.
+            </div>
+
+            <!-- SUMMARY STATISTICS -->
+            <section class="admin-stats-grid assessment-stats-grid">
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">▤</div>
+
+                    <div>
+                        <span>Total Assessments</span>
+                        <strong id="total-assessments">0</strong>
+                        <small>All recorded assessments</small>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">✓</div>
+
+                    <div>
+                        <span>Completed Assessments</span>
+                        <strong id="completed-assessments">0</strong>
+                        <small>Assessments with completed workflows</small>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">!</div>
+
+                    <div>
+                        <span>Inconclusive Assessments</span>
+                        <strong id="inconclusive-assessments">0</strong>
+                        <small>Final outcome recorded as inconclusive</small>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">+</div>
+
+                    <div>
+                        <span>Suspected Assessments</span>
+                        <strong id="suspected-assessments">0</strong>
+                        <small>One final suspected disease identified</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DISEASE DISTRIBUTION -->
+            <section class="admin-dashboard-panel assessment-distribution-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Final Suspected Disease Distribution</h2>
+                        <p>
+                            Distribution of diseases identified as the
+                            final suspected outcome of completed assessments.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="distribution-loading"
+                     class="admin-empty-state">
+                    <p>Loading disease distribution...</p>
+                </div>
+
+                <div id="distribution-empty"
+                     class="admin-empty-state"
+                     hidden>
+                    <p>No finalized suspected disease results are available.</p>
+                </div>
+
+                <div id="distribution-list"
+                     class="assessment-distribution-list"
+                     hidden>
+                </div>
+
+            </section>
+
+            <!-- ASSESSMENT TRENDS -->
+            <section class="admin-dashboard-panel assessment-trends-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Assessment Trends</h2>
+                        <p>
+                            Daily number of finalized assessments
+                            within the selected date range.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="assessment-date-filter">
+
+                    <div class="assessment-date-field">
+                        <label for="assessment-start-date">
+                            Start date
+                        </label>
+
+                        <input type="date"
+                               id="assessment-start-date">
+                    </div>
+
+                    <div class="assessment-date-field">
+                        <label for="assessment-end-date">
+                            End date
+                        </label>
+
+                        <input type="date"
+                               id="assessment-end-date">
+                    </div>
+
+                    <div class="assessment-filter-actions">
+
+                        <button type="button"
+                                class="assessment-filter-button"
+                                id="apply-assessment-filter">
+                            Apply
+                        </button>
+
+                        <button type="button"
+                                class="assessment-reset-button"
+                                id="reset-assessment-filter">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="assessment-trend-range"
+                   id="assessment-trend-range">
+                    Loading assessment trends...
+                </p>
+
+                <div id="trends-loading"
+                     class="admin-empty-state">
+                    <p>Loading assessment trends...</p>
+                </div>
+
+                <div id="trends-error"
+                     class="admin-empty-state"
+                     hidden>
+                    <p id="trends-error-message">
+                        Unable to retrieve assessment trends.
+                    </p>
+                </div>
+
+                <div id="trends-chart-container"
+                     class="assessment-chart-container"
+                     hidden>
+
+                    <div id="assessment-bar-chart"
+                         class="assessment-bar-chart">
+                    </div>
+
+                </div>
+
+                <div class="assessment-trend-summary">
+
+                    <div>
+                        <span>Total finalized assessments</span>
+                        <strong id="trend-total-assessments">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Suspected outcomes</span>
+                        <strong id="trend-suspected-assessments">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Inconclusive outcomes</span>
+                        <strong id="trend-inconclusive-assessments">0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="admin-footer">
+            <p>
+                &copy; <span id="admin-current-year"></span>
+                LayerCare. All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="../js/admin_assessments.js"></script>
+
+</body>
+</html>

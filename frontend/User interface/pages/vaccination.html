@@ -11,784 +11,1268 @@
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 </head>
 
-<body>
+<body class="farmer-dashboard-page">
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="../index.html" class="logo">
-            <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-            <span>LayerCare</span>
-        </a>
+    <div class="farmer-layout" id="farmer-layout">
 
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="disease-detection.html">Disease Detection</a>
-            <a href="flock-management.html">Flocks</a>
-            <a href="farm-records.html">Farm Records</a>
-            <a href="vaccination.html" class="active">Vaccination</a>
-            <a href="reports.html">Reports</a>
-            <a href="settings.html">Me</a>
-        </nav>
-    </header>
+        <!-- Farmer Sidebar -->
+        <aside class="farmer-sidebar" id="farmer-sidebar">
 
-
-    <!-- Main Content -->
-    <main class="dashboard-container">
-
-        <!-- Page Heading -->
-        <section class="dashboard-welcome">
-            <div>
-                <span class="section-label">PREVENTIVE HEALTHCARE</span>
-
-                <h1>Vaccination Tracking</h1>
-
-                <p>
-                    Record completed vaccinations and organize
-                    vaccination history for your layer flocks.
-                </p>
-            </div>
-
-            <a href="dashboard.html" class="button button-secondary">
-                ← Back to Dashboard
-            </a>
-        </section>
-
-
-        <!-- Summary Cards -->
-        <section class="stats-grid">
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Vaccination Records</span>
-                    <span class="stat-icon">💉</span>
-                </div>
-
-                <h2 id="total-vaccinations">0</h2>
-
-                <p>Records entered in this session</p>
-            </article>
-
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Newcastle Disease</span>
-                    <span class="stat-icon">🐔</span>
-                </div>
-
-                <h2 id="newcastle-count">0</h2>
-
-                <p>Recorded vaccinations</p>
-            </article>
-
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Gumboro Disease</span>
-                    <span class="stat-icon">🛡️</span>
-                </div>
-
-                <h2 id="gumboro-count">0</h2>
-
-                <p>Recorded vaccinations</p>
-            </article>
-
-        </section>
-
-
-        <!-- Add Vaccination Record -->
-        <section class="dashboard-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h2>Add Vaccination Record</h2>
-
-                    <p>
-                        Enter details of a vaccination that has
-                        actually been administered.
-                    </p>
-                </div>
-            </div>
-
-
-            <form id="vaccination-form">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="vaccination-date">
-                            Administration Date *
-                        </label>
-
-                        <input
-                            type="date"
-                            id="vaccination-date"
-                            name="vaccinationDate"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="flock-name">Flock Name *</label>
-
-                        <input
-                            type="text"
-                            id="flock-name"
-                            name="flockName"
-                            placeholder="e.g. Layer Flock A"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="disease">Disease or Purpose *</label>
-
-                        <select id="disease" name="disease" required>
-                            <option value="">Select disease</option>
-
-                            <option value="Newcastle Disease">
-                                Newcastle Disease
-                            </option>
-
-                            <option value="Gumboro Disease">
-                                Gumboro Disease
-                            </option>
-
-                            <option value="Infectious Bronchitis">
-                                Infectious Bronchitis
-                            </option>
-
-                            <option value="Fowl Pox">
-                                Fowl Pox
-                            </option>
-
-                            <option value="Fowl Typhoid">
-                                Fowl Typhoid
-                            </option>
-
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="vaccine-name">Vaccine Name *</label>
-
-                        <input
-                            type="text"
-                            id="vaccine-name"
-                            name="vaccineName"
-                            placeholder="Enter product name"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="birds-vaccinated">
-                            Number of Birds Vaccinated *
-                        </label>
-
-                        <input
-                            type="number"
-                            id="birds-vaccinated"
-                            name="birdsVaccinated"
-                            min="1"
-                            step="1"
-                            placeholder="e.g. 500"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="administration-method">
-                            Administration Method *
-                        </label>
-
-                        <select
-                            id="administration-method"
-                            name="administrationMethod"
-                            required
-                        >
-                            <option value="">Select method</option>
-                            <option value="Drinking water">
-                                Drinking water
-                            </option>
-                            <option value="Eye drop">
-                                Eye drop
-                            </option>
-                            <option value="Nasal drop">
-                                Nasal drop
-                            </option>
-                            <option value="Injection">
-                                Injection
-                            </option>
-                            <option value="Spray">Spray</option>
-                            <option value="Wing web">
-                                Wing web
-                            </option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="batch-number">
-                            Batch or Lot Number
-                        </label>
-
-                        <input
-                            type="text"
-                            id="batch-number"
-                            name="batchNumber"
-                            placeholder="Product batch number"
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="administered-by">
-                            Administered By
-                        </label>
-
-                        <input
-                            type="text"
-                            id="administered-by"
-                            name="administeredBy"
-                            placeholder="Name of responsible person"
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="next-date">
-                            Next Scheduled Date (if advised)
-                        </label>
-
-                        <input
-                            type="date"
-                            id="next-date"
-                            name="nextDate"
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="vaccination-notes">
-                            Additional Notes
-                        </label>
-
-                        <textarea
-                            id="vaccination-notes"
-                            name="vaccinationNotes"
-                            rows="4"
-                            placeholder="Record observations or other relevant details..."
-                        ></textarea>
-                    </div>
-
-                </div>
-
-
-                <div class="form-actions">
-
-                    <button
-                        type="reset"
-                        class="button button-secondary"
-                    >
-                        Clear Form
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="button button-primary"
-                    >
-                        Save Vaccination
-                    </button>
-
-                </div>
-
-            </form>
-
-            <p id="vaccination-message" role="status" aria-live="polite"></p>
-
-        </section>
-
-
-        <!-- Vaccination History -->
-        <section class="dashboard-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h2>Vaccination History</h2>
-
-                    <p>
-                        Review and search recorded vaccinations.
-                    </p>
-                </div>
+            <div class="farmer-sidebar-brand">
+                <a href="../index.html" class="farmer-brand">
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                    <span>LayerCare</span>
+                </a>
 
                 <button
                     type="button"
-                    id="export-vaccinations"
-                    class="button button-primary"
+                    class="farmer-sidebar-close"
+                    id="farmer-sidebar-close"
+                    aria-label="Close navigation"
                 >
-                    Export CSV
+                    &times;
                 </button>
             </div>
 
+            <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
 
-            <div class="form-grid">
+            <nav class="farmer-navigation" aria-label="Farmer navigation">
 
-                <div class="form-group">
-                    <label for="search-vaccinations">
-                        Search Records
-                    </label>
+                <a href="dashboard.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
 
-                    <input
-                        type="search"
-                        id="search-vaccinations"
-                        placeholder="Search flock or vaccine..."
+                <a href="disease-detection.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">✚</span>
+                    <span>Disease Detection</span>
+                </a>
+
+                <a href="flock-management.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">🐔</span>
+                    <span>Flocks</span>
+                </a>
+
+                <a href="farm-records.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▤</span>
+                    <span>Farm Records</span>
+                </a>
+
+                <a href="vaccination.html"
+                   class="farmer-nav-link active"
+                   aria-current="page">
+                    <span class="farmer-nav-icon">💉</span>
+                    <span>Vaccination</span>
+                </a>
+
+                <div class="farmer-nav-divider"></div>
+
+                <a href="reports.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▥</span>
+                    <span>Reports</span>
+                </a>
+
+                <a href="settings.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⚙</span>
+                    <span>Me / Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="farmer-sidebar-footer">
+                <img
+                    src="../assets/LayerCare_logo.png"
+                    alt="LayerCare logo"
+                    class="farmer-sidebar-footer-logo"
+                >
+                <div>
+                    <strong>LayerCare</strong>
+                    <span>Farm Management</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Sidebar Overlay -->
+        <button
+            type="button"
+            class="farmer-sidebar-overlay"
+            id="farmer-sidebar-overlay"
+            aria-label="Close navigation menu"
+            tabindex="-1"
+        ></button>
+
+
+        <!-- Main Area -->
+        <div class="farmer-main-area">
+
+            <!-- Topbar -->
+            <header class="farmer-topbar">
+
+                <div class="farmer-topbar-left">
+
+                    <button
+                        type="button"
+                        class="farmer-menu-button"
+                        id="farmer-menu-button"
+                        aria-label="Open navigation menu"
+                        aria-controls="farmer-sidebar"
+                        aria-expanded="false"
                     >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div>
+                        <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                        <h2>Vaccination</h2>
+                    </div>
+
                 </div>
 
+                <a href="settings.html" class="farmer-topbar-profile">
+                    <span class="farmer-profile-icon">👤</span>
+                    <span>My Account</span>
+                </a>
 
-                <div class="form-group">
-                    <label for="filter-disease">
-                        Filter by Disease
-                    </label>
+            </header>
 
-                    <select id="filter-disease">
-                        <option value="">All Diseases</option>
-                        <option value="Newcastle Disease">
-                            Newcastle Disease
-                        </option>
-                        <option value="Gumboro Disease">
-                            Gumboro Disease
-                        </option>
-                        <option value="Infectious Bronchitis">
-                            Infectious Bronchitis
-                        </option>
-                        <option value="Fowl Pox">Fowl Pox</option>
-                        <option value="Fowl Typhoid">Fowl Typhoid</option>
-                        <option value="Other">Other</option>
-                    </select>
+
+            <!-- Main Content -->
+            <main class="dashboard-container">
+
+                <!-- Page Heading -->
+                <section class="dashboard-welcome">
+                    <div>
+                        <span class="section-label">PREVENTIVE HEALTHCARE</span>
+
+                        <h1>Vaccination Tracking</h1>
+
+                        <p>
+                            Record completed vaccinations and organize
+                            vaccination history for your layer flocks.
+                        </p>
+                    </div>
+                </section>
+
+
+                <!-- Summary Cards -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Vaccinations</span>
+                            <span class="stat-icon">💉</span>
+                        </div>
+
+                        <h2 id="total-vaccinations">0</h2>
+
+                        <p>Total recorded vaccinations</p>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Newcastle Disease</span>
+                            <span class="stat-icon">🐔</span>
+                        </div>
+
+                        <h2 id="newcastle-count">0</h2>
+
+                        <p>Recorded vaccinations</p>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Gumboro Disease</span>
+                            <span class="stat-icon">🛡️</span>
+                        </div>
+
+                        <h2 id="gumboro-count">0</h2>
+
+                        <p>Recorded vaccinations</p>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Salmonellosis</span>
+                            <span class="stat-icon">🐓</span>
+                        </div>
+
+                        <h2 id="salmonella-count">0</h2>
+
+                        <p>Recorded vaccinations</p>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Fowl Cholera</span>
+                            <span class="stat-icon">🩺</span>
+                        </div>
+
+                        <h2 id="fowl-cholera-count">0</h2>
+
+                        <p>Recorded vaccinations</p>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Coccidiosis</span>
+                            <span class="stat-icon">🐣</span>
+                        </div>
+
+                        <h2 id="coccidiosis-count">0</h2>
+
+                        <p>Recorded vaccinations</p>
+                    </article>
+
+                </section>
+
+                
+                <!-- Vaccination History -->
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Vaccination History</h2>
+
+                            <p>
+                                Review and search recorded vaccinations.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="export-vaccinations"
+                            class="button button-primary"
+                        >
+                            Export CSV
+                        </button>
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="search-vaccinations">
+                                Search Records
+                            </label>
+
+                            <input
+                                type="search"
+                                id="search-vaccinations"
+                                placeholder="Search flock or vaccine..."
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="filter-disease">
+                                Filter by Disease
+                            </label>
+
+                            <select id="filter-disease">
+                                <option value="">All Diseases</option>
+                                <option value="Newcastle Disease">Newcastle Disease</option>
+                                <option value="Gumboro Disease">Gumboro Disease</option>
+                                <option value="Salmonellosis">Salmonellosis</option>
+                                <option value="Fowl Cholera">Fowl Cholera</option>
+                                <option value="Coccidiosis">Coccidiosis</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Flock</th>
+                                    <th>Disease</th>
+                                    <th>Vaccine</th>
+                                    <th>Birds</th>
+                                    <th>Method</th>
+                                    <th>Next Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="vaccination-table-body">
+                                <!-- Records will appear here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="empty-vaccinations">
+                        No vaccination records yet.
+                    </p>
+
+                    <p class="data-note">
+                        Always follow the vaccine label and veterinary advice for product selection,
+                        handling, and vaccination schedules.
+                    </p>
+
+                </section>
+
+                <!-- Add Vaccination Record -->
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Add Vaccination Record</h2>
+
+                            <p>
+                                Enter details of a vaccination that has
+                                actually been administered.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <form id="vaccination-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="vaccination-date">
+                                    Administration Date *
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="vaccination-date"
+                                    name="vaccinationDate"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="flock-id">Select Flock *</label>
+
+                                <select
+                                    id="flock-id"
+                                    name="flockId"
+                                    required
+                                    disabled
+                                >
+                                    <option value="">Loading registered flocks...</option>
+                                </select>
+
+                                <p id="flock-help" class="data-note">
+                                    Select a flock registered under Flock Management.
+                                </p>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="disease">Disease *</label>
+
+                                <select id="disease" name="disease" required>
+                                    <option value="">Select disease</option>
+
+                                    <option value="Newcastle Disease">
+                                        Newcastle Disease
+                                    </option>
+
+                                    <option value="Gumboro Disease">
+                                        Gumboro Disease
+                                    </option>
+
+                                    <option value="Salmonellosis">
+                                        Salmonellosis
+                                    </option>
+
+                                    <option value="Fowl Cholera">
+                                        Fowl Cholera
+                                    </option>
+
+                                    <option value="Coccidiosis">
+                                        Coccidiosis
+                                    </option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="vaccine-name">Vaccine Name *</label>
+
+                                <input
+                                    type="text"
+                                    id="vaccine-name"
+                                    name="vaccineName"
+                                    placeholder="Enter product name"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="birds-vaccinated">
+                                    Number of Birds Vaccinated *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="birds-vaccinated"
+                                    name="birdsVaccinated"
+                                    min="1"
+                                    step="1"
+                                    placeholder="e.g. 500"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="administration-method">
+                                    Administration Method *
+                                </label>
+
+                                <select
+                                    id="administration-method"
+                                    name="administrationMethod"
+                                    required
+                                >
+                                    <option value="">Select method</option>
+                                    <option value="Drinking water">Drinking water</option>
+                                    <option value="Eye drop">Eye drop</option>
+                                    <option value="Nasal drop">Nasal drop</option>
+                                    <option value="Injection">Injection</option>
+                                    <option value="Spray">Spray</option>
+                                    <option value="Wing web">Wing web</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="batch-number">
+                                    Batch or Lot Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="batch-number"
+                                    name="batchNumber"
+                                    placeholder="Product batch number"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="administered-by">
+                                    Administered By
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="administered-by"
+                                    name="administeredBy"
+                                    placeholder="Name of responsible person"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="next-date">
+                                    Next Scheduled Date (if advised)
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="next-date"
+                                    name="nextDate"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="vaccination-notes">
+                                    Additional Notes
+                                </label>
+
+                                <textarea
+                                    id="vaccination-notes"
+                                    name="vaccinationNotes"
+                                    rows="4"
+                                    placeholder="Record observations or other relevant details..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                class="button button-secondary"
+                            >
+                                Clear Form
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="save-vaccination-button"
+                                class="button button-primary"
+                                disabled
+                            >
+                                Save Vaccination
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="vaccination-message" role="status" aria-live="polite"></p>
+
+                </section>
+
+
+
+            </main>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+
+                    <a href="../index.html" class="logo footer-logo">
+                        <div class="logo">
+                            <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                        </div>
+                        <span>LayerCare</span>
+                    </a>
+
+                    <p>
+                        Supporting better layer chicken health
+                        and farm record management.
+                    </p>
+
+                    <p class="copyright">
+                        &copy; <span id="current-year">2026</span>
+                        LayerCare. All rights reserved.
+                    </p>
+
                 </div>
-
-            </div>
-
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Flock</th>
-                            <th>Disease</th>
-                            <th>Vaccine</th>
-                            <th>Birds</th>
-                            <th>Method</th>
-                            <th>Next Date</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="vaccination-table-body">
-                        <!-- Records will appear here -->
-                    </tbody>
-                </table>
-            </div>
-
-            <p id="empty-vaccinations">
-                No vaccination records yet.
-            </p>
-
-            <p class="data-note">
-                Vaccination records are saved permanently in the LayerCare SQLite database
-                through the Flask backend.
-                Always follow the vaccine label and veterinary advice for product selection,
-                handling, and vaccination schedules.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-
-            <a href="../index.html" class="logo footer-logo">
-                <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-                <span>LayerCare</span>
-            </a>
-
-            <p>
-                Supporting better layer chicken health
-                and farm record management.
-            </p>
-
-            <p class="copyright">
-                &copy; <span id="current-year">2026</span>
-                LayerCare. All rights reserved.
-            </p>
+            </footer>
 
         </div>
-    </footer>
+    </div>
 
 
-    <!-- JavaScript -->
+    <!-- Authentication -->
+    <script src="../js/auth.js"></script>
+
+
+    <!-- Vaccination and Sidebar JavaScript -->
     <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "/api/vaccinations";
+    document.addEventListener("DOMContentLoaded", async () => {
 
-    const form = document.getElementById("vaccination-form");
-    const tableBody = document.getElementById("vaccination-table-body");
-    const searchInput = document.getElementById("search-vaccinations");
-    const diseaseFilter = document.getElementById("filter-disease");
-    const messageElement = document.getElementById("vaccination-message");
-    const emptyMessage = document.getElementById("empty-vaccinations");
-    const exportButton = document.getElementById("export-vaccinations");
+        // ==========================================================
+        // SIDEBAR INTERACTIONS
+        // ==========================================================
 
-    let vaccinations = [];
-    let isLoading = false;
+        const layout = document.getElementById("farmer-layout");
+        const menuButton = document.getElementById("farmer-menu-button");
+        const closeButton = document.getElementById("farmer-sidebar-close");
+        const overlay = document.getElementById("farmer-sidebar-overlay");
 
-    // Default administration date
-    document.getElementById("vaccination-date").value =
-        new Date().toLocaleDateString("en-CA");
+        function openSidebar() {
+            layout.classList.add("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "true");
+            closeButton.focus();
+        }
 
-    // Footer year
-    document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+        function closeSidebar() {
+            layout.classList.remove("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
 
-    // ----------------------------------------------------------
-    // Helpers
-    // ----------------------------------------------------------
+        menuButton.addEventListener("click", openSidebar);
 
-    function showMessage(message, isError = false) {
-        messageElement.textContent = message;
-        messageElement.style.color = isError ? "#b42318" : "#16845b";
-    }
+        closeButton.addEventListener("click", () => {
+            closeSidebar();
+            menuButton.focus();
+        });
 
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
-    }
+        overlay.addEventListener("click", closeSidebar);
 
-    async function apiRequest(url, options = {}) {
-        const response = await fetch(url, {
-            ...options,
-            headers: {
-                "Accept": "application/json",
-                ...(options.body ? { "Content-Type": "application/json" } : {}),
-                ...options.headers
+        document.querySelectorAll(".farmer-nav-link").forEach(link => {
+            link.addEventListener("click", closeSidebar);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                layout.classList.contains("sidebar-open")
+            ) {
+                closeSidebar();
+                menuButton.focus();
             }
         });
 
-        const contentType = response.headers.get("content-type") || "";
-        let result;
 
-        if (contentType.includes("application/json")) {
-            result = await response.json();
-        } else {
-            const text = await response.text();
-            throw new Error(text || `Server returned HTTP ${response.status}.`);
-        }
+        // ==========================================================
+        // AUTHENTICATION
+        // ==========================================================
 
-        if (!response.ok) {
-            throw new Error(result.message || `Request failed: HTTP ${response.status}.`);
-        }
+        if (typeof protectPage === "function") {
+            const user = await protectPage();
 
-        return result;
-    }
+            if (!user) {
+                return;
+            }
 
-    // ----------------------------------------------------------
-    // Summary cards
-    // ----------------------------------------------------------
-
-    function updateSummary() {
-        document.getElementById("total-vaccinations").textContent =
-            vaccinations.length.toLocaleString();
-
-        document.getElementById("newcastle-count").textContent =
-            vaccinations.filter(v => v.disease === "Newcastle Disease")
-                .length.toLocaleString();
-
-        document.getElementById("gumboro-count").textContent =
-            vaccinations.filter(v => v.disease === "Gumboro Disease")
-                .length.toLocaleString();
-    }
-
-    // ----------------------------------------------------------
-    // Render table
-    // ----------------------------------------------------------
-
-    function renderVaccinations() {
-        const query = searchInput.value.trim().toLowerCase();
-        const selectedDisease = diseaseFilter.value;
-
-        const filtered = vaccinations.filter(record => {
-            const matchesSearch =
-                String(record.vaccine_name || "").toLowerCase().includes(query) ||
-                String(record.disease || "").toLowerCase().includes(query) ||
-                String(record.notes || "").toLowerCase().includes(query) ||
-                String(record.administered_by || "").toLowerCase().includes(query);
-
-            const matchesDisease =
-                !selectedDisease || record.disease === selectedDisease;
-
-            return matchesSearch && matchesDisease;
-        });
-
-        if (filtered.length === 0) {
-            tableBody.innerHTML = `
-                <tr>
-                    <td colspan="8">
-                        ${vaccinations.length === 0
-                            ? "No vaccination records yet."
-                            : "No matching records found."}
-                    </td>
-                </tr>
-            `;
-            emptyMessage.hidden = true;
-            updateSummary();
-            return;
-        }
-
-        emptyMessage.hidden = true;
-
-        tableBody.innerHTML = filtered.map(record => `
-            <tr>
-                <td>${escapeHTML(record.administration_date)}</td>
-                <td>${record.flock_id ? "#" + record.flock_id : "—"}</td>
-                <td>${escapeHTML(record.disease)}</td>
-                <td>${escapeHTML(record.vaccine_name)}</td>
-                <td>${Number(record.birds_vaccinated).toLocaleString()}</td>
-                <td>${escapeHTML(record.administration_method)}</td>
-                <td>${escapeHTML(record.next_scheduled_date || "Not specified")}</td>
-                <td>
-                    <button
-                        type="button"
-                        class="button button-secondary"
-                        data-action="delete"
-                        data-id="${Number(record.id)}"
-                    >Delete</button>
-                </td>
-            </tr>
-        `).join("");
-
-        updateSummary();
-    }
-
-    // ----------------------------------------------------------
-    // Load records from the API
-    // ----------------------------------------------------------
-
-    async function loadVaccinations() {
-        if (isLoading) return;
-        isLoading = true;
-
-        try {
-            const result = await apiRequest(API_URL);
-            vaccinations = Array.isArray(result.data) ? result.data : [];
-            renderVaccinations();
-        } catch (error) {
-            showMessage("Could not load records: " + error.message, true);
-            tableBody.innerHTML = `
-                <tr>
-                    <td colspan="8">Could not load records. Please refresh the page.</td>
-                </tr>
-            `;
-        } finally {
-            isLoading = false;
-        }
-    }
-
-    // ----------------------------------------------------------
-    // Create a new record
-    // ----------------------------------------------------------
-
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const payload = {
-            administration_date: document.getElementById("vaccination-date").value,
-            disease: document.getElementById("disease").value,
-            vaccine_name: document.getElementById("vaccine-name").value.trim(),
-            birds_vaccinated: Number(document.getElementById("birds-vaccinated").value),
-            administration_method: document.getElementById("administration-method").value,
-            batch_number: document.getElementById("batch-number").value.trim() || null,
-            administered_by: document.getElementById("administered-by").value.trim() || null,
-            next_scheduled_date: document.getElementById("next-date").value || null,
-            notes: document.getElementById("vaccination-notes").value.trim() || null
-        };
-
-        // Basic client-side checks
-        if (
-            !payload.administration_date ||
-            !payload.disease ||
-            !payload.vaccine_name ||
-            !Number.isInteger(payload.birds_vaccinated) ||
-            payload.birds_vaccinated < 1 ||
-            !payload.administration_method
-        ) {
-            showMessage("Please complete all required fields correctly.", true);
-            return;
-        }
-
-        if (
-            payload.next_scheduled_date &&
-            payload.next_scheduled_date < payload.administration_date
-        ) {
-            showMessage(
-                "The next scheduled date cannot be before the administration date.",
-                true
-            );
-            return;
-        }
-
-        const submitButton = form.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-
-        try {
-            await apiRequest(API_URL, {
-                method: "POST",
-                body: JSON.stringify(payload)
-            });
-
-            showMessage("Vaccination record saved successfully.");
-            form.reset();
-            document.getElementById("vaccination-date").value =
-                new Date().toLocaleDateString("en-CA");
-
-            await loadVaccinations();
-        } catch (error) {
-            showMessage(error.message, true);
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-
-    // ----------------------------------------------------------
-    // Delete a record
-    // ----------------------------------------------------------
-
-    tableBody.addEventListener("click", async event => {
-        const button = event.target.closest("button[data-action='delete']");
-        if (!button) return;
-
-        const recordId = Number(button.dataset.id);
-        const record = vaccinations.find(r => Number(r.id) === recordId);
-
-        if (!record) {
-            showMessage("Record not found. Please refresh.", true);
-            return;
-        }
-
-        const confirmed = window.confirm(
-            `Delete the vaccination record from ${record.administration_date} (${record.disease})?`
-        );
-        if (!confirmed) return;
-
-        button.disabled = true;
-
-        try {
-            await apiRequest(`${API_URL}/${recordId}`, {
-                method: "DELETE"
-            });
-
-            showMessage("Vaccination record deleted successfully.");
-            await loadVaccinations();
-        } catch (error) {
-            showMessage(error.message, true);
-            button.disabled = false;
-        }
-    });
-
-    // ----------------------------------------------------------
-    // Search & filter
-    // ----------------------------------------------------------
-
-    searchInput.addEventListener("input", renderVaccinations);
-    diseaseFilter.addEventListener("change", renderVaccinations);
-
-    // ----------------------------------------------------------
-    // Export CSV
-    // ----------------------------------------------------------
-
-    exportButton.addEventListener("click", () => {
-        if (vaccinations.length === 0) {
-            alert("There are no vaccination records to export.");
-            return;
-        }
-
-        const headers = [
-            "Date", "Flock ID", "Disease", "Vaccine", "Birds Vaccinated",
-            "Method", "Batch Number", "Administered By",
-            "Next Scheduled Date", "Notes"
-        ];
-
-        const escapeCSV = value =>
-            '"' + String(value ?? "").replace(/"/g, '""') + '"';
-
-        const rows = vaccinations.map(r => [
-            r.administration_date,
-            r.flock_id ?? "",
-            r.disease,
-            r.vaccine_name,
-            r.birds_vaccinated,
-            r.administration_method,
-            r.batch_number ?? "",
-            r.administered_by ?? "",
-            r.next_scheduled_date ?? "",
-            r.notes ?? ""
-        ]);
-
-        const csvContent = [headers, ...rows]
-            .map(row => row.map(escapeCSV).join(","))
-            .join("\r\n");
-
-        const blob = new Blob(
-            ["\uFEFF" + csvContent],
-            { type: "text/csv;charset=utf-8;" }
-        );
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "layercare-vaccination-records.csv";
-        link.click();
-        URL.revokeObjectURL(url);
-    });
-
-    // ----------------------------------------------------------
-    // Initial load
-    // ----------------------------------------------------------
-
-    loadVaccinations();
-});
-</script>
-<script src="../js/auth.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", async () => {
-        const user = await protectPage();
-        if (user) {
-            // Optional: show the user's name somewhere
             console.log("Logged in as:", user.full_name);
         }
+
+
+        // ==========================================================
+        // VACCINATION CONFIGURATION
+        // ==========================================================
+
+        const API_URL = "/api/vaccinations";
+        const FLOCK_API_URL = "/api/flocks";
+
+        const form = document.getElementById("vaccination-form");
+        const tableBody = document.getElementById("vaccination-table-body");
+        const searchInput = document.getElementById("search-vaccinations");
+        const diseaseFilter = document.getElementById("filter-disease");
+        const messageElement = document.getElementById("vaccination-message");
+        const emptyMessage = document.getElementById("empty-vaccinations");
+        const exportButton = document.getElementById("export-vaccinations");
+
+        const flockSelect = document.getElementById("flock-id");
+        const flockHelp = document.getElementById("flock-help");
+        const submitButton = document.getElementById("save-vaccination-button");
+
+        const supportedDiseases = [
+            "Newcastle Disease",
+            "Gumboro Disease",
+            "Salmonellosis",
+            "Fowl Cholera",
+            "Coccidiosis"
+        ];
+
+        let vaccinations = [];
+        let flocks = [];
+        let isLoading = false;
+        let flocksLoaded = false;
+
+        // Default administration date
+        document.getElementById("vaccination-date").value =
+            new Date().toLocaleDateString("en-CA");
+
+        // Footer year
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+
+
+        // ----------------------------------------------------------
+        // Helpers
+        // ----------------------------------------------------------
+
+        function showMessage(message, isError = false) {
+            messageElement.textContent = message;
+            messageElement.style.color = isError ? "#b42318" : "#16845b";
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        async function apiRequest(url, options = {}) {
+
+            const response = await fetch(url, {
+                ...options,
+                credentials: "same-origin",
+                headers: {
+                    "Accept": "application/json",
+                    ...(options.body
+                        ? { "Content-Type": "application/json" }
+                        : {}),
+                    ...options.headers
+                }
+            });
+
+            const contentType =
+                response.headers.get("content-type") || "";
+
+            let result;
+
+            if (contentType.includes("application/json")) {
+                result = await response.json();
+            } else {
+                const responseText = await response.text();
+
+                throw new Error(
+                    responseText ||
+                    `Server returned HTTP ${response.status}.`
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message ||
+                    `Request failed: HTTP ${response.status}.`
+                );
+            }
+
+            return result;
+        }
+
+
+        // ----------------------------------------------------------
+        // Flock Dropdown
+        // ----------------------------------------------------------
+
+        function updateSubmitAvailability() {
+            const hasFlocks = flocksLoaded && flocks.length > 0;
+
+            submitButton.disabled = !hasFlocks;
+
+            flockSelect.disabled = !hasFlocks;
+        }
+
+        async function loadFlocks() {
+
+flockSelect.disabled = true;
+
+flockSelect.innerHTML = `
+    <option value="">Loading active flocks...</option>
+`;
+
+flocksLoaded = false;
+flocks = [];
+
+updateSubmitAvailability();
+
+try {
+
+    const result = await apiRequest(FLOCK_API_URL);
+
+    const registeredFlocks = Array.isArray(result.data)
+        ? result.data
+        : [];
+
+    // Only active flocks can receive new vaccination records.
+    flocks = registeredFlocks.filter(flock =>
+        String(flock.status || "").trim().toLowerCase() === "active"
+    );
+
+    if (flocks.length === 0) {
+
+        flockSelect.innerHTML = `
+            <option value="">No active flocks available</option>
+        `;
+
+        flockHelp.innerHTML = `
+            You currently have no active flocks.
+            <a href="flock-management.html">Register or activate a flock</a>
+            before adding a vaccination record.
+        `;
+
+        flocksLoaded = true;
+        updateSubmitAvailability();
+
+        return;
+    }
+
+    flockSelect.innerHTML = `
+        <option value="">Select an active flock</option>
+        ${flocks.map(flock => `
+            <option value="${Number(flock.id)}">
+                ${escapeHTML(flock.name)}
+            </option>
+        `).join("")}
+    `;
+
+    flockHelp.textContent =
+        "Select an active flock that received this vaccination.";
+
+    flocksLoaded = true;
+    updateSubmitAvailability();
+
+} catch (error) {
+
+    flockSelect.innerHTML = `
+        <option value="">Could not load active flocks</option>
+    `;
+
+    flockHelp.textContent =
+        "Unable to retrieve your active flocks. Please refresh the page or try again.";
+
+    showMessage(
+        "Could not load active flocks: " + error.message,
+        true
+    );
+
+    flocksLoaded = false;
+    updateSubmitAvailability();
+}
+}
+        // ----------------------------------------------------------
+        // Summary Cards
+        // ----------------------------------------------------------
+// ----------------------------------------------------------
+// Summary Cards — Active Flocks Only
+// ----------------------------------------------------------
+
+function updateSummary() {
+
+// Only count vaccination records belonging to active flocks.
+const activeFlockIds = new Set(
+    flocks.map(flock => String(flock.id))
+);
+
+const activeVaccinations = vaccinations.filter(record =>
+    activeFlockIds.has(String(record.flock_id))
+);
+
+document.getElementById("total-vaccinations").textContent =
+    activeVaccinations.length.toLocaleString();
+
+document.getElementById("newcastle-count").textContent =
+    activeVaccinations.filter(
+        v => v.disease === "Newcastle Disease"
+    ).length.toLocaleString();
+
+document.getElementById("gumboro-count").textContent =
+    activeVaccinations.filter(
+        v => v.disease === "Gumboro Disease"
+    ).length.toLocaleString();
+
+document.getElementById("salmonella-count").textContent =
+    activeVaccinations.filter(
+        v => v.disease === "Salmonellosis"
+    ).length.toLocaleString();
+
+document.getElementById("fowl-cholera-count").textContent =
+    activeVaccinations.filter(
+        v => v.disease === "Fowl Cholera"
+    ).length.toLocaleString();
+
+document.getElementById("coccidiosis-count").textContent =
+    activeVaccinations.filter(
+        v => v.disease === "Coccidiosis"
+    ).length.toLocaleString();
+}
+        // ----------------------------------------------------------
+        // Render Vaccination Table
+        // ----------------------------------------------------------
+
+        function renderVaccinations() {
+
+            updateSummary();
+
+            const query = searchInput.value.trim().toLowerCase();
+            const selectedDisease = diseaseFilter.value;
+
+            const filtered = vaccinations.filter(record => {
+
+                const matchesSearch =
+                    String(record.flock_name || "").toLowerCase().includes(query) ||
+                    String(record.vaccine_name || "").toLowerCase().includes(query) ||
+                    String(record.disease || "").toLowerCase().includes(query) ||
+                    String(record.notes || "").toLowerCase().includes(query) ||
+                    String(record.administered_by || "").toLowerCase().includes(query);
+
+                const matchesDisease =
+                    !selectedDisease ||
+                    record.disease === selectedDisease;
+
+                return matchesSearch && matchesDisease;
+            });
+
+
+            if (filtered.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8">
+                            ${vaccinations.length === 0
+                                ? "No vaccination records yet."
+                                : "No matching records found."}
+                        </td>
+                    </tr>
+                `;
+
+                emptyMessage.hidden = true;
+
+                return;
+            }
+
+            emptyMessage.hidden = true;
+
+            tableBody.innerHTML = filtered.map(record => `
+
+                <tr>
+                    <td>${escapeHTML(record.administration_date)}</td>
+                    <td>${escapeHTML(record.flock_name || "—")}</td>
+                    <td>${escapeHTML(record.disease)}</td>
+                    <td>${escapeHTML(record.vaccine_name)}</td>
+                    <td>${Number(record.birds_vaccinated || 0).toLocaleString()}</td>
+                    <td>${escapeHTML(record.administration_method)}</td>
+                    <td>${escapeHTML(record.next_scheduled_date || "Not specified")}</td>
+
+                    <td>
+                        <button
+                            type="button"
+                            class="button button-secondary"
+                            data-action="delete"
+                            data-id="${Number(record.id)}"
+                        >
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+            `).join("");
+        }
+
+
+        // ----------------------------------------------------------
+        // Load Vaccination Records
+        // ----------------------------------------------------------
+
+        async function loadVaccinations() {
+
+            if (isLoading) return;
+
+            isLoading = true;
+
+            try {
+
+                const result = await apiRequest(API_URL);
+
+                vaccinations = Array.isArray(result.data)
+                    ? result.data
+                    : [];
+
+                renderVaccinations();
+
+            } catch (error) {
+
+                showMessage(
+                    "Could not load records: " + error.message,
+                    true
+                );
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8">
+                            Could not load records. Please refresh the page.
+                        </td>
+                    </tr>
+                `;
+
+            } finally {
+                isLoading = false;
+            }
+        }
+
+
+        // ----------------------------------------------------------
+        // Create a New Vaccination Record
+        // ----------------------------------------------------------
+
+        form.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const selectedFlockId = Number(flockSelect.value);
+
+            const selectedFlock = flocks.find(
+                flock => Number(flock.id) === selectedFlockId
+            );
+
+            if (
+                !flocksLoaded ||
+                !selectedFlock ||
+                !Number.isInteger(selectedFlockId) ||
+                selectedFlockId < 1
+            ) {
+
+                showMessage(
+                    "Please select a valid active flock.",
+                    true
+                );
+
+                return;
+            }
+
+
+            const payload = {
+
+                administration_date:
+                    document.getElementById("vaccination-date").value,
+
+                flock_id: selectedFlockId,
+
+                disease:
+                    document.getElementById("disease").value,
+
+                vaccine_name:
+                    document.getElementById("vaccine-name").value.trim(),
+
+                birds_vaccinated:
+                    Number(document.getElementById("birds-vaccinated").value),
+
+                administration_method:
+                    document.getElementById("administration-method").value,
+
+                batch_number:
+                    document.getElementById("batch-number").value.trim() || null,
+
+                administered_by:
+                    document.getElementById("administered-by").value.trim() || null,
+
+                next_scheduled_date:
+                    document.getElementById("next-date").value || null,
+
+                notes:
+                    document.getElementById("vaccination-notes").value.trim() || null
+            };
+
+
+            // Client-side validation
+            if (
+                !payload.administration_date ||
+                !supportedDiseases.includes(payload.disease) ||
+                !payload.vaccine_name ||
+                !Number.isInteger(payload.birds_vaccinated) ||
+                payload.birds_vaccinated < 1 ||
+                !payload.administration_method
+            ) {
+
+                showMessage(
+                    "Please complete all required fields correctly.",
+                    true
+                );
+
+                return;
+            }
+
+
+            if (
+                payload.next_scheduled_date &&
+                payload.next_scheduled_date < payload.administration_date
+            ) {
+
+                showMessage(
+                    "The next scheduled date cannot be before the administration date.",
+                    true
+                );
+
+                return;
+            }
+
+
+            submitButton.disabled = true;
+
+            try {
+
+                await apiRequest(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+
+                showMessage(
+                    "Vaccination record saved successfully."
+                );
+
+                form.reset();
+
+                document.getElementById("vaccination-date").value =
+                    new Date().toLocaleDateString("en-CA");
+
+                await loadVaccinations();
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+
+            } finally {
+                updateSubmitAvailability();
+            }
+        });
+
+
+        // ----------------------------------------------------------
+        // Delete a Vaccination Record
+        // ----------------------------------------------------------
+
+        tableBody.addEventListener("click", async event => {
+
+            const button = event.target.closest(
+                "button[data-action='delete']"
+            );
+
+            if (!button) return;
+
+            const recordId = Number(button.dataset.id);
+
+            const record = vaccinations.find(
+                r => Number(r.id) === recordId
+            );
+
+            if (!record) {
+
+                showMessage(
+                    "Record not found. Please refresh.",
+                    true
+                );
+
+                return;
+            }
+
+
+            const confirmed = window.confirm(
+                `Delete the vaccination record from ${record.administration_date} (${record.disease})?`
+            );
+
+            if (!confirmed) return;
+
+            button.disabled = true;
+
+            try {
+
+                await apiRequest(`${API_URL}/${recordId}`, {
+                    method: "DELETE"
+                });
+
+                showMessage(
+                    "Vaccination record deleted successfully."
+                );
+
+                await loadVaccinations();
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+                button.disabled = false;
+            }
+        });
+
+
+        // ----------------------------------------------------------
+        // Search and Filter
+        // ----------------------------------------------------------
+
+        searchInput.addEventListener(
+            "input",
+            renderVaccinations
+        );
+
+        diseaseFilter.addEventListener(
+            "change",
+            renderVaccinations
+        );
+
+
+        // ----------------------------------------------------------
+        // Export Vaccination Records to CSV
+        // ----------------------------------------------------------
+
+        exportButton.addEventListener("click", () => {
+
+            if (vaccinations.length === 0) {
+
+                alert(
+                    "There are no vaccination records to export."
+                );
+
+                return;
+            }
+
+
+            const headers = [
+                "Date",
+                "Flock",
+                "Disease",
+                "Vaccine",
+                "Birds Vaccinated",
+                "Method",
+                "Batch Number",
+                "Administered By",
+                "Next Scheduled Date",
+                "Notes"
+            ];
+
+
+            const escapeCSV = value =>
+                '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+
+            const rows = vaccinations.map(record => [
+
+                record.administration_date,
+                record.flock_name ?? "",
+                record.disease,
+                record.vaccine_name,
+                record.birds_vaccinated,
+                record.administration_method,
+                record.batch_number ?? "",
+                record.administered_by ?? "",
+                record.next_scheduled_date ?? "",
+                record.notes ?? ""
+
+            ]);
+
+
+            const csvContent = [headers, ...rows]
+                .map(row => row.map(escapeCSV).join(","))
+                .join("\r\n");
+
+
+            const blob = new Blob(
+                ["\uFEFF" + csvContent],
+                { type: "text/csv;charset=utf-8;" }
+            );
+
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "layercare-vaccination-records.csv";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(url);
+        });
+
+
+        // ----------------------------------------------------------
+        // Initial Load
+        // ----------------------------------------------------------
+
+        await Promise.all([
+            loadFlocks(),
+            loadVaccinations()
+        ]);
+
     });
-</script>
+    </script>
 
 </body>
 </html>

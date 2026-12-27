@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flock Statistics | LayerCare Admin</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+
+<body class="admin-dashboard-page">
+
+<div class="admin-layout" id="admin-layout">
+
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+        <div class="admin-sidebar-brand">
+            <a href="admin_dashboard.html" class="admin-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                <span>LayerCare</span>
+            </a>
+
+            <button class="admin-sidebar-close" id="admin-sidebar-close"
+                    type="button" aria-label="Close navigation">
+                &times;
+            </button>
+        </div>
+
+        <div class="admin-sidebar-label">ADMINISTRATION</div>
+
+        <nav class="admin-navigation">
+            <a href="admin_dashboard.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin_visitors.html" class="admin-nav-link">
+                <span class="admin-nav-icon">◉</span>
+                <span>Visitor Analytics</span>
+            </a>
+
+            <a href="admin_users.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+
+            <a href="admin_assessments.html" class="admin-nav-link">
+                <span class="admin-nav-icon">✚</span>
+                <span>Disease Assessments</span>
+            </a>
+
+            <a href="admin_flocks.html" class="admin-nav-link active">
+                <span class="admin-nav-icon">▦</span>
+                <span>Flock Statistics</span>
+            </a>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">✉</span>
+                <span>Feedback</span>
+            </div>
+
+            <div class="admin-nav-divider"></div>
+
+            <div class="admin-sidebar-label">SYSTEM</div>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">◷</span>
+                <span>Activity Logs</span>
+            </div>
+
+            <a href="admin_settings.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⚙</span>
+                <span>Admin Settings</span>
+            </a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <div class="admin-sidebar-user">
+                <div class="admin-avatar" id="sidebar-admin-avatar">A</div>
+
+                <div class="admin-sidebar-user-info">
+                    <strong id="sidebar-admin-name">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <button class="admin-logout-button" id="admin-logout-button"
+                    type="button">
+                ⇥ Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <div class="admin-sidebar-overlay" id="admin-sidebar-overlay"></div>
+
+    <main class="admin-main-area">
+
+        <header class="admin-topbar">
+
+            <div class="admin-topbar-left">
+                <button class="admin-menu-button" id="admin-menu-button"
+                        type="button" aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <div class="admin-topbar-label">ADMINISTRATION</div>
+                    <h2>Flock Statistics</h2>
+                </div>
+            </div>
+
+            <div class="admin-topbar-profile">
+                <div class="admin-avatar" id="header-admin-avatar">A</div>
+
+                <div class="admin-profile-info">
+                    <strong id="header-admin-name">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="admin-content">
+
+            <!-- PAGE HEADING AND REFRESH -->
+            <div class="admin-welcome-section">
+
+                <div class="admin-welcome-content">
+                    <div class="admin-topbar-label">FARM MANAGEMENT ANALYTICS</div>
+                    <h1>Flock Statistics</h1>
+                    <p>
+                        Overview of registered poultry flocks, production
+                        purposes, flock sizes, and registration activity.
+                    </p>
+                </div>
+
+                <button class="admin-refresh-button"
+                        id="refresh-flocks-button" type="button">
+                    ↻ Refresh data
+                </button>
+
+            </div>
+
+            <div class="flock-message" id="flock-message" hidden></div>
+
+            <!-- FLOCK OVERVIEW -->
+
+            <div class="admin-stats-grid flock-stats-grid">
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">▦</div>
+                    <div>
+                        <span>Total Registered Flocks</span>
+                        <strong id="total-flocks">—</strong>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">✓</div>
+                    <div>
+                        <span>Active Flocks</span>
+                        <strong id="active-flocks">—</strong>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">Ⅱ</div>
+                    <div>
+                        <span>Inactive Flocks</span>
+                        <strong id="inactive-flocks">—</strong>
+                    </div>
+                </article>
+
+                <article class="admin-stat-card">
+                    <div class="admin-stat-icon">♧</div>
+                    <div>
+                        <span>Total Birds</span>
+                        <strong id="total-birds">—</strong>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- PRODUCTION PURPOSE DISTRIBUTION -->
+
+            <section class="admin-dashboard-panel flock-panel">
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Flock Distribution by Production Type</h2>
+                        <p>Distribution of registered flocks by their purpose.</p>
+                    </div>
+                </div>
+
+                <div id="flock-purpose-loading" class="admin-empty-state">
+                    Loading production distribution...
+                </div>
+
+                <div id="flock-purpose-list"
+                     class="flock-purpose-list" hidden>
+                </div>
+
+                <div id="flock-purpose-empty"
+                     class="admin-empty-state" hidden>
+                    No production-purpose data is available.
+                </div>
+            </section>
+
+            <!-- FLOCK SIZE STATISTICS -->
+
+            <section class="admin-dashboard-panel flock-panel">
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Flock Size Statistics</h2>
+                        <p>Bird population statistics across all registered flocks.</p>
+                    </div>
+                </div>
+
+                <div class="flock-size-grid">
+
+                    <div class="flock-size-card">
+                        <span>Average Flock Size</span>
+                        <strong id="average-flock-size">—</strong>
+                        <small>Birds per flock</small>
+                    </div>
+
+                    <div class="flock-size-card">
+                        <span>Largest Flock</span>
+                        <strong id="largest-flock">—</strong>
+                        <small>Birds</small>
+                    </div>
+
+                    <div class="flock-size-card">
+                        <span>Smallest Flock</span>
+                        <strong id="smallest-flock">—</strong>
+                        <small>Birds</small>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- REGISTRATION TRENDS -->
+
+            <section class="admin-dashboard-panel flock-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Flock Registration Trends</h2>
+                        <p>Daily flock registrations over a selected period.</p>
+                    </div>
+                </div>
+
+                <div class="flock-date-filter">
+
+                    <div class="flock-date-field">
+                        <label for="flock-start-date">Start Date</label>
+                        <input type="date" id="flock-start-date">
+                    </div>
+
+                    <div class="flock-date-field">
+                        <label for="flock-end-date">End Date</label>
+                        <input type="date" id="flock-end-date">
+                    </div>
+
+                    <div class="flock-filter-actions">
+                        <button type="button" class="flock-filter-button"
+                                id="apply-flock-filter">
+                            Apply Filter
+                        </button>
+
+                        <button type="button" class="flock-reset-button"
+                                id="reset-flock-filter">
+                            Reset
+                        </button>
+                    </div>
+
+                </div>
+
+                <p class="flock-trend-range" id="flock-trend-range">
+                    Loading registration period...
+                </p>
+
+                <div id="flock-trend-loading" class="admin-empty-state">
+                    Loading registration trends...
+                </div>
+
+                <div id="flock-trend-empty" class="admin-empty-state" hidden>
+                    No registration data is available for this period.
+                </div>
+
+                <div class="flock-chart-container" id="flock-chart-container"
+                     hidden>
+                    <div class="flock-bar-chart" id="flock-bar-chart"></div>
+                </div>
+
+                <div class="flock-trend-summary">
+                    <div>
+                        <span>Total Registrations</span>
+                        <strong id="flock-total-registrations">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Selected Period</span>
+                        <strong id="flock-selected-period">—</strong>
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>
+                &copy; <span id="admin-current-year"></span>
+                LayerCare. Administrator Panel.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin_flocks.js"></script>
+
+</body>
+</html>

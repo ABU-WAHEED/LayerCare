@@ -2,677 +2,1120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Follow-up Assessment | LayerCare</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+    <title>Follow-up Assessment | LayerCare</title>
 
-  <style>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+
+    <style>
+        .progress-step {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            background: #e8ecef;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .progress-step.active {
+            background: #e2f4ec;
+            color: #16845b;
+            border: 1px solid #16845b;
+        }
+
+        .assessment-message {
+            display: none;
+            padding: 14px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .assessment-message.error {
+            display: block;
+            background: #fde8e6;
+            color: #9b2c2c;
+        }
+
+        .assessment-message.success {
+            display: block;
+            background: #e2f4ec;
+            color: #166534;
+        }
+
+        .loading-text {
+            color: #64748b;
+            padding: 15px 0;
+        }
+
+        .assessment-reference {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .priority-section {
+            margin: 24px 0 30px;
+        }
+
+        .priority-section h3 {
+            margin-bottom: 6px;
+        }
+
+        .priority-description {
+            color: #64748b;
+            margin: 0 0 16px;
+        }
+
+        .dynamic-question {
+            margin-bottom: 18px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .question-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .question-help {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .yes-no-options {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .yes-no-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid #dbe3df;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            background: #fff;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .yes-no-option:hover {
+            border-color: #16845b;
+            background: #f0fdf4;
+        }
+
+        .yes-no-option input {
+            margin: 0;
+            accent-color: #16845b;
+        }
+
+        .yes-no-option:has(input:checked) {
+            border-color: #16845b;
+            background: #e2f4ec;
+            color: #166534;
+        }
+
+        .question-counter {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .empty-questions {
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            color: #475569;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .form-actions .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #completion-section {
+            padding: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+        }
+
+        #completion-section h3 {
+            color: #166534;
+        }
+
+        
+.assessment-progress {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.progress-step {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    border-radius: 8px;
+    background: #e8ecef;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.progress-step.active {
+    background: var(--primary-light, #e2f4ec);
+    color: #16845b;
+    border: 1px solid #16845b;
+}
+
+@media (max-width: 600px) {
     .assessment-progress {
-      display: flex;
-      gap: 12px;
-      margin: 20px 0;
+        flex-direction: row;
+        gap: 6px;
     }
 
     .progress-step {
-      flex: 1;
-      padding: 12px;
-      border-radius: 8px;
-      background: #e8ecef;
-      text-align: center;
-      font-weight: 600;
-      font-size: 14px;
+        padding: 10px 4px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
     }
+}
 
-    .progress-step.active {
-      background: #e2f4ec;
-      color: #16845b;
-      border: 1px solid #16845b;
-    }
-
-    .assessment-message {
-      display: none;
-      padding: 14px;
-      margin: 15px 0;
-      border-radius: 8px;
-    }
-
-    .assessment-message.error {
-      display: block;
-      background: #fde8e6;
-      color: #9b2c2c;
-    }
-
-    .assessment-message.success {
-      display: block;
-      background: #e2f4ec;
-      color: #166534;
-    }
-
-    .loading-text {
-      color: #64748b;
-      padding: 15px 0;
-    }
-
-    .assessment-reference {
-      color: #64748b;
-      font-size: 14px;
-      margin-top: 8px;
-    }
-
-    .priority-section {
-      margin: 24px 0 30px;
-    }
-
-    .priority-section h3 {
-      margin-bottom: 6px;
-    }
-
-    .priority-description {
-      color: #64748b;
-      margin: 0 0 16px;
-    }
-
-    .dynamic-question {
-      margin-bottom: 18px;
-      padding: 16px 0;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .question-label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .question-help {
-      color: #64748b;
-      font-size: 14px;
-      margin: 0 0 10px;
-    }
-
-    .yes-no-options {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .yes-no-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border: 1px solid #dbe3df;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      background: #fff;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .yes-no-option:hover {
-      border-color: #16845b;
-      background: #f0fdf4;
-    }
-
-    .yes-no-option input {
-      margin: 0;
-      accent-color: #16845b;
-    }
-
-    .yes-no-option:has(input:checked) {
-      border-color: #16845b;
-      background: #e2f4ec;
-      color: #166534;
-    }
-
-    .question-counter {
-      color: #64748b;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .empty-questions {
-      padding: 18px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      color: #475569;
-    }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .form-actions .button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    #completion-section {
-      padding: 20px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-    }
-
-    #completion-section h3 {
-      color: #166534;
-    }
-
-    @media (max-width: 600px) {
-      .assessment-progress {
-        flex-direction: column;
-      }
-
-      .yes-no-options {
-        gap: 8px;
-      }
-
-      .yes-no-option {
-        padding: 10px 12px;
-      }
-
-      .form-actions {
-        flex-direction: column;
-      }
-
-      .form-actions .button {
-        width: 100%;
-        text-align: center;
-      }
-    }
-  </style>
+    </style>
 </head>
 
-<body>
+<body class="farmer-dashboard-page">
 
-<header class="navbar">
-  <a href="../index.html" class="logo">
-    <div class="logo">
-      <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+<div class="farmer-layout" id="farmer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="farmer-sidebar" id="farmer-sidebar">
+
+        <div class="farmer-sidebar-brand">
+
+            <a href="../index.html" class="farmer-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                <span>LayerCare</span>
+            </a>
+
+            <button
+                type="button"
+                class="farmer-sidebar-close"
+                id="farmer-sidebar-close"
+                aria-label="Close navigation"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
+
+        <nav class="farmer-navigation" aria-label="Farmer navigation">
+
+            <a href="dashboard.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a
+                href="disease-detection.html"
+                class="farmer-nav-link active"
+                aria-current="page"
+            >
+                <span class="farmer-nav-icon">✚</span>
+                <span>Disease Detection</span>
+            </a>
+
+            <a href="flock-management.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">🐔</span>
+                <span>Flocks</span>
+            </a>
+
+            <a href="farm-records.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▤</span>
+                <span>Farm Records</span>
+            </a>
+
+            <a href="vaccination.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">💉</span>
+                <span>Vaccination</span>
+            </a>
+
+            <div class="farmer-nav-divider"></div>
+
+            <a href="reports.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <a href="settings.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⚙</span>
+                <span>Me / Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="farmer-sidebar-footer">
+
+            <img
+                src="../assets/LayerCare_logo.png"
+                alt="LayerCare logo"
+                class="farmer-sidebar-footer-logo"
+            >
+
+            <div>
+                <strong>LayerCare</strong>
+                <span>Farm Management</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- SIDEBAR OVERLAY -->
+    <button
+        type="button"
+        class="farmer-sidebar-overlay"
+        id="farmer-sidebar-overlay"
+        aria-label="Close navigation menu"
+        tabindex="-1"
+    ></button>
+
+    <!-- MAIN AREA -->
+    <div class="farmer-main-area">
+
+        <!-- TOPBAR -->
+        <header class="farmer-topbar">
+
+            <div class="farmer-topbar-left">
+
+                <button
+                    type="button"
+                    class="farmer-menu-button"
+                    id="farmer-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-controls="farmer-sidebar"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                    <h2>Follow-up Assessment</h2>
+                </div>
+
+            </div>
+
+            <a href="settings.html" class="farmer-topbar-profile">
+                <span class="farmer-profile-icon">👤</span>
+                <span>My Account</span>
+            </a>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="dashboard-container">
+
+            <!-- PAGE HEADING -->
+            <section class="dashboard-welcome">
+
+                <div>
+
+                    <span class="section-label">FLOCK HEALTH</span>
+
+                    <h1>Follow-up Assessment</h1>
+
+                    <p>
+                        Answer the additional questions selected for your flock
+                        based on the preliminary assessment.
+                    </p>
+
+                    <p class="assessment-reference">
+                        Assessment reference:
+                        <strong id="assessment-reference">Loading...</strong>
+                    </p>
+
+                </div>
+
+                <!--a href="dashboard.html" class="button button-secondary">
+                    &larr; Dashboard
+                </a-->
+
+            </section>
+
+            <!-- ASSESSMENT PROGRESS -->
+            <section class="assessment-progress">
+
+                <div class="progress-step">
+                    1. Preliminary Assessment
+                </div>
+
+                <div class="progress-step active">
+                    2. Follow-up Questions
+                </div>
+
+                <div class="progress-step">
+                    3. Assessment Results
+                </div>
+
+            </section>
+
+            <!-- ASSESSMENT NOTICE -->
+            <section class="assessment-notice">
+
+                <strong>About these questions</strong>
+
+                <p>
+                    These questions provide additional information about the
+                    health condition of your flock. Answer according to your
+                    observations. The assessment supports preliminary evaluation
+                    and does not replace veterinary examination or laboratory testing.
+                </p>
+
+            </section>
+
+            <!-- QUESTIONS PANEL -->
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Additional Health Questions</h2>
+
+                        <p>
+                            Only questions relevant to the preliminary assessment
+                            are displayed.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="assessment-message"
+                    class="assessment-message"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+                <div id="questions-container">
+                    <p class="loading-text">
+                        Loading follow-up questions...
+                    </p>
+                </div>
+
+                <!-- COMPLETION SECTION -->
+                <div id="completion-section" hidden>
+
+                    <h3>Follow-up assessment completed</h3>
+
+                    <p>
+                        Your answers have been saved and the assessment has
+                        been finalized. You can now review the assessment result.
+                    </p>
+
+                    <p>
+                        Assessment ID:
+                        <strong id="completed-assessment-id"></strong>
+                    </p>
+
+                    <a
+                        id="view-result-link"
+                        href="assessment-result.html"
+                        class="button button-primary"
+                    >
+                        View Assessment Results
+                    </a>
+
+                </div>
+
+                <!-- SUBMISSION FORM -->
+                <form id="follow-up-form" hidden>
+
+                    <div class="form-actions">
+
+                        <a
+                            href="disease-detection.html"
+                            class="button button-secondary"
+                        >
+                            Back
+                        </a>
+
+                        <button
+                            type="submit"
+                            id="submit-button"
+                            class="button button-primary"
+                        >
+                            Submit Follow-up Answers
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <a href="../index.html" class="logo footer-logo">
+                    <div class="logo">
+                        <img
+                            src="../assets/LayerCare_logo.png"
+                            alt="LayerCare"
+                        >
+                    </div>
+                    <span>LayerCare</span>
+                </a>
+
+                <p>
+                    Supporting better layer chicken health and farm record management.
+                </p>
+
+                <p class="copyright">
+                    &copy;
+                    <span id="current-year">2026</span>
+                    LayerCare. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
     </div>
-    <span>LayerCare</span>
-  </a>
 
-  <nav class="nav-links">
-    <a href="../index.html">Home</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="disease-detection.html">Disease Detection</a>
-    <a href="flock-management.html">Flocks</a>
-    <a href="farm-records.html">Farm Records</a>
-    <a href="vaccination.html">Vaccination</a>
-    <a href="reports.html">Reports</a>
-    <a href="settings.html">Me</a>
-  </nav>
-</header>
+</div>
 
-<main class="dashboard-container">
-
-  <section class="dashboard-welcome">
-    <div>
-      <span class="section-label">FLOCK HEALTH</span>
-      <h1>Follow-up Assessment</h1>
-
-      <p>
-        Answer the additional questions selected for your flock
-        based on the preliminary assessment.
-      </p>
-
-      <p class="assessment-reference">
-        Assessment reference:
-        <strong id="assessment-reference">Loading...</strong>
-      </p>
-    </div>
-
-    <a href="dashboard.html" class="button button-secondary">
-      ← Dashboard
-    </a>
-  </section>
-
-  <section class="assessment-progress">
-    <div class="progress-step">1. Preliminary Assessment</div>
-    <div class="progress-step active">2. Follow-up Questions</div>
-    <div class="progress-step">3. Assessment Results</div>
-  </section>
-
-  <section class="assessment-notice">
-    <strong>About these questions</strong>
-    <p>
-      These questions provide additional information about the health
-      condition of your flock. Answer according to your observations.
-      The assessment supports preliminary evaluation and does not replace
-      veterinary examination or laboratory testing.
-    </p>
-  </section>
-
-  <section class="dashboard-panel">
-
-    <div class="panel-heading">
-      <div>
-        <h2>Additional Health Questions</h2>
-        <p>
-          Only questions relevant to the preliminary assessment are displayed.
-        </p>
-      </div>
-    </div>
-
-    <div
-      id="assessment-message"
-      class="assessment-message"
-      role="alert"
-      aria-live="polite">
-    </div>
-
-    <div id="questions-container">
-      <p class="loading-text">Loading follow-up questions...</p>
-    </div>
-
-    <div id="completion-section" hidden>
-      <h3>Follow-up assessment completed</h3>
-
-      <p>
-        Your answers have been saved and the assessment has been finalized.
-        You can now review the assessment result.
-      </p>
-
-      <p>
-        Assessment ID:
-        <strong id="completed-assessment-id"></strong>
-      </p>
-
-      <a
-        id="view-result-link"
-        href="assessment-result.html"
-        class="button button-primary">
-        View Assessment Results
-      </a>
-    </div>
-
-    <form id="follow-up-form" hidden>
-      <div class="form-actions">
-
-        <a
-          href="disease-detection.html"
-          class="button button-secondary">
-          Back
-        </a>
-
-        <button
-          type="submit"
-          id="submit-button"
-          class="button button-primary">
-          Submit Follow-up Answers
-        </button>
-
-      </div>
-    </form>
-
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="footer-content">
-
-    <a href="../index.html" class="logo footer-logo">
-      <div class="logo">
-        <img src="../assets/LayerCare_logo.png" alt="LayerCare">
-      </div>
-      <span>LayerCare</span>
-    </a>
-
-    <p>
-      Supporting better layer chicken health and farm record management.
-    </p>
-
-    <p class="copyright">
-      &copy; <span id="current-year">2026</span>
-      LayerCare. All rights reserved.
-    </p>
-
-  </div>
-</footer>
-
+<!-- AUTHENTICATION -->
 <script src="../js/auth.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const API_BASE = "/api/assess/workflow";
+document.addEventListener("DOMContentLoaded", async () => {
 
-  const params = new URLSearchParams(window.location.search);
-  const assessmentId = params.get("assessment_id");
+    // ========================================================
+    // CONFIGURATION
+    // ========================================================
 
-  const questionsContainer =
-    document.getElementById("questions-container");
+    const API_BASE = "/api/assess/workflow";
 
-  const form = document.getElementById("follow-up-form");
-  const messageBox = document.getElementById("assessment-message");
-  const submitButton = document.getElementById("submit-button");
-  const completionSection =
-    document.getElementById("completion-section");
+    const params = new URLSearchParams(window.location.search);
+    const assessmentId = params.get("assessment_id");
 
-  let followUpQuestions = [];
+    const questionsContainer =
+        document.getElementById("questions-container");
 
-  document.getElementById("current-year").textContent =
-    new Date().getFullYear();
+    const form =
+        document.getElementById("follow-up-form");
 
-  document.getElementById("assessment-reference").textContent =
-    assessmentId || "Not provided";
+    const messageBox =
+        document.getElementById("assessment-message");
 
-  function showMessage(message, type = "error") {
-    messageBox.textContent = message;
-    messageBox.className = "assessment-message " + type;
+    const submitButton =
+        document.getElementById("submit-button");
 
-    messageBox.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }
+    const completionSection =
+        document.getElementById("completion-section");
 
-  function clearMessage() {
-    messageBox.textContent = "";
-    messageBox.className = "assessment-message";
-  }
+    let followUpQuestions = [];
 
-  async function apiRequest(url, options = {}) {
-    const response = await fetch(url, {
-      credentials: "same-origin",
-      ...options,
-      headers: {
-        ...(options.headers || {})
-      }
-    });
 
-    let result;
+    // ========================================================
+    // CURRENT YEAR
+    // ========================================================
 
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error("The server returned an invalid response.");
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+
+    // ========================================================
+    // SIDEBAR INTERACTIONS
+    // ========================================================
+
+    const layout = document.getElementById("farmer-layout");
+    const menuButton = document.getElementById("farmer-menu-button");
+    const closeButton = document.getElementById("farmer-sidebar-close");
+    const overlay = document.getElementById("farmer-sidebar-overlay");
+
+    function openSidebar() {
+        layout.classList.add("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "true");
+        closeButton.focus();
     }
 
-    if (!response.ok || result.status === "error" || result.success === false) {
-      throw new Error(result.message || "The request failed.");
+    function closeSidebar() {
+        layout.classList.remove("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "false");
     }
 
-    return result;
-  }
+    menuButton.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
 
-  function getQuestionOptions(question) {
-    if (Array.isArray(question.options) && question.options.length) {
-      return question.options;
-    }
-
-    return [
-      { value: "yes", label: "Yes" },
-      { value: "no", label: "No" },
-      { value: "not_sure", label: "Not sure" }
-    ];
-  }
-
-  function createQuestionInput(question, index) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "dynamic-question";
-
-    wrapper.dataset.questionCode = question.question_code;
-    wrapper.dataset.answerType = question.answer_type;
-    wrapper.dataset.required = question.is_required ? "true" : "false";
-
-    const label = document.createElement("label");
-    label.className = "question-label";
-    label.textContent =
-      `${index + 1}. ${question.question_text || "Follow-up question"}`;
-
-    wrapper.appendChild(label);
-
-    if (question.help_text) {
-      const help = document.createElement("p");
-      help.className = "question-help";
-      help.textContent = question.help_text;
-      wrapper.appendChild(help);
-    }
-
-    const answerType = String(question.answer_type || "").toLowerCase();
-
-    // Follow-up questions use Yes / No / Not sure radio buttons.
-    if (answerType === "yes_no" || answerType === "single_choice") {
-      const optionContainer = document.createElement("div");
-      optionContainer.className = "yes-no-options";
-
-      const options = getQuestionOptions(question);
-
-      options.forEach(option => {
-        const optionLabel = document.createElement("label");
-        optionLabel.className = "yes-no-option";
-
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = question.question_code;
-        radio.value = option.value;
-        radio.dataset.answerInput = "true";
-
-        const optionText = document.createElement("span");
-        optionText.textContent = option.label || option.value;
-
-        optionLabel.append(radio, optionText);
-        optionContainer.appendChild(optionLabel);
-      });
-
-      wrapper.appendChild(optionContainer);
-    } else {
-      const error = document.createElement("p");
-      error.className = "question-help";
-      error.textContent =
-        "This question has an unsupported answer type. Please contact the administrator.";
-      wrapper.appendChild(error);
-    }
-
-    return wrapper;
-  }
-
-  function renderQuestions(questions) {
-    questionsContainer.replaceChildren();
-
-    if (!questions.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty-questions";
-      empty.textContent =
-        "No follow-up questions were returned for this assessment. " +
-        "Please check the assessment status or contact the administrator.";
-
-      questionsContainer.appendChild(empty);
-      form.hidden = true;
-      return;
-    }
-
-    const section = document.createElement("section");
-    section.className = "priority-section";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Follow-up Questions";
-
-    const description = document.createElement("p");
-    description.className = "priority-description";
-    description.textContent =
-      "Answer each question based on what you have observed in the chickens.";
-
-    const counter = document.createElement("p");
-    counter.className = "question-counter";
-    counter.textContent =
-      `${questions.length} question${questions.length === 1 ? "" : "s"} to answer`;
-
-    section.append(heading, description, counter);
-
-    questions.forEach((question, index) => {
-      section.appendChild(createQuestionInput(question, index));
+    document.querySelectorAll(".farmer-nav-link").forEach(link => {
+        link.addEventListener("click", closeSidebar);
     });
 
-    questionsContainer.appendChild(section);
-    form.hidden = false;
-  }
+    document.addEventListener("keydown", event => {
 
-  async function loadFollowUpQuestions() {
-    try {
-      const result = await apiRequest(
-        `${API_BASE}/${encodeURIComponent(assessmentId)}/questions?stage=follow_up`
-      );
+        if (
+            event.key === "Escape" &&
+            layout.classList.contains("sidebar-open")
+        ) {
+            closeSidebar();
+            menuButton.focus();
+        }
 
-      followUpQuestions = Array.isArray(result.data)
-        ? result.data
-        : Array.isArray(result.questions)
-          ? result.questions
-          : [];
-
-      renderQuestions(followUpQuestions);
-
-    } catch (error) {
-      questionsContainer.textContent =
-        "Unable to load follow-up questions: " + error.message;
-      form.hidden = true;
-    }
-  }
-
-  function collectAnswers() {
-    const answers = {};
-
-    const elements = questionsContainer.querySelectorAll(
-      ".dynamic-question"
-    );
-
-    elements.forEach(element => {
-      const code = element.dataset.questionCode;
-
-      const selected = element.querySelector(
-        'input[type="radio"][data-answer-input]:checked'
-      );
-
-      answers[code] = selected ? selected.value : null;
     });
 
-    return answers;
-  }
 
-  function validateAnswers(answers) {
-    for (const question of followUpQuestions) {
-      if (!question.is_required) {
-        continue;
-      }
+    // ========================================================
+    // ASSESSMENT REFERENCE
+    // ========================================================
 
-      const answer = answers[question.question_code];
+    document.getElementById("assessment-reference").textContent =
+        assessmentId || "Not provided";
 
-      if (answer === null || answer === undefined || answer === "") {
-        throw new Error(
-          "Please answer: " + question.question_text
+
+    // ========================================================
+    // MESSAGE HANDLING
+    // ========================================================
+
+    function showMessage(message, type = "error") {
+
+        messageBox.textContent = message;
+        messageBox.className = "assessment-message " + type;
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+    function clearMessage() {
+
+        messageBox.textContent = "";
+        messageBox.className = "assessment-message";
+
+    }
+
+
+    // ========================================================
+    // API REQUEST
+    // ========================================================
+
+    async function apiRequest(url, options = {}) {
+
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.headers || {})
+            }
+        });
+
+        let result;
+
+        try {
+
+            result = await response.json();
+
+        } catch {
+
+            throw new Error(
+                "The server returned an invalid response."
+            );
+
+        }
+
+        if (
+            !response.ok ||
+            result.status === "error" ||
+            result.success === false
+        ) {
+
+            throw new Error(
+                result.message || "The request failed."
+            );
+
+        }
+
+        return result;
+
+    }
+
+
+    // ========================================================
+    // QUESTION OPTIONS
+    // ========================================================
+
+    function getQuestionOptions(question) {
+
+        if (
+            Array.isArray(question.options) &&
+            question.options.length
+        ) {
+            return question.options;
+        }
+
+        return [
+            { value: "yes", label: "Yes" },
+            { value: "no", label: "No" },
+            { value: "not_sure", label: "Not sure" }
+        ];
+
+    }
+
+
+    // ========================================================
+    // CREATE QUESTION INPUT
+    // ========================================================
+
+    function createQuestionInput(question, index) {
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "dynamic-question";
+
+        wrapper.dataset.questionCode = question.question_code;
+
+        wrapper.dataset.answerType = question.answer_type;
+
+        wrapper.dataset.required =
+            question.is_required ? "true" : "false";
+
+
+        const label = document.createElement("label");
+
+        label.className = "question-label";
+
+        label.textContent =
+            `${index + 1}. ${question.question_text || "Follow-up question"}`;
+
+        wrapper.appendChild(label);
+
+
+        if (question.help_text) {
+
+            const help = document.createElement("p");
+
+            help.className = "question-help";
+            help.textContent = question.help_text;
+
+            wrapper.appendChild(help);
+
+        }
+
+
+        const answerType =
+            String(question.answer_type || "").toLowerCase();
+
+
+        if (
+            answerType === "yes_no" ||
+            answerType === "single_choice"
+        ) {
+
+            const optionContainer =
+                document.createElement("div");
+
+            optionContainer.className = "yes-no-options";
+
+            const options = getQuestionOptions(question);
+
+            options.forEach(option => {
+
+                const optionLabel =
+                    document.createElement("label");
+
+                optionLabel.className = "yes-no-option";
+
+                const radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = question.question_code;
+                radio.value = option.value;
+                radio.dataset.answerInput = "true";
+
+                const optionText =
+                    document.createElement("span");
+
+                optionText.textContent =
+                    option.label || option.value;
+
+                optionLabel.append(radio, optionText);
+
+                optionContainer.appendChild(optionLabel);
+
+            });
+
+            wrapper.appendChild(optionContainer);
+
+        } else {
+
+            const error = document.createElement("p");
+
+            error.className = "question-help";
+
+            error.textContent =
+                "This question has an unsupported answer type. " +
+                "Please contact the administrator.";
+
+            wrapper.appendChild(error);
+
+        }
+
+        return wrapper;
+
+    }
+
+
+    // ========================================================
+    // RENDER QUESTIONS
+    // ========================================================
+
+    function renderQuestions(questions) {
+
+        questionsContainer.replaceChildren();
+
+        if (!questions.length) {
+
+            const empty = document.createElement("div");
+
+            empty.className = "empty-questions";
+
+            empty.textContent =
+                "No follow-up questions were returned for this assessment. " +
+                "Please check the assessment status or contact the administrator.";
+
+            questionsContainer.appendChild(empty);
+
+            form.hidden = true;
+
+            return;
+
+        }
+
+        const section = document.createElement("section");
+
+        section.className = "priority-section";
+
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = "Follow-up Questions";
+
+
+        const description = document.createElement("p");
+
+        description.className = "priority-description";
+
+        description.textContent =
+            "Answer each question based on what you have observed in the chickens.";
+
+
+        const counter = document.createElement("p");
+
+        counter.className = "question-counter";
+
+        counter.textContent =
+            `${questions.length} question${questions.length === 1 ? "" : "s"} to answer`;
+
+
+        section.append(heading, description, counter);
+
+
+        questions.forEach((question, index) => {
+
+            section.appendChild(
+                createQuestionInput(question, index)
+            );
+
+        });
+
+
+        questionsContainer.appendChild(section);
+
+        form.hidden = false;
+
+    }
+
+
+    // ========================================================
+    // LOAD FOLLOW-UP QUESTIONS
+    // ========================================================
+
+    async function loadFollowUpQuestions() {
+
+        try {
+
+            const result = await apiRequest(
+                `${API_BASE}/${encodeURIComponent(assessmentId)}/questions?stage=follow_up`
+            );
+
+            followUpQuestions = Array.isArray(result.data)
+                ? result.data
+                : Array.isArray(result.questions)
+                    ? result.questions
+                    : [];
+
+            renderQuestions(followUpQuestions);
+
+        } catch (error) {
+
+            questionsContainer.textContent =
+                "Unable to load follow-up questions: " + error.message;
+
+            form.hidden = true;
+
+        }
+
+    }
+
+
+    // ========================================================
+    // COLLECT ANSWERS
+    // ========================================================
+
+    function collectAnswers() {
+
+        const answers = {};
+
+        const elements =
+            questionsContainer.querySelectorAll(".dynamic-question");
+
+        elements.forEach(element => {
+
+            const code = element.dataset.questionCode;
+
+            const selected = element.querySelector(
+                'input[type="radio"][data-answer-input]:checked'
+            );
+
+            answers[code] = selected
+                ? selected.value
+                : null;
+
+        });
+
+        return answers;
+
+    }
+
+
+    // ========================================================
+    // VALIDATE ANSWERS
+    // ========================================================
+
+    function validateAnswers(answers) {
+
+        for (const question of followUpQuestions) {
+
+            if (!question.is_required) {
+                continue;
+            }
+
+            const answer = answers[question.question_code];
+
+            if (
+                answer === null ||
+                answer === undefined ||
+                answer === ""
+            ) {
+
+                throw new Error(
+                    "Please answer: " + question.question_text
+                );
+
+            }
+
+        }
+
+    }
+
+
+    // ========================================================
+    // SUBMIT FOLLOW-UP ANSWERS
+    // ========================================================
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        const answers = collectAnswers();
+
+        try {
+
+            validateAnswers(answers);
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+            return;
+
+        }
+
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = "Saving answers...";
+
+
+        try {
+
+            // SAVE FOLLOW-UP ANSWERS
+            await apiRequest(
+                `${API_BASE}/${encodeURIComponent(assessmentId)}/answers`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        stage: "follow_up",
+                        answers,
+                        require_all_required: true
+                    })
+                }
+            );
+
+
+            // FINALIZE ASSESSMENT
+            submitButton.textContent =
+                "Finalizing assessment...";
+
+            await apiRequest(
+                `${API_BASE}/${encodeURIComponent(assessmentId)}/finalize`,
+                {
+                    method: "POST"
+                }
+            );
+
+
+            // SHOW COMPLETION
+            form.hidden = true;
+
+            questionsContainer.hidden = true;
+
+            document.getElementById(
+                "completed-assessment-id"
+            ).textContent = assessmentId;
+
+            document.getElementById(
+                "view-result-link"
+            ).href =
+                `assessment-result.html?assessment_id=${encodeURIComponent(assessmentId)}`;
+
+            completionSection.hidden = false;
+
+            showMessage(
+                "Your follow-up answers have been saved and the assessment has been finalized.",
+                "success"
+            );
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+            submitButton.disabled = false;
+
+            submitButton.textContent =
+                "Submit Follow-up Answers";
+
+        }
+
+    });
+
+
+    // ========================================================
+    // INITIALIZE PAGE
+    // ========================================================
+
+    async function initialisePage() {
+
+        if (
+            !assessmentId ||
+            !/^\d+$/.test(assessmentId)
+        ) {
+
+            questionsContainer.textContent =
+                "A valid assessment ID was not provided. " +
+                "Please start a new assessment.";
+
+            showMessage(
+                "A valid assessment ID was not provided. " +
+                "Please start the assessment again."
+            );
+
+            form.hidden = true;
+
+            return;
+
+        }
+
+
+        // AUTHENTICATION
+        if (typeof protectPage === "function") {
+
+            const user = await protectPage();
+
+            if (!user) {
+                return;
+            }
+
+        }
+
+
+        // LOAD QUESTIONS
+        await loadFollowUpQuestions();
+
+    }
+
+
+    initialisePage().catch(error => {
+
+        questionsContainer.textContent =
+            "Unable to initialise the follow-up page.";
+
+        showMessage(
+            error.message || "An unexpected error occurred."
         );
-      }
-    }
-  }
 
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    clearMessage();
+    });
 
-    const answers = collectAnswers();
-
-    try {
-      validateAnswers(answers);
-    } catch (error) {
-      showMessage(error.message);
-      return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Saving answers...";
-
-    try {
-      // Save all follow-up answers using the exact question codes.
-      await apiRequest(
-        `${API_BASE}/${encodeURIComponent(assessmentId)}/answers`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            stage: "follow_up",
-            answers,
-            require_all_required: true
-          })
-        }
-      );
-
-      submitButton.textContent = "Finalizing assessment...";
-
-      // Finalize the assessment after answers have been saved.
-      await apiRequest(
-        `${API_BASE}/${encodeURIComponent(assessmentId)}/finalize`,
-        {
-          method: "POST"
-        }
-      );
-
-      form.hidden = true;
-      questionsContainer.hidden = true;
-
-      document.getElementById("completed-assessment-id").textContent =
-        assessmentId;
-
-      document.getElementById("view-result-link").href =
-        `assessment-result.html?assessment_id=${encodeURIComponent(assessmentId)}`;
-
-      completionSection.hidden = false;
-
-      showMessage(
-        "Your follow-up answers have been saved and the assessment has been finalized.",
-        "success"
-      );
-
-    } catch (error) {
-      showMessage(error.message);
-
-      submitButton.disabled = false;
-      submitButton.textContent = "Submit Follow-up Answers";
-    }
-  });
-
-  async function initialisePage() {
-    if (!assessmentId || !/^\d+$/.test(assessmentId)) {
-      questionsContainer.textContent =
-        "A valid assessment ID was not provided. Please start a new assessment.";
-
-      showMessage(
-        "A valid assessment ID was not provided. Please start the assessment again."
-      );
-
-      form.hidden = true;
-      return;
-    }
-
-    if (typeof protectPage === "function") {
-      const user = await protectPage();
-
-      if (!user) {
-        return;
-      }
-    }
-
-    await loadFollowUpQuestions();
-  }
-
-  initialisePage().catch(error => {
-    questionsContainer.textContent =
-      "Unable to initialise the follow-up page.";
-
-    showMessage(error.message || "An unexpected error occurred.");
-  });
 });
 </script>
 

@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Personal Information | LayerCare</title>
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+
     <style>
         .info-section {
             margin-bottom: 28px;
         }
+
         .info-section h3 {
             font-size: 15px;
             color: #555;
@@ -18,120 +22,417 @@
             text-transform: uppercase;
             letter-spacing: 0.4px;
         }
+
         .info-row {
             display: flex;
             justify-content: space-between;
+            gap: 20px;
             padding: 12px 0;
             border-bottom: 1px solid #f0f0f0;
         }
+
         .info-row:last-child {
             border-bottom: none;
         }
+
         .info-label {
             color: #777;
             font-size: 14px;
+            flex-shrink: 0;
         }
+
         .info-value {
             font-weight: 500;
             color: #222;
             text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-information-panel {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .profile-information-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            .info-row {
+                gap: 12px;
+            }
+
+            .profile-information-actions {
+                width: 100%;
+            }
         }
     </style>
 </head>
-<body>
 
-<header class="navbar">
-    <a href="../index.html" class="logo">
-        <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
+<body class="farmer-dashboard-page">
+
+<div class="farmer-layout" id="farmer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="farmer-sidebar" id="farmer-sidebar">
+
+        <div class="farmer-sidebar-brand">
+
+            <a href="../index.html" class="farmer-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                <span>LayerCare</span>
+            </a>
+
+            <button
+                type="button"
+                class="farmer-sidebar-close"
+                id="farmer-sidebar-close"
+                aria-label="Close navigation"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
+
+        <nav class="farmer-navigation" aria-label="Farmer navigation">
+
+            <a href="dashboard.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="disease-detection.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">✚</span>
+                <span>Disease Detection</span>
+            </a>
+
+            <a href="flock-management.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">🐔</span>
+                <span>Flocks</span>
+            </a>
+
+            <a href="farm-records.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▤</span>
+                <span>Farm Records</span>
+            </a>
+
+            <a href="vaccination.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">💉</span>
+                <span>Vaccination</span>
+            </a>
+
+            <div class="farmer-nav-divider"></div>
+
+            <a href="reports.html" class="farmer-nav-link">
+                <span class="farmer-nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <a
+                href="settings.html"
+                class="farmer-nav-link active"
+                aria-current="page"
+            >
+                <span class="farmer-nav-icon">⚙</span>
+                <span>Me / Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="farmer-sidebar-footer">
+
+            <img
+                src="../assets/LayerCare_logo.png"
+                alt="LayerCare logo"
+                class="farmer-sidebar-footer-logo"
+            >
+
+            <div>
+                <strong>LayerCare</strong>
+                <span>Farm Management</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- SIDEBAR OVERLAY -->
+    <button
+        type="button"
+        class="farmer-sidebar-overlay"
+        id="farmer-sidebar-overlay"
+        aria-label="Close navigation menu"
+        tabindex="-1"
+    ></button>
+
+    <!-- MAIN AREA -->
+    <div class="farmer-main-area">
+
+        <!-- TOPBAR -->
+        <header class="farmer-topbar">
+
+            <div class="farmer-topbar-left">
+
+                <button
+                    type="button"
+                    class="farmer-menu-button"
+                    id="farmer-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-controls="farmer-sidebar"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                    <h2>Personal Information</h2>
+                </div>
+
+            </div>
+
+            <a href="settings.html" class="farmer-topbar-profile">
+                <span class="farmer-profile-icon">👤</span>
+                <span>My Account</span>
+            </a>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="dashboard-container">
+
+            <!-- PAGE HEADING -->
+            <section class="dashboard-welcome">
+
+                <div>
+                    <span class="section-label">ACCOUNT</span>
+                    <h1>Personal Information</h1>
+                    <p>View your account and farm details.</p>
+                </div>
+
+                <div class="form-actions profile-information-actions">
+
+                    <a href="edit-profile.html" class="button button-primary">
+                        Edit
+                    </a>
+
+                    <a href="settings.html" class="button button-secondary">
+                        &larr; Back
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- PROFILE INFORMATION -->
+            <section
+                class="dashboard-panel profile-information-panel"
+            >
+
+                <!-- USER DETAILS -->
+                <div class="info-section">
+
+                    <h3>User Details</h3>
+
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value" id="full_name">—</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="email">—</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value" id="phone">—</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Role</span>
+                        <span class="info-value" id="role">—</span>
+                    </div>
+
+                </div>
+
+                <!-- FARM DETAILS -->
+                <div class="info-section">
+
+                    <h3>Farm Details</h3>
+
+                    <div class="info-row">
+                        <span class="info-label">Farm Name</span>
+                        <span class="info-value" id="farm_name">—</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Member Since</span>
+                        <span class="info-value" id="created_at">—</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <p class="copyright">
+                    &copy;
+                    <span id="current-year">2026</span>
+                    LayerCare. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
 </div>
-        <span>LayerCare</span>
-    </a>
-    <nav class="nav-links">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="settings.html" class="active">Me</a>
-    </nav>
-</header>
 
-<main class="dashboard-container">
-    <section class="dashboard-welcome">
-        <div>
-            <span class="section-label">ACCOUNT</span>
-            <h1>Personal Information</h1>
-            <p>View your account and farm details.</p>
-        </div>
-        <div class="form-actions">
-            <a href="edit-profile.html" class="button button-primary">Edit</a>
-            <a href="settings.html" class="button button-secondary">← Back</a>
-        </div>
-    </section>
-
-    <section class="dashboard-panel" style="max-width: 520px; margin: 0 auto;">
-
-        <!-- User Details -->
-        <div class="info-section">
-            <h3>User Details</h3>
-            <div class="info-row">
-                <span class="info-label">Full Name</span>
-                <span class="info-value" id="full_name">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Email</span>
-                <span class="info-value" id="email">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Phone</span>
-                <span class="info-value" id="phone">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Role</span>
-                <span class="info-value" id="role">—</span>
-            </div>
-        </div>
-
-        <!-- Farm Details -->
-        <div class="info-section">
-            <h3>Farm Details</h3>
-            <div class="info-row">
-                <span class="info-label">Farm Name</span>
-                <span class="info-value" id="farm_name">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Member Since</span>
-                <span class="info-value" id="created_at">—</span>
-            </div>
-        </div>
-
-    </section>
-</main>
-
+<!-- AUTHENTICATION -->
 <script src="../js/auth.js"></script>
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
+
+    // ========================================================
+    // CURRENT YEAR
+    // ========================================================
+
+    document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+
+    // ========================================================
+    // SIDEBAR INTERACTIONS
+    // ========================================================
+
+    const layout = document.getElementById("farmer-layout");
+    const menuButton = document.getElementById("farmer-menu-button");
+    const closeButton = document.getElementById("farmer-sidebar-close");
+    const overlay = document.getElementById("farmer-sidebar-overlay");
+
+    function openSidebar() {
+        layout.classList.add("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "true");
+        closeButton.focus();
+    }
+
+    function closeSidebar() {
+        layout.classList.remove("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+
+    menuButton.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    document.querySelectorAll(".farmer-nav-link").forEach(link => {
+        link.addEventListener("click", closeSidebar);
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            layout.classList.contains("sidebar-open")
+        ) {
+            closeSidebar();
+            menuButton.focus();
+        }
+
+    });
+
+
+    // ========================================================
+    // AUTHENTICATION
+    // ========================================================
+
     const user = await protectPage();
+
     if (!user) return;
 
-    try {
-        const res = await fetch("/api/settings/profile", {
-            credentials: "same-origin"
-        });
-        const result = await res.json();
 
-        if (result.status === "success") {
+    // ========================================================
+    // LOAD PERSONAL INFORMATION
+    // ========================================================
+
+    async function loadProfileInformation() {
+
+        try {
+
+            const res = await fetch("/api/settings/profile", {
+                credentials: "same-origin"
+            });
+
+            const result = await res.json();
+
+            if (!res.ok || result.status !== "success") {
+
+                console.error(
+                    result.message || "Unable to load personal information."
+                );
+
+                return;
+
+            }
+
             const d = result.data;
-            document.getElementById("full_name").textContent = d.full_name || "—";
-            document.getElementById("email").textContent = d.email || "—";
-            document.getElementById("phone").textContent = d.phone || "—";
-            document.getElementById("role").textContent = d.role || "Farmer";
-            document.getElementById("farm_name").textContent = d.farm_name || "—";
-            document.getElementById("created_at").textContent = d.created_at 
-                ? d.created_at.split(" ")[0] 
-                : "—";
+
+            document.getElementById("full_name").textContent =
+                d.full_name || "—";
+
+            document.getElementById("email").textContent =
+                d.email || "—";
+
+            document.getElementById("phone").textContent =
+                d.phone || "—";
+
+            document.getElementById("role").textContent =
+                d.role || "Farmer";
+
+            document.getElementById("farm_name").textContent =
+                d.farm_name || "—";
+
+            document.getElementById("created_at").textContent =
+                d.created_at
+                    ? d.created_at.split(" ")[0]
+                    : "—";
+
+        } catch (err) {
+
+            console.error(
+                "Personal information loading error:",
+                err
+            );
+
         }
-    } catch (err) {
-        console.error(err);
+
     }
+
+
+    // ========================================================
+    // INITIALIZE PAGE
+    // ========================================================
+
+    await loadProfileInformation();
+
 });
 </script>
+
 </body>
 </html>

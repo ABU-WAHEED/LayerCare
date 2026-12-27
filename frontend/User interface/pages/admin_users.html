@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | LayerCare Admin</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+</head>
+
+<body class="admin-dashboard-page">
+
+<div class="admin-layout" id="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+        <div class="admin-sidebar-brand">
+            <a href="admin_dashboard.html" class="admin-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                <span>LayerCare</span>
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="admin-sidebar-close"
+                    aria-label="Close navigation">
+                &times;
+            </button>
+        </div>
+
+        <div class="admin-sidebar-label">ADMINISTRATION</div>
+
+        <nav class="admin-navigation">
+
+            <a href="admin_dashboard.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin_visitors.html" class="admin-nav-link">
+                <span class="admin-nav-icon">◉</span>
+                <span>Visitor Analytics</span>
+            </a>
+
+            <a href="admin_users.html" class="admin-nav-link active">
+                <span class="admin-nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+
+            <a href="admin_assessments.html" class="admin-nav-link">
+                <span class="admin-nav-icon">▤</span>
+                <span>Disease Assessments</span>
+            </a>
+
+            <a href="admin_flocks.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♧</span>
+                <span>Flock Statistics</span>
+            </a>
+
+            <!-- Deferred: visible but not clickable -->
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">✉</span>
+                <span>Feedback</span>
+            </div>
+
+            <div class="admin-nav-divider"></div>
+
+            <div class="admin-sidebar-label">SYSTEM</div>
+
+            <!-- Deferred: visible but not clickable -->
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">◷</span>
+                <span>Activity Logs</span>
+            </div>
+
+            <a href="admin_settings.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⚙</span>
+                <span>Admin Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+
+            <div class="admin-sidebar-user">
+                <div class="admin-avatar" id="sidebar-admin-avatar">A</div>
+
+                <div class="admin-sidebar-user-info">
+                    <strong id="sidebar-admin-name">Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button">
+                <span>↪</span>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="admin-sidebar-overlay"
+         id="admin-sidebar-overlay"></div>
+
+    <!-- MAIN AREA -->
+    <div class="admin-main-area">
+
+        <header class="admin-topbar">
+
+            <div class="admin-topbar-left">
+
+                <button type="button"
+                        class="admin-menu-button"
+                        id="admin-menu-button"
+                        aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="admin-topbar-label">
+                        LAYERCARE ADMINISTRATION
+                    </span>
+                    <h2>User Management</h2>
+                </div>
+
+            </div>
+
+            <div class="admin-topbar-right">
+
+                <div class="admin-topbar-profile">
+                    <div class="admin-avatar" id="header-admin-avatar">A</div>
+
+                    <div class="admin-profile-info">
+                        <strong id="header-admin-name">Administrator</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="admin-content">
+
+            <!-- PAGE TITLE AND REFRESH -->
+            <section class="admin-welcome-section">
+
+                <div>
+                    <span class="section-label">ADMINISTRATION</span>
+
+                    <h1>Registered Users</h1>
+
+                    <p>
+                        View, search and inspect farmer accounts
+                        registered on the LayerCare platform.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="admin-refresh-button"
+                        id="refresh-users-button">
+                    ↻ Refresh data
+                </button>
+
+            </section>
+
+            <!-- USER COUNT -->
+            <section class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <span>Total Registered Farmers</span>
+                        <h3 id="total-registered-users">0</h3>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- USER TABLE PANEL -->
+            <section class="admin-dashboard-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>All Registered Users</h2>
+                        <p>Search and filter registered farmer accounts.</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="users-filter-panel">
+
+                    <div class="users-search-group">
+                        <label for="users-search-input">
+                            Search users
+                        </label>
+
+                        <input
+                            type="search"
+                            id="users-search-input"
+                            class="users-filter-input"
+                            placeholder="Name, email, phone or farm name"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="users-filter-group">
+
+                        <label for="users-role-filter">
+                            Account role
+                        </label>
+
+                        <select
+                            id="users-role-filter"
+                            class="users-filter-input">
+
+                            <option value="">All roles</option>
+                            <option value="owner">Owner</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="users-filter-group">
+
+                        <label for="users-start-date">
+                            Registered from
+                        </label>
+
+                        <input
+                            type="date"
+                            id="users-start-date"
+                            class="users-filter-input"
+                        >
+
+                    </div>
+
+                    <div class="users-filter-group">
+
+                        <label for="users-end-date">
+                            Registered to
+                        </label>
+
+                        <input
+                            type="date"
+                            id="users-end-date"
+                            class="users-filter-input"
+                        >
+
+                    </div>
+
+                    <div class="users-filter-actions">
+
+                        <button type="button"
+                                id="apply-users-filter"
+                                class="admin-primary-button">
+                            Apply Filters
+                        </button>
+
+                        <button type="button"
+                                id="reset-users-filter"
+                                class="admin-secondary-button">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="users-result-count" id="users-result-count">
+                    Showing 0 users
+                </p>
+
+                <!-- LOADING -->
+                <div id="users-loading" class="admin-empty-state">
+                    <p>Loading registered users...</p>
+                </div>
+
+                <!-- ERROR -->
+                <div id="users-error"
+                     class="admin-empty-state"
+                     role="alert"
+                     hidden>
+                    <p id="users-error-message">
+                        Unable to retrieve registered users.
+                    </p>
+                </div>
+
+                <!-- EMPTY DATABASE -->
+                <div id="users-empty"
+                     class="admin-empty-state"
+                     hidden>
+                    <p>No registered farmer accounts were found.</p>
+                </div>
+
+                <!-- NO FILTER MATCH -->
+                <div id="users-no-results"
+                     class="admin-empty-state"
+                     hidden>
+                    <p>No users match your search or selected filters.</p>
+                </div>
+
+                <!-- TABLE -->
+                <div class="admin-table-container"
+                     id="users-table-container"
+                     hidden>
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Farmer Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Farm Name</th>
+                                <th>Role</th>
+                                <th>Registration Date</th>
+                                <th>Last Login</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="registered-users-body"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="admin-footer">
+            <p>
+                &copy; <span id="admin-current-year"></span>
+                LayerCare. All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- INDIVIDUAL USER DETAILS MODAL -->
+<div class="user-details-modal"
+     id="user-details-modal"
+     hidden>
+
+    <div class="user-details-backdrop"
+         id="user-details-backdrop"></div>
+
+    <section class="user-details-card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="user-details-heading">
+
+        <div class="user-details-header">
+
+            <div>
+                <span class="section-label">FARMER ACCOUNT</span>
+                <h2 id="user-details-heading">User Details</h2>
+            </div>
+
+            <button type="button"
+                    id="close-user-details"
+                    class="user-details-close"
+                    aria-label="Close user details">
+                &times;
+            </button>
+
+        </div>
+
+        <div id="user-details-loading" class="admin-empty-state">
+            <p>Loading user details...</p>
+        </div>
+
+        <div id="user-details-error"
+             class="admin-empty-state"
+             hidden>
+            <p id="user-details-error-message">
+                Unable to retrieve user details.
+            </p>
+        </div>
+
+        <div id="user-details-content" hidden>
+
+            <div class="user-details-grid">
+
+                <div class="user-detail-item">
+                    <span>User ID</span>
+                    <strong id="detail-user-id">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Full Name</span>
+                    <strong id="detail-user-name">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Email Address</span>
+                    <strong id="detail-user-email">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Phone Number</span>
+                    <strong id="detail-user-phone">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Farm Name</span>
+                    <strong id="detail-user-farm">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Account Role</span>
+                    <strong id="detail-user-role">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Registration Date</span>
+                    <strong id="detail-user-registration">-</strong>
+                </div>
+
+                <div class="user-detail-item">
+                    <span>Last Login</span>
+                    <strong id="detail-user-last-login">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="../js/admin_users.js"></script>
+
+</body>
+</html>

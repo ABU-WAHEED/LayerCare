@@ -65,22 +65,55 @@
 }
 
 /* =========================================
-   BUTTONS
+   ACTIONS AND BUTTONS
 ========================================= */
 
 .dashboard-container button {
     font: inherit;
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease,
-                transform 0.2s ease;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .report-actions,
 .filter-actions {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.report-action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 175px;
+}
+
+.report-action-group label {
+    color: var(--report-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.report-action-group select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--report-border);
+    border-radius: 8px;
+    background: white;
+    color: var(--report-text);
+    font: inherit;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.report-action-group select:focus {
+    border-color: var(--report-primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
 }
 
 #toggleFiltersBtn,
@@ -141,6 +174,12 @@
 
 #exportReportBtn:hover {
     background: #dff0e1;
+}
+
+#exportReportBtn:disabled,
+#applyFiltersBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 /* =========================================
@@ -413,6 +452,30 @@
 }
 
 /* =========================================
+   FLOCK GROUP HEADINGS
+========================================= */
+
+.flock-group-row td {
+    padding: 12px 15px;
+    background: #e8f5e9;
+    color: var(--report-primary-dark);
+    border-top: 1px solid #c8e6c9;
+    border-bottom: 1px solid #c8e6c9;
+}
+
+.flock-group-row strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.flock-group-row span {
+    float: right;
+    color: #527b56;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* =========================================
    HISTORY SECTION HEADERS
 ========================================= */
 
@@ -486,17 +549,30 @@
     display: none !important;
 }
 
+.print-only {
+    display: none;
+}
+
 /* =========================================
    ASSESSMENT HISTORY PRINT AREA
 ========================================= */
 
-#assessmentHistorySection {
+#assessmentHistorySection,
+#vaccinationHistorySection,
+#farmRecordHistorySection {
     scroll-margin-top: 20px;
 }
 
 /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
+
+@media (max-width: 1100px) {
+    .report-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
 
 @media (max-width: 900px) {
     .summary-grid,
@@ -535,10 +611,21 @@
 
     .report-actions {
         width: 100%;
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .report-actions button {
-        flex: 1;
+    .report-actions > button,
+    .report-action-group {
+        width: 100%;
+    }
+
+    .report-action-group {
+        min-width: 0;
+    }
+
+    .report-action-group button {
+        width: 100%;
     }
 
     .summary-grid,
@@ -583,9 +670,25 @@
 ========================================= */
 
 @media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 14mm;
+    }
+
     body {
         background: white !important;
         color: black !important;
+        font-size: 10pt;
+    }
+
+    .farmer-layout,
+    .farmer-main-area {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .dashboard-container {
@@ -595,36 +698,55 @@
         margin: 0;
     }
 
+    .farmer-sidebar,
+    .farmer-sidebar-overlay,
+    .farmer-topbar,
     #toggleFiltersBtn,
     #reportFilterPanel,
     #printReportBtn,
     #printAssessmentHistoryBtn,
     #exportReportBtn,
+    .report-action-group,
     .report-actions,
+    .no-print,
     nav,
     footer {
         display: none !important;
     }
 
-    .report-card,
-    .report-panel,
-    .summary-card,
-    .chart-card,
-    .table-container,
-    .table-responsive {
+    .report-welcome {
+        display: block !important;
+        margin-bottom: 18px;
+    }
+
+    .report-welcome h1 {
+        font-size: 20pt;
+    }
+
+    .report-period {
+        margin-top: 8px;
+        color: #444 !important;
+    }
+
+    .dashboard-panel,
+    .stat-card,
+    .report-chart-card {
         box-shadow: none !important;
         break-inside: avoid;
+        border-color: #ddd !important;
     }
 
     .dashboard-container table {
         min-width: 0;
-        font-size: 10pt;
+        width: 100%;
+        font-size: 9pt;
     }
 
     .dashboard-container th,
     .dashboard-container td {
         padding: 7px;
         color: black !important;
+        font-size: 9pt;
     }
 
     .dashboard-container thead {
@@ -633,19 +755,107 @@
         -webkit-print-color-adjust: exact;
     }
 
-    /* Print only Assessment History when its print action is used. */
+    .flock-group-row td {
+        background: #e8f5e9 !important;
+        color: #1b5e20 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .print-only {
+        display: inline !important;
+    }
+
+    .table-wrapper {
+        overflow: visible !important;
+    }
+
+    .dashboard-panel {
+        margin-bottom: 18px;
+    }
+
+    /* -------------------------------------
+       PRINT COMPLETE REPORT
+    ------------------------------------- */
+
+    body:not(.print-farm-activities):not(.print-financial-report):not(.print-vaccination-history):not(.print-assessment-history)
+    #reportDocument > section {
+        display: block !important;
+    }
+
+    /* -------------------------------------
+       PRINT FARM ACTIVITIES ONLY
+    ------------------------------------- */
+
+    body.print-farm-activities
+    #reportDocument > section {
+        display: none !important;
+    }
+
+    body.print-farm-activities
+    #productionActivitySection,
+    body.print-farm-activities
+    #farmRecordHistorySection {
+        display: block !important;
+    }
+
+    /* -------------------------------------
+       PRINT FINANCIAL REPORT ONLY
+    ------------------------------------- */
+
+    body.print-financial-report
+    #reportDocument > section {
+        display: none !important;
+    }
+
+    body.print-financial-report
+    #financialSummarySection {
+        display: block !important;
+    }
+
+    /* -------------------------------------
+       PRINT VACCINATION HISTORY ONLY
+    ------------------------------------- */
+
+    body.print-vaccination-history
+    #reportDocument > section {
+        display: none !important;
+    }
+
+    body.print-vaccination-history
+    #vaccinationHistorySection {
+        display: block !important;
+    }
+
+    /* -------------------------------------
+       PRINT DISEASE ASSESSMENTS ONLY
+    ------------------------------------- */
+
+    body.print-assessment-history
+    #reportDocument > section {
+        display: none !important;
+    }
+
+    body.print-assessment-history
+    #diseaseAnalysisSection,
     body.print-assessment-history
     #assessmentHistorySection {
         display: block !important;
     }
 
     body.print-assessment-history
-    #assessmentHistorySection ~ * {
-        display: none !important;
-    }
-
-    body.print-assessment-history
     #assessmentHistorySection table {
         width: 100%;
+    }
+
+    /* Avoid splitting individual table rows. */
+
+    .dashboard-container tr {
+        break-inside: avoid;
+    }
+
+    .dashboard-container h2,
+    .dashboard-container h3 {
+        break-after: avoid;
     }
 }

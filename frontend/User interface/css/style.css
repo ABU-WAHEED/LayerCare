@@ -1424,3 +1424,476 @@ td[colspan] {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* =========================================================
+   FARMER APPLICATION LAYOUT AND RESPONSIVE SIDEBAR
+   ========================================================= */
+
+   .farmer-app-page {
+    display: block;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.farmer-layout {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.farmer-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+}
+
+.farmer-sidebar-brand {
+    min-height: 82px;
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.farmer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.farmer-brand:hover {
+    color: var(--primary);
+}
+
+.farmer-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.farmer-sidebar-close {
+    width: 34px;
+    height: 34px;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    color: var(--text-light);
+    background: transparent;
+
+    font-size: 27px;
+    line-height: 1;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.farmer-sidebar-close:hover {
+    color: var(--danger);
+    background: #fde8e6;
+}
+
+.farmer-sidebar-label {
+    padding: 25px 22px 12px;
+
+    color: #91a097;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.farmer-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 0 13px;
+}
+
+.farmer-nav-link {
+    min-height: 46px;
+    padding: 10px 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: var(--text-light);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
+
+.farmer-nav-link:hover {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+}
+
+.farmer-nav-link.active {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    font-weight: 750;
+}
+
+.farmer-nav-icon {
+    width: 23px;
+    min-width: 23px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    line-height: 1;
+}
+
+.farmer-nav-divider {
+    height: 1px;
+    margin: 12px 5px;
+
+    background: var(--border);
+}
+
+.farmer-sidebar-footer {
+    margin-top: auto;
+    padding: 18px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.farmer-sidebar-footer-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    border-radius: 11px;
+
+    font-size: 19px;
+}
+
+.farmer-sidebar-footer > div:last-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.farmer-sidebar-footer strong {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.farmer-sidebar-footer span {
+    color: var(--text-light);
+    font-size: 11px;
+}
+
+/* Main area */
+
+.farmer-main-area {
+    width: calc(100% - 260px);
+    min-width: 0;
+    min-height: 100vh;
+
+    margin-left: 260px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+
+.farmer-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+
+    min-height: 82px;
+    padding: 14px 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(24, 65, 45, 0.035);
+}
+
+.farmer-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.farmer-topbar-label {
+    display: block;
+    margin-bottom: 3px;
+
+    color: #91a097;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.farmer-topbar h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.farmer-menu-button {
+    width: 40px;
+    height: 40px;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: var(--text);
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.farmer-menu-button:hover {
+    background: var(--primary-light);
+    border-color: #c6e5d3;
+}
+
+.farmer-menu-button span {
+    width: 18px;
+    height: 2px;
+
+    display: block;
+
+    background: var(--text);
+    border-radius: 5px;
+}
+
+.farmer-topbar-profile {
+    min-height: 40px;
+    padding: 7px 12px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-light);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.farmer-topbar-profile:hover {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+}
+
+.farmer-profile-icon {
+    font-size: 16px;
+}
+
+/* Dashboard content inside the new application shell */
+
+.farmer-main-area > .dashboard-container {
+    width: min(1200px, 92%);
+    margin: 34px auto 55px;
+}
+
+/* Mobile overlay */
+
+.farmer-sidebar-overlay {
+    display: none;
+}
+
+/* =========================================================
+   RESPONSIVE SIDEBAR
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .farmer-sidebar {
+        transform: translateX(-100%);
+        box-shadow: 8px 0 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .farmer-layout.sidebar-open .farmer-sidebar {
+        transform: translateX(0);
+    }
+
+    .farmer-sidebar-close {
+        display: inline-flex;
+    }
+
+    .farmer-main-area {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .farmer-menu-button {
+        display: flex;
+    }
+
+    .farmer-sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+
+        width: 100%;
+        height: 100%;
+
+        padding: 0;
+        border: none;
+
+        background: rgba(15, 23, 42, 0.45);
+        cursor: pointer;
+    }
+
+    .farmer-layout.sidebar-open .farmer-sidebar-overlay {
+        display: block;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .farmer-topbar {
+        min-height: 72px;
+        padding: 12px 4%;
+    }
+
+    .farmer-topbar h2 {
+        font-size: 17px;
+    }
+
+    .farmer-topbar-label {
+        font-size: 9px;
+    }
+
+    .farmer-topbar-profile {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .farmer-profile-icon {
+        font-size: 15px;
+    }
+
+    .farmer-main-area > .dashboard-container {
+        width: 94%;
+        margin-top: 22px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .farmer-sidebar {
+        width: min(280px, 85vw);
+        min-width: min(280px, 85vw);
+    }
+
+    .farmer-topbar {
+        gap: 10px;
+    }
+
+    .farmer-topbar-left {
+        gap: 10px;
+    }
+
+    .farmer-topbar-profile {
+        gap: 5px;
+        padding: 6px 7px;
+        font-size: 10px;
+    }
+
+    .farmer-menu-button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Print: hide application navigation */
+
+@media print {
+
+    .farmer-sidebar,
+    .farmer-topbar,
+    .farmer-sidebar-overlay {
+        display: none !important;
+    }
+
+    .farmer-main-area {
+        width: 100%;
+        margin: 0;
+    }
+
+    .farmer-main-area > .dashboard-container {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+.farmer-sidebar-footer-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}

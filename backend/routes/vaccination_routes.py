@@ -1,6 +1,6 @@
+
 from flask import Blueprint, jsonify, request, session
 from functools import wraps
-import sqlite3
 
 from database import get_db_connection
 
@@ -24,7 +24,9 @@ def login_required(f):
                 "status": "error",
                 "message": "Authentication required. Please log in."
             }), 401
+
         return f(*args, **kwargs)
+
     return decorated
 
 
@@ -33,17 +35,26 @@ def login_required(f):
 # ============================================================
 
 ALLOWED_DISEASES = {
-    "Newcastle Disease", "Gumboro Disease", "Infectious Bronchitis",
-    "Fowl Pox", "Fowl Typhoid", "Other"
+    "Newcastle Disease",
+    "Gumboro Disease",
+    "Salmonellosis",
+    "Fowl Cholera",
+    "Coccidiosis"
 }
 
 ALLOWED_METHODS = {
-    "Drinking water", "Eye drop", "Nasal drop", "Injection",
-    "Spray", "Wing web", "Other"
+    "Drinking water",
+    "Eye drop",
+    "Nasal drop",
+    "Injection",
+    "Spray",
+    "Wing web",
+    "Other"
 }
 
 
 def validate_vaccination_data(data, partial=False):
+
     if not isinstance(data, dict):
         return "Request body must be a JSON object."
 
@@ -56,31 +67,49 @@ def validate_vaccination_data(data, partial=False):
             return "A valid disease is required."
 
     if not partial or "vaccine_name" in data:
-        if not data.get("vaccine_name") or not str(data["vaccine_name"]).strip():
+        if (
+            not data.get("vaccine_name")
+            or not str(data["vaccine_name"]).strip()
+        ):
             return "Vaccine name is required."
 
     if not partial or "birds_vaccinated" in data:
         birds = data.get("birds_vaccinated")
-        if not isinstance(birds, int) or birds < 1:
+
+        if (
+            not isinstance(birds, int)
+            or isinstance(birds, bool)
+            or birds < 1
+        ):
             return "Number of birds vaccinated must be at least 1."
 
     if not partial or "administration_method" in data:
         if data.get("administration_method") not in ALLOWED_METHODS:
             return "A valid administration method is required."
 
-    if "flock_id" in data and data["flock_id"] is not None:
-        if not isinstance(data["flock_id"], int) or data["flock_id"] < 1:
-            return "Flock ID must be a positive integer."
+    # A flock must be selected when creating a new record.
+    if not partial or "flock_id" in data:
+
+        flock_id = data.get("flock_id")
+
+        if (
+            not isinstance(flock_id, int)
+            or isinstance(flock_id, bool)
+            or flock_id < 1
+        ):
+            return "Please select a valid registered flock."
 
     return None
 
 
 def serialize_vaccination(row):
+
     return {
         "id": row["id"],
         "user_id": row["user_id"],
         "administration_date": row["administration_date"],
         "flock_id": row["flock_id"],
+        "flock_name": row["flock_name"],
         "disease": row["disease"],
         "vaccine_name": row["vaccine_name"],
         "birds_vaccinated": row["birds_vaccinated"],
@@ -94,40 +123,90 @@ def serialize_vaccination(row):
 
 
 # ============================================================
-# GET ALL VACCINATIONS (current user only)
+# SHARED VACCINATION QUERY
+# ============================================================
+
+def get_vaccination_query():
+
+    return """
+        SELECT
+            v.*,
+            f.name AS flock_name
+
+        FROM vaccinations v
+
+        LEFT JOIN flocks f
+            ON f.id = v.flock_id
+            AND f.user_id = v.user_id
+    """
+
+
+# ============================================================
+# GET ALL VACCINATIONS
 # ============================================================
 
 @vaccination_bp.get("")
 @login_required
 def get_vaccinations():
+
     user_id = session["user_id"]
+
     search = request.args.get("search", "").strip()
     disease = request.args.get("disease", "").strip()
 
-    query = "SELECT * FROM vaccinations WHERE user_id = ?"
+    query = get_vaccination_query() + """
+        WHERE v.user_id = ?
+    """
+
     params = [user_id]
 
     if search:
+
         query += """
-            AND (vaccine_name LIKE ? OR disease LIKE ?
-                 OR notes LIKE ? OR administered_by LIKE ?)
+            AND (
+                v.vaccine_name LIKE ?
+                OR v.disease LIKE ?
+                OR v.notes LIKE ?
+                OR v.administered_by LIKE ?
+                OR f.name LIKE ?
+            )
         """
+
         like = f"%{search}%"
-        params.extend([like, like, like, like])
+
+        params.extend([
+            like,
+            like,
+            like,
+            like,
+            like
+        ])
 
     if disease:
-        query += " AND disease = ?"
+
+        query += " AND v.disease = ?"
         params.append(disease)
 
-    query += " ORDER BY administration_date DESC, id DESC"
+    query += """
+        ORDER BY
+            v.administration_date DESC,
+            v.id DESC
+    """
 
     with get_db_connection() as connection:
-        rows = connection.execute(query, params).fetchall()
+
+        rows = connection.execute(
+            query,
+            params
+        ).fetchall()
 
     return jsonify({
         "status": "success",
         "count": len(rows),
-        "data": [serialize_vaccination(row) for row in rows]
+        "data": [
+            serialize_vaccination(row)
+            for row in rows
+        ]
     }), 200
 
 
@@ -138,59 +217,96 @@ def get_vaccinations():
 @vaccination_bp.post("")
 @login_required
 def create_vaccination():
+
     user_id = session["user_id"]
+
     data = request.get_json(silent=True)
 
     if data is None:
-        return jsonify({"status": "error", "message": "JSON body is required."}), 400
+        return jsonify({
+            "status": "error",
+            "message": "JSON body is required."
+        }), 400
 
     error = validate_vaccination_data(data)
+
     if error:
-        return jsonify({"status": "error", "message": error}), 400
+        return jsonify({
+            "status": "error",
+            "message": error
+        }), 400
 
     administration_date = data["administration_date"]
+    flock_id = data["flock_id"]
     disease = data["disease"]
     vaccine_name = data["vaccine_name"].strip()
     birds_vaccinated = data["birds_vaccinated"]
     administration_method = data["administration_method"]
-    flock_id = data.get("flock_id")
+
     batch_number = data.get("batch_number")
     administered_by = data.get("administered_by")
     next_scheduled_date = data.get("next_scheduled_date") or None
     notes = data.get("notes")
 
-    if flock_id is not None:
+    try:
+
         with get_db_connection() as connection:
+
+            # Verify that the flock belongs to the logged-in farmer.
             flock = connection.execute(
-                "SELECT id FROM flocks WHERE id = ? AND user_id = ?",
-                (flock_id, user_id),
+                """
+                SELECT id
+                FROM flocks
+                WHERE id = ? AND user_id = ?
+                """,
+                (flock_id, user_id)
             ).fetchone()
+
             if flock is None:
                 return jsonify({
                     "status": "error",
                     "message": "The selected flock does not belong to you."
                 }), 400
 
-    try:
-        with get_db_connection() as connection:
             cursor = connection.execute(
                 """
                 INSERT INTO vaccinations (
-                    user_id, administration_date, flock_id, disease,
-                    vaccine_name, birds_vaccinated, administration_method,
-                    batch_number, administered_by, next_scheduled_date, notes
+                    user_id,
+                    administration_date,
+                    flock_id,
+                    disease,
+                    vaccine_name,
+                    birds_vaccinated,
+                    administration_method,
+                    batch_number,
+                    administered_by,
+                    next_scheduled_date,
+                    notes
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (user_id, administration_date, flock_id, disease,
-                 vaccine_name, birds_vaccinated, administration_method,
-                 batch_number, administered_by, next_scheduled_date, notes),
+                (
+                    user_id,
+                    administration_date,
+                    flock_id,
+                    disease,
+                    vaccine_name,
+                    birds_vaccinated,
+                    administration_method,
+                    batch_number,
+                    administered_by,
+                    next_scheduled_date,
+                    notes
+                )
             )
+
             record_id = cursor.lastrowid
 
             row = connection.execute(
-                "SELECT * FROM vaccinations WHERE id = ? AND user_id = ?",
-                (record_id, user_id),
+                get_vaccination_query() + """
+                    WHERE v.id = ? AND v.user_id = ?
+                """,
+                (record_id, user_id)
             ).fetchone()
 
         return jsonify({
@@ -200,7 +316,11 @@ def create_vaccination():
         }), 201
 
     except Exception as exc:
-        return jsonify({"status": "error", "message": f"Database error: {exc}"}), 500
+
+        return jsonify({
+            "status": "error",
+            "message": f"Database error: {exc}"
+        }), 500
 
 
 # ============================================================
@@ -210,16 +330,24 @@ def create_vaccination():
 @vaccination_bp.get("/<int:record_id>")
 @login_required
 def get_vaccination(record_id):
+
     user_id = session["user_id"]
 
     with get_db_connection() as connection:
+
         row = connection.execute(
-            "SELECT * FROM vaccinations WHERE id = ? AND user_id = ?",
-            (record_id, user_id),
+            get_vaccination_query() + """
+                WHERE v.id = ? AND v.user_id = ?
+            """,
+            (record_id, user_id)
         ).fetchone()
 
     if row is None:
-        return jsonify({"status": "error", "message": "Record not found."}), 404
+
+        return jsonify({
+            "status": "error",
+            "message": "Record not found."
+        }), 404
 
     return jsonify({
         "status": "success",
@@ -231,24 +359,44 @@ def get_vaccination(record_id):
 # UPDATE A VACCINATION
 # ============================================================
 
-@vaccination_bp.route("/<int:record_id>", methods=["PUT", "PATCH"])
+@vaccination_bp.route(
+    "/<int:record_id>",
+    methods=["PUT", "PATCH"]
+)
 @login_required
 def update_vaccination(record_id):
+
     user_id = session["user_id"]
+
     data = request.get_json(silent=True)
 
     if data is None:
-        return jsonify({"status": "error", "message": "JSON body is required."}), 400
+        return jsonify({
+            "status": "error",
+            "message": "JSON body is required."
+        }), 400
 
     if not data:
-        return jsonify({"status": "error", "message": "Provide at least one field to update."}), 400
+        return jsonify({
+            "status": "error",
+            "message": "Provide at least one field to update."
+        }), 400
 
     allowed = {
-        "administration_date", "flock_id", "disease", "vaccine_name",
-        "birds_vaccinated", "administration_method", "batch_number",
-        "administered_by", "next_scheduled_date", "notes"
+        "administration_date",
+        "flock_id",
+        "disease",
+        "vaccine_name",
+        "birds_vaccinated",
+        "administration_method",
+        "batch_number",
+        "administered_by",
+        "next_scheduled_date",
+        "notes"
     }
+
     unknown = set(data.keys()) - allowed
+
     if unknown:
         return jsonify({
             "status": "error",
@@ -256,34 +404,58 @@ def update_vaccination(record_id):
         }), 400
 
     error = validate_vaccination_data(data, partial=True)
+
     if error:
-        return jsonify({"status": "error", "message": error}), 400
-
-    if "flock_id" in data and data["flock_id"] is not None:
-        with get_db_connection() as connection:
-            flock = connection.execute(
-                "SELECT id FROM flocks WHERE id = ? AND user_id = ?",
-                (data["flock_id"], user_id),
-            ).fetchone()
-            if flock is None:
-                return jsonify({
-                    "status": "error",
-                    "message": "The selected flock does not belong to you."
-                }), 400
-
-    fields = list(data.keys())
-    assignments = ", ".join(f"{f} = ?" for f in fields)
-    values = [data[f] for f in fields]
+        return jsonify({
+            "status": "error",
+            "message": error
+        }), 400
 
     try:
+
         with get_db_connection() as connection:
+
             existing = connection.execute(
-                "SELECT id FROM vaccinations WHERE id = ? AND user_id = ?",
-                (record_id, user_id),
+                """
+                SELECT id
+                FROM vaccinations
+                WHERE id = ? AND user_id = ?
+                """,
+                (record_id, user_id)
             ).fetchone()
 
             if existing is None:
-                return jsonify({"status": "error", "message": "Record not found."}), 404
+                return jsonify({
+                    "status": "error",
+                    "message": "Record not found."
+                }), 404
+
+            # Verify ownership if the flock is being changed.
+            if "flock_id" in data:
+
+                flock = connection.execute(
+                    """
+                    SELECT id
+                    FROM flocks
+                    WHERE id = ? AND user_id = ?
+                    """,
+                    (data["flock_id"], user_id)
+                ).fetchone()
+
+                if flock is None:
+                    return jsonify({
+                        "status": "error",
+                        "message": "The selected flock does not belong to you."
+                    }), 400
+
+            fields = list(data.keys())
+
+            assignments = ", ".join(
+                f"{field} = ?"
+                for field in fields
+            )
+
+            values = [data[field] for field in fields]
 
             connection.execute(
                 f"""
@@ -291,12 +463,14 @@ def update_vaccination(record_id):
                 SET {assignments}
                 WHERE id = ? AND user_id = ?
                 """,
-                (*values, record_id, user_id),
+                (*values, record_id, user_id)
             )
 
             row = connection.execute(
-                "SELECT * FROM vaccinations WHERE id = ? AND user_id = ?",
-                (record_id, user_id),
+                get_vaccination_query() + """
+                    WHERE v.id = ? AND v.user_id = ?
+                """,
+                (record_id, user_id)
             ).fetchone()
 
         return jsonify({
@@ -306,7 +480,11 @@ def update_vaccination(record_id):
         }), 200
 
     except Exception as exc:
-        return jsonify({"status": "error", "message": f"Database error: {exc}"}), 500
+
+        return jsonify({
+            "status": "error",
+            "message": f"Database error: {exc}"
+        }), 500
 
 
 # ============================================================
@@ -316,20 +494,32 @@ def update_vaccination(record_id):
 @vaccination_bp.delete("/<int:record_id>")
 @login_required
 def delete_vaccination(record_id):
+
     user_id = session["user_id"]
 
     with get_db_connection() as connection:
+
         existing = connection.execute(
-            "SELECT id FROM vaccinations WHERE id = ? AND user_id = ?",
-            (record_id, user_id),
+            """
+            SELECT id
+            FROM vaccinations
+            WHERE id = ? AND user_id = ?
+            """,
+            (record_id, user_id)
         ).fetchone()
 
         if existing is None:
-            return jsonify({"status": "error", "message": "Record not found."}), 404
+            return jsonify({
+                "status": "error",
+                "message": "Record not found."
+            }), 404
 
         connection.execute(
-            "DELETE FROM vaccinations WHERE id = ? AND user_id = ?",
-            (record_id, user_id),
+            """
+            DELETE FROM vaccinations
+            WHERE id = ? AND user_id = ?
+            """,
+            (record_id, user_id)
         )
 
     return jsonify({

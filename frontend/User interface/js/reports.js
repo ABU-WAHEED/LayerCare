@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let flocks = [];
 
     let loading = false;
+    let exporting = false;
 
     const activityTypes = [
         "Egg Production",
@@ -26,6 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "Other"
     ];
 
+    const printClasses = {
+        all: null,
+        farm_activities: "print-farm-activities",
+        financial: "print-financial-report",
+        vaccinations: "print-vaccination-history",
+        assessments: "print-assessment-history"
+    };
+
     $("currentYear").textContent = new Date().getFullYear();
 
     // -------------------------------------------------
@@ -33,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // -------------------------------------------------
 
     function escapeHTML(value) {
-
         return String(value ?? "").replace(/[&<>"']/g, char => ({
             "&": "&amp;",
             "<": "&lt;",
@@ -41,25 +49,20 @@ document.addEventListener("DOMContentLoaded", () => {
             '"': "&quot;",
             "'": "&#39;"
         })[char]);
-
     }
 
     function number(value, digits = 2) {
-
         return new Intl.NumberFormat("en-NG", {
             maximumFractionDigits: digits
         }).format(Number(value) || 0);
-
     }
 
     function currency(value) {
-
         return new Intl.NumberFormat("en-NG", {
             style: "currency",
             currency: "NGN",
             maximumFractionDigits: 2
         }).format(Number(value) || 0);
-
     }
 
     function totalValue(record) {
@@ -72,21 +75,32 @@ document.addEventListener("DOMContentLoaded", () => {
             (Number(record.quantity) || 0) *
             (Number(record.amount) || 0)
         );
-
     }
 
     function showError(message) {
-
         $("reportError").textContent = message;
         $("reportError").hidden = false;
-
     }
 
     function clearError() {
-
         $("reportError").hidden = true;
         $("reportError").textContent = "";
+    }
 
+    function formatDate(value) {
+        if (!value) return "—";
+
+        const datePart = String(value).slice(0, 10);
+        const parts = datePart.split("-");
+
+        if (parts.length !== 3) return String(value);
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function dateSortValue(value) {
+        const parsed = Date.parse(value || "");
+        return Number.isNaN(parsed) ? 0 : parsed;
     }
 
     // -------------------------------------------------
@@ -99,22 +113,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const end = $("endDate").value;
 
         if (start && end && start > end) {
-
             $("filterError").textContent =
                 "Start date cannot be later than end date.";
 
             $("filterError").hidden = false;
-
             return false;
         }
 
         $("filterError").hidden = true;
-
         return true;
-
     }
 
-    function getQueryString() {
+    function getQueryString(includeActivity = true) {
 
         const params = new URLSearchParams();
 
@@ -124,19 +134,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const activity = $("activityFilter").value;
 
         if (start) params.set("start_date", start);
-
         if (end) params.set("end_date", end);
 
         if (flock && flock !== "all") {
             params.set("flock_id", flock);
         }
 
-        if (activity && activity !== "all") {
+        if (
+            includeActivity &&
+            activity &&
+            activity !== "all"
+        ) {
             params.set("activity", activity);
         }
 
         return params.toString();
-
     }
 
     // -------------------------------------------------
@@ -148,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (loading || !validateDates()) return;
 
         loading = true;
-
         clearError();
 
         $("reportLoading").hidden = false;
@@ -197,7 +208,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? data.flocks : [];
 
             populateFlockOptions();
-
             renderReport();
 
         } catch (error) {
@@ -215,9 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             $("reportLoading").hidden = true;
             $("applyFiltersBtn").disabled = false;
-
         }
-
     }
 
     // -------------------------------------------------
@@ -227,7 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function populateFlockOptions() {
 
         const select = $("flockFilter");
-
         const selected = select.value || "all";
 
         select.innerHTML =
@@ -246,7 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const activitySelect = $("activityFilter");
-
         const oldActivity = activitySelect.value || "all";
 
         activitySelect.innerHTML =
@@ -263,26 +269,73 @@ document.addEventListener("DOMContentLoaded", () => {
         )) {
             activitySelect.value = oldActivity;
         }
-
     }
 
     // -------------------------------------------------
-    // RECORD TYPE FILTER
-    // Farm history ONLY.
+    // FARM RECORD FILTER
     // -------------------------------------------------
 
     function getDetailsRecords() {
 
         const type = $("activityFilter").value;
 
-        if (type === "all") {
-            return farmRecords;
-        }
+        if (type === "all") return farmRecords;
 
         return farmRecords.filter(record =>
             record.activity === type
         );
+    }
 
+    // -------------------------------------------------
+    // FLOCK GROUPING AND CHRONOLOGICAL ORDER
+    // -------------------------------------------------
+
+    function sortRecordsByFlockAndDate(records) {
+
+        return [...records].sort((a, b) => {
+
+            const flockA = String(
+                a.flock_name || "Unassigned"
+            ).toLowerCase();
+
+            const flockB = String(
+                b.flock_name || "Unassigned"
+            ).toLowerCase();
+
+            const flockComparison = flockA.localeCompare(flockB);
+
+            if (flockComparison !== 0) {
+                return flockComparison;
+            }
+
+            const dateDifference =
+                dateSortValue(a.date) - dateSortValue(b.date);
+
+            if (dateDifference !== 0) {
+                return dateDifference;
+            }
+
+            return Number(a.id || 0) - Number(b.id || 0);
+        });
+    }
+
+    function groupRecordsByFlock(records) {
+
+        const sorted = sortRecordsByFlockAndDate(records);
+        const groups = new Map();
+
+        sorted.forEach(record => {
+
+            const flockName = record.flock_name || "Unassigned";
+
+            if (!groups.has(flockName)) {
+                groups.set(flockName, []);
+            }
+
+            groups.get(flockName).push(record);
+        });
+
+        return groups;
     }
 
     // -------------------------------------------------
@@ -307,12 +360,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     (totals.get(unit) || 0) +
                     (Number(record.quantity) || 0)
                 );
-
             });
 
         return [...totals.entries()]
             .sort((a, b) => a[0].localeCompare(b[0]));
-
     }
 
     // -------------------------------------------------
@@ -323,7 +374,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const start = $("startDate").value;
         const end = $("endDate").value;
-
         const flockId = $("flockFilter").value;
 
         const flockName = flockId === "all"
@@ -340,7 +390,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("reportPeriod").textContent =
             `${dateLabel} · ${flockName}`;
-
     }
 
     // -------------------------------------------------
@@ -350,45 +399,34 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderReport() {
 
         /*
-         * IMPORTANT:
-         *
-         * farmRecords is already filtered by date/flock.
-         *
-         * The activity filter is NOT applied to summaries.
+         * Date and flock filters are applied by the backend.
+         * Activity filter only affects Farm Record History.
          */
 
         const eggs = farmRecords
             .filter(r => r.activity === "Egg Production")
             .reduce((sum, r) =>
-                sum + (Number(r.quantity) || 0), 0
-            );
+                sum + (Number(r.quantity) || 0), 0);
 
         const mortality = farmRecords
             .filter(r => r.activity === "Mortality")
             .reduce((sum, r) =>
-                sum + (Number(r.quantity) || 0), 0
-            );
+                sum + (Number(r.quantity) || 0), 0);
 
         const feedTotals = feedTotalsByUnit(farmRecords);
 
         const expenses = farmRecords
             .filter(r => r.activity === "Expense")
             .reduce((sum, r) =>
-                sum + totalValue(r), 0
-            );
+                sum + totalValue(r), 0);
 
         const sales = farmRecords
             .filter(r => r.activity === "Sales")
             .reduce((sum, r) =>
-                sum + totalValue(r), 0
-            );
-
-        // Production summary
+                sum + totalValue(r), 0);
 
         $("totalEggs").textContent = number(eggs, 0);
-
-        $("totalMortality").textContent =
-            number(mortality, 0);
+        $("totalMortality").textContent = number(mortality, 0);
 
         $("totalFeed").textContent = feedTotals.length
             ? feedTotals.map(([unit, quantity]) =>
@@ -398,17 +436,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("totalExpenses").textContent = currency(expenses);
 
-        // Financial summary
-
         $("totalSales").textContent = currency(sales);
-
-        $("financialExpenses").textContent =
-            currency(expenses);
-
-        $("netBalance").textContent =
-            currency(sales - expenses);
-
-        // Health summary
+        $("financialExpenses").textContent = currency(expenses);
+        $("netBalance").textContent = currency(sales - expenses);
 
         $("vaccinationCount").textContent =
             number(vaccinations.length, 0);
@@ -432,29 +462,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 0
             );
 
-        // Charts
-
-        renderActivityChart(
-            eggs,
-            mortality,
-            feedTotals,
-            farmRecords
-        );
-
+        renderActivityChart(eggs, mortality, feedTotals, farmRecords);
         renderFinancialChart(sales, expenses);
-
         renderDiseaseChart();
 
-        // History tables
-
         renderFarmRecordTable(getDetailsRecords());
-
         renderAssessmentHistory();
-
         renderVaccinationHistory();
 
         updatePeriodLabel();
-
     }
 
     // -------------------------------------------------
@@ -469,25 +485,21 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
 
         const items = [
-
             {
                 label: "Egg production",
                 value: eggs,
                 unit: "eggs"
             },
-
             {
                 label: "Mortality",
                 value: mortality,
                 unit: "birds"
             },
-
             ...feedTotals.map(([unit, value]) => ({
                 label: `Feed (${unit})`,
                 value,
                 unit
             }))
-
         ];
 
         const max = Math.max(
@@ -496,22 +508,16 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         const bars = items.map(item => `
-
             <div class="bar-row">
-
                 <div class="bar-label">
-
                     <span>${escapeHTML(item.label)}</span>
-
                     <strong>
                         ${number(item.value)}
                         ${escapeHTML(item.unit)}
                     </strong>
-
                 </div>
 
                 <div class="bar-track">
-
                     <span
                         class="bar-fill"
                         style="width:${Math.max(
@@ -519,22 +525,17 @@ document.addEventListener("DOMContentLoaded", () => {
                             item.value / max * 100
                         )}%">
                     </span>
-
                 </div>
-
             </div>
-
         `).join("");
 
         const counts = new Map();
 
         records.forEach(record => {
-
             counts.set(
                 record.activity,
                 (counts.get(record.activity) || 0) + 1
             );
-
         });
 
         const activityMix = [...counts.entries()]
@@ -543,7 +544,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const mix = activityMix.length
             ? `
                 <div class="activity-mix">
-
                     <h4>Record count by activity</h4>
 
                     ${activityMix.map(([label, count]) => `
@@ -552,7 +552,6 @@ document.addEventListener("DOMContentLoaded", () => {
                             <b>${count}</b>
                         </span>
                     `).join("")}
-
                 </div>
             `
             : "";
@@ -560,11 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("activityChart").innerHTML = bars ||
             '<p class="empty-state">No production or feed records for this period.</p>';
 
-        $("activityChart").insertAdjacentHTML(
-            "beforeend",
-            mix
-        );
-
+        $("activityChart").insertAdjacentHTML("beforeend", mix);
     }
 
     // -------------------------------------------------
@@ -576,50 +571,33 @@ document.addEventListener("DOMContentLoaded", () => {
         const max = Math.max(1, sales, expenses);
 
         const items = [
-            {
-                label: "Sales",
-                value: sales
-            },
-            {
-                label: "Expenses",
-                value: expenses
-            }
+            { label: "Sales", value: sales },
+            { label: "Expenses", value: expenses }
         ];
 
         $("financialChart").innerHTML =
             items.map(item => `
-
                 <div class="bar-row">
-
                     <div class="bar-label">
-
                         <span>${item.label}</span>
-
-                        <strong>
-                            ${currency(item.value)}
-                        </strong>
-
+                        <strong>${currency(item.value)}</strong>
                     </div>
 
                     <div class="bar-track">
-
-                        <span class="bar-fill ${
-                            item.label === "Expenses"
-                                ? "bar-expense"
-                                : ""
-                        }"
-                        style="width:${Math.max(
-                            0,
-                            item.value / max * 100
-                        )}%">
+                        <span
+                            class="bar-fill ${
+                                item.label === "Expenses"
+                                    ? "bar-expense"
+                                    : ""
+                            }"
+                            style="width:${Math.max(
+                                0,
+                                item.value / max * 100
+                            )}%">
                         </span>
-
                     </div>
-
                 </div>
-
             `).join("");
-
     }
 
     // -------------------------------------------------
@@ -633,24 +611,20 @@ document.addEventListener("DOMContentLoaded", () => {
         assessments.forEach(assessment => {
 
             const label =
-                assessment.suspected_disease ||
-                "Inconclusive";
+                assessment.suspected_disease || "Inconclusive";
 
             counts.set(
                 label,
                 (counts.get(label) || 0) + 1
             );
-
         });
 
         const entries = [...counts.entries()]
             .sort((a, b) => b[1] - a[1]);
 
         if (!entries.length) {
-
             $("diseaseChart").innerHTML =
                 '<p class="empty-state">No assessment data for this period.</p>';
-
             return;
         }
 
@@ -661,36 +635,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("diseaseChart").innerHTML =
             entries.map(([label, count]) => `
-
                 <div class="bar-row">
-
                     <div class="bar-label">
-
                         <span>${escapeHTML(label)}</span>
-
                         <strong>
                             ${number(count, 0)}
                             ${count === 1 ? "assessment" : "assessments"}
                         </strong>
-
                     </div>
 
                     <div class="bar-track">
-
-                        <span class="bar-fill"
+                        <span
+                            class="bar-fill"
                             style="width:${count / max * 100}%">
                         </span>
-
                     </div>
-
                 </div>
-
             `).join("");
-
     }
 
     // -------------------------------------------------
     // FARM RECORD HISTORY
+    // GROUPED BY FLOCK, OLDEST RECORD FIRST
     // -------------------------------------------------
 
     function renderFarmRecordTable(records) {
@@ -706,7 +672,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const body = $("reportTableBody");
 
         if (!records.length) {
-
             body.innerHTML = `
                 <tr>
                     <td colspan="7" class="empty-state">
@@ -714,43 +679,55 @@ document.addEventListener("DOMContentLoaded", () => {
                     </td>
                 </tr>
             `;
-
             return;
         }
 
-        body.innerHTML = records.map(record => `
+        const groups = groupRecordsByFlock(records);
+        let html = "";
 
-            <tr>
+        groups.forEach((flockRecords, flockName) => {
 
-                <td>${escapeHTML(record.date)}</td>
+            html += `
+                <tr class="flock-group-row">
+                    <td colspan="7">
+                        <strong>${escapeHTML(flockName)}</strong>
+                        <span>
+                            ${flockRecords.length}
+                            ${flockRecords.length === 1 ? "record" : "records"}
+                        </span>
+                    </td>
+                </tr>
+            `;
 
-                <td>
-                    ${escapeHTML(record.flock_name || "Unassigned")}
-                </td>
+            html += flockRecords.map(record => `
+                <tr>
+                    <td>${escapeHTML(formatDate(record.date))}</td>
 
-                <td>${escapeHTML(record.activity)}</td>
+                    <td>${escapeHTML(record.flock_name || "Unassigned")}</td>
 
-                <td>
-                    ${number(record.quantity)}
-                    ${escapeHTML(record.unit || "")}
-                </td>
+                    <td>${escapeHTML(record.activity)}</td>
 
-                <td>${currency(record.amount)}</td>
+                    <td>
+                        ${number(record.quantity)}
+                        ${escapeHTML(record.unit || "")}
+                    </td>
 
-                <td>${currency(totalValue(record))}</td>
+                    <td>${currency(record.amount)}</td>
 
-                <td>
-                    ${escapeHTML(
-                        record.description ||
-                        record.notes ||
-                        "—"
-                    )}
-                </td>
+                    <td>${currency(totalValue(record))}</td>
 
-            </tr>
+                    <td>
+                        ${escapeHTML(
+                            record.description ||
+                            record.notes ||
+                            "—"
+                        )}
+                    </td>
+                </tr>
+            `).join("");
+        });
 
-        `).join("");
-
+        body.innerHTML = html;
     }
 
     // -------------------------------------------------
@@ -769,7 +746,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }`;
 
         if (!assessments.length) {
-
             body.innerHTML = `
                 <tr>
                     <td colspan="7" class="empty-state">
@@ -777,7 +753,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </td>
                 </tr>
             `;
-
             return;
         }
 
@@ -787,23 +762,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 assessment.suspected_disease ||
                 "Inconclusive / no single suspected disease";
 
-            /*
-             * This opens the ORIGINAL assessment result page.
-             *
-             * The existing assessment-result.js will retrieve
-             * and display the assessment in its original layout.
-             */
-
             const resultUrl =
                 `assessment-result.html?assessment_id=${
                     encodeURIComponent(assessment.id)
                 }`;
 
             return `
-
                 <tr>
-
-                    <td>${escapeHTML(assessment.date)}</td>
+                    <td>${escapeHTML(formatDate(assessment.date))}</td>
 
                     <td>
                         ${escapeHTML(
@@ -820,7 +786,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     <td>${number(assessment.deaths, 0)}</td>
 
                     <td>
-
                         <a
                             class="table-link no-print"
                             href="${resultUrl}">
@@ -830,15 +795,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="print-only">
                             Assessment #${number(assessment.id, 0)}
                         </span>
-
                     </td>
-
                 </tr>
-
             `;
-
         }).join("");
-
     }
 
     // -------------------------------------------------
@@ -855,7 +815,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }`;
 
         if (!vaccinations.length) {
-
             body.innerHTML = `
                 <tr>
                     <td colspan="7" class="empty-state">
@@ -863,19 +822,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     </td>
                 </tr>
             `;
-
             return;
         }
 
         body.innerHTML = vaccinations.map(v => `
-
             <tr>
+                <td>${escapeHTML(formatDate(v.date))}</td>
 
-                <td>${escapeHTML(v.date)}</td>
-
-                <td>
-                    ${escapeHTML(v.flock_name || "Unassigned")}
-                </td>
+                <td>${escapeHTML(v.flock_name || "Unassigned")}</td>
 
                 <td>${escapeHTML(v.disease)}</td>
 
@@ -887,126 +841,131 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${escapeHTML(v.administration_method || "—")}
                 </td>
 
-                <td>
-                    ${escapeHTML(v.batch_number || "—")}
-                </td>
-
+                <td>${escapeHTML(v.batch_number || "—")}</td>
             </tr>
-
         `).join("");
-
     }
 
     // -------------------------------------------------
-    // CSV EXPORT
-    // Farm Record History ONLY
+    // EXCEL EXPORT
     // -------------------------------------------------
 
-    function exportCSV() {
+    async function exportExcel() {
 
-        const records = getDetailsRecords();
+        if (exporting || !validateDates()) return;
 
-        if (!records.length) {
-
-            showError(
-                "There are no farm-record details to export for the selected filters."
-            );
-
-            return;
-        }
-
+        exporting = true;
         clearError();
 
-        const headers = [
+        const button = $("exportReportBtn");
+        const originalText = button.textContent;
 
-            "Date",
-            "Flock",
-            "Activity",
-            "Quantity",
-            "Unit",
-            "Amount per Unit (NGN)",
-            "Total Amount (NGN)",
-            "Description"
+        button.disabled = true;
+        button.textContent = "Preparing Excel…";
 
-        ];
+        try {
 
-        const rows = records.map(record => [
+            const category = $("exportReportCategory").value;
 
-            record.date,
+            const params = new URLSearchParams(
+                getQueryString(false)
+            );
 
-            record.flock_name || "Unassigned",
+            params.set("category", category);
 
-            record.activity,
+            const response = await fetch(
+                `${API_URL}/export.xlsx?${params.toString()}`,
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
 
-            record.quantity,
+            if (response.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
 
-            record.unit,
+            if (!response.ok) {
 
-            record.amount,
+                let message = "Could not export the Excel report.";
 
-            totalValue(record),
+                try {
+                    const errorData = await response.json();
+                    message = errorData.message || message;
+                } catch (_) {
+                    // The server may return a non-JSON error response.
+                }
 
-            record.description || record.notes || ""
+                throw new Error(message);
+            }
 
-        ]);
+            const blob = await response.blob();
 
-        const quote = value =>
-            `"${String(value ?? "").replace(/"/g, '""')}"`;
+            if (!blob.size) {
+                throw new Error("The Excel export returned an empty file.");
+            }
 
-        const csv = [
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
 
-            headers,
+            const dateStamp = new Date()
+                .toISOString()
+                .slice(0, 10);
 
-            ...rows
+            link.href = url;
+            link.download =
+                `layercare-${category.replace(/_/g, "-")}-report-${dateStamp}.xlsx`;
 
-        ].map(row =>
-            row.map(quote).join(",")
-        ).join("\r\n");
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
 
-        const blob = new Blob(
-            ["\uFEFF", csv],
-            { type: "text/csv;charset=utf-8;" }
-        );
+            URL.revokeObjectURL(url);
 
-        const url = URL.createObjectURL(blob);
+        } catch (error) {
 
-        const link = document.createElement("a");
+            console.error(error);
+            showError(
+                error.message ||
+                "An unexpected error occurred during Excel export."
+            );
 
-        link.href = url;
+        } finally {
 
-        link.download = "layercare-farm-record-history.csv";
-
-        document.body.appendChild(link);
-
-        link.click();
-
-        link.remove();
-
-        URL.revokeObjectURL(url);
-
+            exporting = false;
+            button.disabled = false;
+            button.textContent = originalText;
+        }
     }
 
     // -------------------------------------------------
-    // PRINT ASSESSMENT HISTORY
+    // CATEGORY-SPECIFIC PRINTING
     // -------------------------------------------------
 
-    function printAssessmentHistory() {
+    function printReport(category) {
 
-        document.body.classList.add(
-            "print-assessment-history"
-        );
-
-        window.print();
-
-    }
-
-    window.addEventListener("afterprint", () => {
+        const className = printClasses[category];
 
         document.body.classList.remove(
-            "print-assessment-history"
+            ...Object.values(printClasses).filter(Boolean)
         );
 
-    });
+        if (className) {
+            document.body.classList.add(className);
+        }
+
+        window.print();
+    }
+
+    function cleanupPrintClasses() {
+
+        document.body.classList.remove(
+            ...Object.values(printClasses).filter(Boolean)
+        );
+    }
+
+    window.addEventListener("afterprint", cleanupPrintClasses);
 
     // -------------------------------------------------
     // EVENT LISTENERS
@@ -1022,69 +981,45 @@ document.addEventListener("DOMContentLoaded", () => {
             "aria-expanded",
             String(!panel.hidden)
         );
-
     });
 
-    $("reportFilterForm").addEventListener(
-        "submit",
-        event => {
-
-            event.preventDefault();
-
-            loadReport();
-
-        }
-    );
+    $("reportFilterForm").addEventListener("submit", event => {
+        event.preventDefault();
+        loadReport();
+    });
 
     $("resetFiltersBtn").addEventListener("click", () => {
 
         $("startDate").value = "";
-
         $("endDate").value = "";
-
         $("flockFilter").value = "all";
-
         $("activityFilter").value = "all";
-
         $("filterError").hidden = true;
 
         loadReport();
-
     });
 
     /*
-     * Changing activity updates ONLY the farm record table.
-     * The summary cards and assessment history remain unchanged.
+     * Activity filtering affects only the Farm Record History.
+     * It does not change summary cards, charts, or health histories.
      */
 
     $("activityFilter").addEventListener("change", () => {
-
-        renderFarmRecordTable(
-            getDetailsRecords()
-        );
-
+        renderFarmRecordTable(getDetailsRecords());
     });
 
-    $("printReportBtn").addEventListener(
-        "click",
-        () => window.print()
-    );
+    $("printReportBtn").addEventListener("click", () => {
+        printReport($("printReportCategory").value);
+    });
 
-    $("exportReportBtn").addEventListener(
-        "click",
-        exportCSV
-    );
+    $("exportReportBtn").addEventListener("click", exportExcel);
 
-    const printAssessmentButton =
-        $("printAssessmentHistoryBtn");
+    const printAssessmentButton = $("printAssessmentHistoryBtn");
 
     if (printAssessmentButton) {
-
-        printAssessmentButton.addEventListener(
-            "click",
-            printAssessmentHistory
-        );
-
+        printAssessmentButton.addEventListener("click", () => {
+            printReport("assessments");
+        });
     }
 
     // Initial load

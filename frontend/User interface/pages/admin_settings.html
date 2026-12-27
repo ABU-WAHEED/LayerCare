@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Settings | LayerCare</title>
+
+    <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <script src="../js/admin_settings.js" defer></script>
+</head>
+
+<body class="admin-dashboard-page">
+
+<div class="admin-layout" id="admin-layout" style="visibility: hidden;">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+        <div class="admin-sidebar-brand">
+            <a href="admin_dashboard.html" class="admin-brand">
+                <img src="../assets/LayerCare_logo.png" alt="LayerCare">
+                <span>LayerCare</span>
+            </a>
+
+            <button type="button" class="admin-sidebar-close"
+                    id="admin-sidebar-close" aria-label="Close navigation">
+                &times;
+            </button>
+        </div>
+
+        <div class="admin-sidebar-label">ADMINISTRATION</div>
+
+        <nav class="admin-navigation">
+
+            <a href="admin_dashboard.html" class="admin-nav-link">
+                <span class="admin-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin_visitors.html" class="admin-nav-link">
+                <span class="admin-nav-icon">◉</span>
+                <span>Visitor Analytics</span>
+            </a>
+
+            <a href="admin_users.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♙</span>
+                <span>User Management</span>
+            </a>
+
+            <a href="admin_assessments.html" class="admin-nav-link">
+                <span class="admin-nav-icon">▤</span>
+                <span>Disease Assessments</span>
+            </a>
+
+            <a href="admin_flocks.html" class="admin-nav-link">
+                <span class="admin-nav-icon">♧</span>
+                <span>Flock Statistics</span>
+            </a>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">✉</span>
+                <span>Feedback</span>
+            </div>
+
+            <div class="admin-nav-divider"></div>
+
+            <div class="admin-sidebar-label">SYSTEM</div>
+
+            <div class="admin-nav-link admin-nav-link-disabled"
+                 aria-disabled="true"
+                 title="Available in a future version">
+                <span class="admin-nav-icon">◷</span>
+                <span>Activity Logs</span>
+            </div>
+
+            <a href="admin_settings.html" class="admin-nav-link active">
+                <span class="admin-nav-icon">⚙</span>
+                <span>Admin Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+
+            <div class="admin-sidebar-user">
+                <div class="admin-avatar" id="sidebar-admin-avatar">A</div>
+
+                <div class="admin-sidebar-user-info">
+                    <strong id="sidebar-admin-name">Administrator</strong>
+                    <span>System Administrator</span>
+                </div>
+            </div>
+
+            <button type="button" class="admin-logout-button"
+                    id="admin-logout-button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="admin-sidebar-overlay" id="admin-sidebar-overlay"></div>
+
+    <!-- MAIN AREA -->
+    <main class="admin-main-area">
+
+        <header class="admin-topbar">
+
+            <div class="admin-topbar-left">
+
+                <button type="button" class="admin-menu-button"
+                        id="admin-menu-button" aria-label="Open navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="admin-topbar-label">SYSTEM ADMINISTRATION</span>
+                    <h2>Administrator Settings</h2>
+                </div>
+
+            </div>
+
+            <div class="admin-topbar-profile">
+
+                <div class="admin-avatar" id="header-admin-avatar">A</div>
+
+                <div class="admin-profile-info">
+                    <strong id="header-admin-name">Administrator</strong>
+                    <span>Administrator Account</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="admin-content">
+
+            <!-- PAGE HEADING AND REFRESH -->
+            <div class="admin-welcome-section">
+
+                <div class="admin-welcome-content">
+                    <h1>Account Settings</h1>
+                    <p>Manage your administrator profile and account security.</p>
+                </div>
+
+                <button type="button" class="admin-refresh-button"
+                        id="settings-refresh-button">
+                    ↻ Refresh data
+                </button>
+
+            </div>
+
+            <div class="admin-settings-message"
+                 id="settings-global-message"
+                 role="status" aria-live="polite" hidden>
+            </div>
+
+            <!-- PROFILE INFORMATION -->
+            <section class="admin-dashboard-panel settings-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Profile Information</h2>
+                        <p>Manage your personal administrator information.</p>
+                    </div>
+                </div>
+
+                <div class="settings-profile-summary">
+
+                    <div class="settings-profile-avatar"
+                         id="settings-profile-avatar">A</div>
+
+                    <div>
+                        <strong id="settings-profile-name">Administrator</strong>
+                        <span>System Administrator</span>
+                    </div>
+
+                </div>
+
+                <!-- NAME -->
+                <div class="settings-information-row">
+
+                    <div class="settings-information-details">
+                        <span class="settings-information-label">Full Name</span>
+                        <strong id="settings-display-name">Loading...</strong>
+                    </div>
+
+                    <button type="button" class="settings-edit-button"
+                            data-edit="name">
+                        Edit
+                    </button>
+
+                </div>
+
+                <form id="settings-name-form"
+                      class="settings-form settings-edit-form" hidden>
+
+                    <div class="settings-form-group">
+                        <label for="settings-full-name">Full Name</label>
+
+                        <input type="text" id="settings-full-name"
+                               name="full_name" maxlength="100"
+                               autocomplete="name" required>
+                    </div>
+
+                    <div class="settings-form-actions">
+
+                        <button type="submit" class="admin-primary-button"
+                                id="settings-name-button">
+                            Save Changes
+                        </button>
+
+                        <button type="button" class="settings-cancel-button"
+                                data-cancel="name">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <div class="settings-form-message"
+                         id="settings-name-message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+
+                <div class="settings-section-divider"></div>
+
+                <!-- EMAIL -->
+                <div class="settings-information-row">
+
+                    <div class="settings-information-details">
+                        <span class="settings-information-label">Email Address</span>
+                        <strong id="settings-current-email">Loading...</strong>
+                    </div>
+
+                    <button type="button" class="settings-edit-button"
+                            data-edit="email">
+                        Edit
+                    </button>
+
+                </div>
+
+                <form id="settings-email-form"
+                      class="settings-form settings-edit-form" hidden>
+
+                    <div class="settings-form-group">
+                        <label for="settings-email">New Email Address</label>
+
+                        <input type="email" id="settings-email"
+                               name="email" maxlength="254"
+                               autocomplete="email" required>
+                    </div>
+
+                    <div class="settings-form-group">
+                        <label for="settings-email-password">Current Password</label>
+
+                        <input type="password" id="settings-email-password"
+                               name="current_password"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <div class="settings-security-note">
+                        Your current password is required to authorize this email change.
+                    </div>
+
+                    <div class="settings-form-actions">
+
+                        <button type="submit" class="admin-primary-button"
+                                id="settings-email-button">
+                            Save Changes
+                        </button>
+
+                        <button type="button" class="settings-cancel-button"
+                                data-cancel="email">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <div class="settings-form-message"
+                         id="settings-email-message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+
+                <div class="settings-section-divider"></div>
+
+                <!-- PHONE -->
+                <div class="settings-information-row">
+
+                    <div class="settings-information-details">
+                        <span class="settings-information-label">Phone Number</span>
+                        <strong id="settings-current-phone">Not provided</strong>
+                    </div>
+
+                    <button type="button" class="settings-edit-button"
+                            data-edit="phone">
+                        Edit
+                    </button>
+
+                </div>
+
+                <form id="settings-phone-form"
+                      class="settings-form settings-edit-form" hidden>
+
+                    <div class="settings-form-group">
+                        <label for="settings-phone">Phone Number</label>
+
+                        <input type="tel" id="settings-phone"
+                               name="phone" maxlength="30"
+                               autocomplete="tel" placeholder="+234...">
+                    </div>
+
+                    <div class="settings-form-group">
+                        <label for="settings-phone-password">Current Password</label>
+
+                        <input type="password" id="settings-phone-password"
+                               name="current_password"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <div class="settings-security-note">
+                        Your current password is required to authorize this change.
+                        Leave the phone number empty if you want to clear it.
+                    </div>
+
+                    <div class="settings-form-actions">
+
+                        <button type="submit" class="admin-primary-button"
+                                id="settings-phone-button">
+                            Save Changes
+                        </button>
+
+                        <button type="button" class="settings-cancel-button"
+                                data-cancel="phone">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <div class="settings-form-message"
+                         id="settings-phone-message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+
+            </section>
+
+            <!-- PASSWORD AND SECURITY -->
+            <section class="admin-dashboard-panel settings-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Password and Security</h2>
+                        <p>Manage your administrator account password.</p>
+                    </div>
+                </div>
+
+                <div class="settings-information-row settings-password-row">
+
+                    <div class="settings-information-details">
+                        <span class="settings-information-label">Account Password</span>
+                        <strong>••••••••••••</strong>
+                        <small>Change your password to help protect your account.</small>
+                    </div>
+
+                    <button type="button" class="settings-edit-button"
+                            id="settings-change-password-toggle">
+                        Change Password
+                    </button>
+
+                </div>
+
+                <div class="settings-security-banner">
+                    <span class="settings-security-banner-icon">🔒</span>
+
+                    <div>
+                        <strong>Account session protection</strong>
+                        <p>
+                            After a successful password change, other active
+                            sessions for this administrator account are
+                            invalidated. Your current session remains active.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="settings-password-form"
+                      class="settings-form settings-edit-form" hidden>
+
+                    <div class="settings-form-group">
+                        <label for="settings-current-password">Current Password</label>
+
+                        <input type="password" id="settings-current-password"
+                               name="current_password"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <div class="settings-form-group">
+                        <label for="settings-new-password">New Password</label>
+
+                        <input type="password" id="settings-new-password"
+                               name="new_password" minlength="6"
+                               maxlength="128" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="settings-form-group">
+                        <label for="settings-confirm-password">Confirm New Password</label>
+
+                        <input type="password" id="settings-confirm-password"
+                               name="confirm_password" minlength="6"
+                               maxlength="128" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="settings-form-actions">
+
+                        <button type="submit" class="admin-primary-button"
+                                id="settings-password-button">
+                            Save New Password
+                        </button>
+
+                        <button type="button" class="settings-cancel-button"
+                                data-cancel="password">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <div class="settings-form-message"
+                         id="settings-password-message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+
+            </section>
+
+            <!-- ACCOUNT INFORMATION -->
+            <section class="admin-dashboard-panel settings-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Account Information</h2>
+                        <p>Basic information about your administrator account.</p>
+                    </div>
+                </div>
+
+                <div class="settings-account-grid">
+
+                    <div class="settings-account-item">
+                        <span>Account ID</span>
+                        <strong id="settings-account-id">—</strong>
+                    </div>
+
+                    <div class="settings-account-item">
+                        <span>Account Role</span>
+                        <strong id="settings-account-role">Administrator</strong>
+                    </div>
+
+                    <div class="settings-account-item">
+                        <span>Account Created</span>
+                        <strong id="settings-account-created">—</strong>
+                    </div>
+
+                    <div class="settings-account-item">
+                        <span>Last Profile Update</span>
+                        <strong id="settings-account-updated">—</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>
+                &copy; <span id="admin-current-year"></span>
+                LayerCare. All rights reserved.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

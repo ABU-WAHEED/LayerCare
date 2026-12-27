@@ -11,776 +11,1086 @@
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 </head>
 
-<body>
+<body class="farmer-dashboard-page">
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="../index.html" class="logo">
-            <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-            <span>LayerCare</span>
-        </a>
+    <div class="farmer-layout" id="farmer-layout">
 
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="disease-detection.html">Disease Detection</a>
-            <a href="flock-management.html">Flocks</a>
-            <a href="farm-records.html" class="active">Farm Records</a>
-            <a href="vaccination.html">Vaccination</a>
-            <a href="reports.html">Reports</a>
-            <a href="settings.html">Me</a>
-        </nav>
-    </header>
+        <!-- Farmer Sidebar -->
+        <aside class="farmer-sidebar" id="farmer-sidebar">
 
-
-    <!-- Main Content -->
-    <main class="dashboard-container">
-
-        <!-- Page Heading -->
-        <section class="dashboard-welcome">
-            <div>
-                <span class="section-label">DAILY FARM OPERATIONS</span>
-
-                <h1>Farm Records</h1>
-
-                <p>
-                    Record and review your farm activities to help
-                    monitor production, bird health, and expenses.
-                </p>
-            </div>
-
-            <a href="dashboard.html" class="button button-secondary">
-                ← Back to Dashboard
-            </a>
-        </section>
-
-
-        <!-- Summary Cards -->
-        <section class="stats-grid">
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Total Eggs Recorded</span>
-                    <span class="stat-icon">🥚</span>
-                </div>
-                <h2 id="eggs-total">0</h2>
-                <p>Across current records</p>
-            </article>
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Total Mortality</span>
-                    <span class="stat-icon">📉</span>
-                </div>
-                <h2 id="mortality-total">0</h2>
-                <p>Deaths recorded</p>
-            </article>
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Feed Used</span>
-                    <span class="stat-icon">🌾</span>
-                </div>
-                <h2 id="feed-total">0 kg</h2>
-                <p>Total feed recorded</p>
-            </article>
-
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Expenses Recorded</span>
-                    <span class="stat-icon">💰</span>
-                </div>
-                <h2 id="expense-total">₦0</h2>
-                <p>Total recorded expenses</p>
-            </article>
-
-        </section>
-
-
-        <!-- Add Farm Record -->
-        <section class="dashboard-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h2>Add a Farm Record</h2>
-                    <p>
-                        Enter the details of the activity you want to record.
-                    </p>
-                </div>
-            </div>
-
-            <form id="record-form">
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="record-date">Record Date *</label>
-
-                        <input
-                            type="date"
-                            id="record-date"
-                            name="recordDate"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="record-type">Activity Type *</label>
-
-                        <select
-                            id="record-type"
-                            name="recordType"
-                            required
-                        >
-                            <option value="">Select activity</option>
-                            <option value="Egg Production">
-                                Egg Production
-                            </option>
-                            <option value="Feed Consumption">
-                                Feed Consumption
-                            </option>
-                            <option value="Mortality">
-                                Mortality
-                            </option>
-                            <option value="Water Consumption">
-                                Water Consumption
-                            </option>
-                            <option value="Medication">
-                                Medication or Treatment
-                            </option>
-                            <option value="Vaccination">
-                                Vaccination
-                            </option>
-                            <option value="Cleaning">
-                                Cleaning and Disinfection
-                            </option>
-                            <option value="Expense">
-                                Expense
-                            </option>
-                            <option value="Sales">
-                                Sales
-                            </option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="record-flock">Flock</label>
-                        <select id="record-flock" name="recordFlock">
-                            <option value="">— Select Flock (optional) —</option>
-                            <!-- Options will be loaded by JavaScript -->
-                        </select>
-                    </div>
-                    
-
-
-                    <div class="form-group">
-                        <label for="record-quantity">
-                            Quantity or Count
-                        </label>
-
-                        <input
-                            type="number"
-                            id="record-quantity"
-                            name="recordQuantity"
-                            min="0"
-                            step="any"
-                            placeholder="e.g. 850"
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="record-unit">Unit</label>
-
-                        <select id="record-unit" name="recordUnit">
-                            <option value="">Select unit</option>
-                            <option value="eggs">Eggs</option>
-                            <option value="birds">Birds</option>
-                            <option value="kg">Kilograms (kg)</option>
-                            <option value="litres">Litres</option>
-                            <option value="bags">Bags</option>
-                            <option value="crates">Crates</option>
-                            <option value="units">Units</option>
-                        </select>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="record-amount">
-                            Unit Price (₦)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="record-amount"
-                            name="recordAmount"
-                            min="0"
-                            step="0.01"
-                            placeholder="e.g. 50 (price per egg, kg, bird…)"
-                        >
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="record-description">
-                            Description *
-                        </label>
-
-                        <textarea
-                            id="record-description"
-                            name="recordDescription"
-                            rows="3"
-                            placeholder="Describe the activity or transaction..."
-                            required
-                        ></textarea>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="record-notes">Additional Notes</label>
-
-                        <textarea
-                            id="record-notes"
-                            name="recordNotes"
-                            rows="3"
-                            placeholder="Optional notes..."
-                        ></textarea>
-                    </div>
-
-                </div>
-
-
-                <div class="form-actions">
-                    <button
-                        type="reset"
-                        class="button button-secondary"
-                    >
-                        Clear Form
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="button button-primary"
-                    >
-                        Save Record
-                    </button>
-                </div>
-
-            </form>
-
-            <p id="record-message" role="status" aria-live="polite"></p>
-
-        </section>
-
-
-        <!-- Records Table -->
-        <section class="dashboard-panel">
-
-            <div class="panel-heading">
-                <div>
-                    <h2>Farm Activity History</h2>
-                    <p>Search and review recorded activities.</p>
-                </div>
+            <div class="farmer-sidebar-brand">
+                <a href="../index.html" class="farmer-brand">
+                    <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                    <span>LayerCare</span>
+                </a>
 
                 <button
                     type="button"
-                    id="export-csv"
-                    class="button button-primary"
+                    class="farmer-sidebar-close"
+                    id="farmer-sidebar-close"
+                    aria-label="Close navigation"
                 >
-                    Export CSV
+                    &times;
                 </button>
             </div>
 
+            <div class="farmer-sidebar-label">FARM MANAGEMENT</div>
 
-            <!-- Filters -->
-            <div class="form-grid">
+            <nav class="farmer-navigation" aria-label="Farmer navigation">
 
-                <div class="form-group">
-                    <label for="search-records">Search Records</label>
+                <a href="dashboard.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
 
-                    <input
-                        type="search"
-                        id="search-records"
-                        placeholder="Search description or flock..."
+                <a href="disease-detection.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">✚</span>
+                    <span>Disease Detection</span>
+                </a>
+
+                <a href="flock-management.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">🐔</span>
+                    <span>Flocks</span>
+                </a>
+
+                <a href="farm-records.html"
+                   class="farmer-nav-link active"
+                   aria-current="page">
+                    <span class="farmer-nav-icon">▤</span>
+                    <span>Farm Records</span>
+                </a>
+
+                <a href="vaccination.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">💉</span>
+                    <span>Vaccination</span>
+                </a>
+
+                <div class="farmer-nav-divider"></div>
+
+                <a href="reports.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">▥</span>
+                    <span>Reports</span>
+                </a>
+
+                <a href="settings.html" class="farmer-nav-link">
+                    <span class="farmer-nav-icon">⚙</span>
+                    <span>Me / Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="farmer-sidebar-footer">
+                <img
+                    src="../assets/LayerCare_logo.png"
+                    alt="LayerCare logo"
+                    class="farmer-sidebar-footer-logo"
+                >
+                <div>
+                    <strong>LayerCare</strong>
+                    <span>Farm Management</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Sidebar Overlay -->
+        <button
+            type="button"
+            class="farmer-sidebar-overlay"
+            id="farmer-sidebar-overlay"
+            aria-label="Close navigation menu"
+            tabindex="-1"
+        ></button>
+
+
+        <!-- Main Area -->
+        <div class="farmer-main-area">
+
+            <!-- Topbar -->
+            <header class="farmer-topbar">
+
+                <div class="farmer-topbar-left">
+
+                    <button
+                        type="button"
+                        class="farmer-menu-button"
+                        id="farmer-menu-button"
+                        aria-label="Open navigation menu"
+                        aria-controls="farmer-sidebar"
+                        aria-expanded="false"
                     >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div>
+                        <span class="farmer-topbar-label">FARM MANAGEMENT</span>
+                        <h2>Farm Records</h2>
+                    </div>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="filter-type">Filter by Activity</label>
+                <a href="settings.html" class="farmer-topbar-profile">
+                    <span class="farmer-profile-icon">👤</span>
+                    <span>My Account</span>
+                </a>
 
-                    <select id="filter-type">
-                        <option value="">All Activities</option>
-                        <option value="Egg Production">Egg Production</option>
-                        <option value="Feed Consumption">
-                            Feed Consumption
-                        </option>
-                        <option value="Mortality">Mortality</option>
-                        <option value="Water Consumption">
-                            Water Consumption
-                        </option>
-                        <option value="Medication">Medication</option>
-                        <option value="Vaccination">Vaccination</option>
-                        <option value="Cleaning">Cleaning</option>
-                        <option value="Expense">Expense</option>
-                        <option value="Sales">Sales</option>
-                        <option value="Other">Other</option>
-                    </select>
+            </header>
+
+
+            
+            <!-- Main Content -->
+            <main class="dashboard-container">
+
+                <!-- Page Heading -->
+                <section class="dashboard-welcome">
+                    <div>
+                        <span class="section-label">DAILY FARM OPERATIONS</span>
+
+                        <h1>Farm Records</h1>
+
+                        <p>
+                            Record and review your farm activities to help
+                            monitor production, bird health, and expenses.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- Summary Cards -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Eggs Recorded</span>
+                            <span class="stat-icon">🥚</span>
+                        </div>
+                        <h2 id="eggs-total">0</h2>
+                        <p>Across current records</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Mortality</span>
+                            <span class="stat-icon">📉</span>
+                        </div>
+                        <h2 id="mortality-total">0</h2>
+                        <p>Deaths recorded</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Feed Used</span>
+                            <span class="stat-icon">🌾</span>
+                        </div>
+                        <h2 id="feed-total">0 kg</h2>
+                        <p>Total feed recorded</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Expenses Recorded</span>
+                            <span class="stat-icon">💰</span>
+                        </div>
+                        <h2 id="expense-total">₦0</h2>
+                        <p>Total recorded expenses</p>
+                    </article>
+
+                </section>
+
+
+                
+                <!-- Records Table -->
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Farm Activity History</h2>
+                            <p>Search and review recorded activities.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="export-csv"
+                            class="button button-primary"
+                        >
+                            Export CSV
+                        </button>
+                    </div>
+
+
+                    <!-- Filters -->
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="search-records">Search Records</label>
+
+                            <input
+                                type="search"
+                                id="search-records"
+                                placeholder="Search description or flock..."
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-type">Filter by Activity</label>
+
+                            <select id="filter-type">
+                                <option value="">All Activities</option>
+                                <option value="Egg Production">Egg Production</option>
+                                <option value="Feed Consumption">Feed Consumption</option>
+                                <option value="Mortality">Mortality</option>
+                                <option value="Water Consumption">Water Consumption</option>
+                                <option value="Medication">Medication</option>
+                                <option value="Vaccination">Vaccination</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Expense">Expense</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Activity</th>
+                                    <th>Flock</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                    <th>Description</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="records-table-body">
+                                <!-- Records will appear here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="empty-records">
+                        No records yet. Add your first farm activity above.
+                    </p>
+                </section>
+
+
+
+                <!-- Add Farm Record -->
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Add a Farm Record</h2>
+                            <p>
+                                Enter the details of the activity you want to record.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="record-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="record-date">Record Date *</label>
+
+                                <input
+                                    type="date"
+                                    id="record-date"
+                                    name="recordDate"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-type">Activity Type *</label>
+
+                                <select
+                                    id="record-type"
+                                    name="recordType"
+                                    required
+                                >
+                                    <option value="">Select activity</option>
+                                    <option value="Egg Production">Egg Production</option>
+                                    <option value="Feed Consumption">Feed Consumption</option>
+                                    <option value="Mortality">Mortality</option>
+                                    <option value="Water Consumption">Water Consumption</option>
+                                    <option value="Medication">Medication or Treatment</option>
+                                    <option value="Vaccination">Vaccination</option>
+                                    <option value="Cleaning">Cleaning and Disinfection</option>
+                                    <option value="Expense">Expense</option>
+                                    <option value="Sales">Sales</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-flock">Flock</label>
+                                <select id="record-flock" name="recordFlock">
+                                    <option value="">— Select Flock (optional) —</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-quantity">Quantity or Count</label>
+
+                                <input
+                                    type="number"
+                                    id="record-quantity"
+                                    name="recordQuantity"
+                                    min="0"
+                                    step="any"
+                                    placeholder="e.g. 850"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-unit">Unit</label>
+
+                                <select id="record-unit" name="recordUnit">
+                                    <option value="">Select unit</option>
+                                    <option value="eggs">Eggs</option>
+                                    <option value="birds">Birds</option>
+                                    <option value="kg">Kilograms (kg)</option>
+                                    <option value="litres">Litres</option>
+                                    <option value="bags">Bags</option>
+                                    <option value="crates">Crates</option>
+                                    <option value="units">Units</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-amount">Unit Price (₦)</label>
+
+                                <input
+                                    type="number"
+                                    id="record-amount"
+                                    name="recordAmount"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="e.g. 50 (price per egg, kg, bird…)"
+                                >
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-description">Description *</label>
+
+                                <textarea
+                                    id="record-description"
+                                    name="recordDescription"
+                                    rows="3"
+                                    placeholder="Describe the activity or transaction..."
+                                    required
+                                ></textarea>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="record-notes">Additional Notes</label>
+
+                                <textarea
+                                    id="record-notes"
+                                    name="recordNotes"
+                                    rows="3"
+                                    placeholder="Optional notes..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+                            <button
+                                type="reset"
+                                class="button button-secondary"
+                            >
+                                Clear Form
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="button button-primary"
+                            >
+                                Save Record
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p id="record-message" role="status" aria-live="polite"></p>
+
+                </section>
+
+
+            </main>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+
+                    <a href="../index.html" class="logo footer-logo">
+                        <div class="logo">
+                            <img src="../assets/LayerCare_logo.png" alt="LayerCare logo">
+                        </div>
+                        <span>LayerCare</span>
+                    </a>
+
+                    <p>
+                        Supporting better layer chicken health
+                        and farm record management.
+                    </p>
+
+                    <p class="copyright">
+                        &copy; <span id="current-year">2026</span>
+                        LayerCare. All rights reserved.
+                    </p>
+
                 </div>
-
-            </div>
-
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Activity</th>
-                            <th>Flock</th>
-                            <th>Quantity</th>
-                            <th>Amount</th>
-                            <th>Description</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="records-table-body">
-                        <!-- Records will appear here -->
-                    </tbody>
-                </table>
-            </div>
-
-            <p id="empty-records">
-                No records yet. Add your first farm activity above.
-            </p>
-
-            <p class="data-note">
-                Farm records are saved permanently in the LayerCare SQLite database
-                through the Flask backend.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-
-            <a href="../index.html" class="logo footer-logo">
-                <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-                <span>LayerCare</span>
-            </a>
-
-            <p>
-                Supporting better layer chicken health
-                and farm record management.
-            </p>
-
-            <p class="copyright">
-                &copy; <span id="current-year">2026</span>
-                LayerCare. All rights reserved.
-            </p>
+            </footer>
 
         </div>
-    </footer>
+    </div>
 
 
-    <!-- JavaScript -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "/api/farm-records";
+    <!-- Authentication -->
+    <script src="../js/auth.js"></script>
 
-    const form = document.getElementById("record-form");
-    const tableBody = document.getElementById("records-table-body");
-    const searchInput = document.getElementById("search-records");
-    const filterType = document.getElementById("filter-type");
-    const messageElement = document.getElementById("record-message");
-    const emptyMessage = document.getElementById("empty-records");
-    const exportButton = document.getElementById("export-csv");
 
-    let records = [];
-    let isLoading = false;
+    <!-- Farm Records and Sidebar JavaScript -->
+    <script>
+    document.addEventListener("DOMContentLoaded", async () => {
 
-    // Set today's date as the default
-    document.getElementById("record-date").value =
-        new Date().toLocaleDateString("en-CA");
+        // ==========================================================
+        // SIDEBAR INTERACTIONS
+        // ==========================================================
 
-    // Footer year
-    document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+        const layout = document.getElementById("farmer-layout");
+        const menuButton = document.getElementById("farmer-menu-button");
+        const closeButton = document.getElementById("farmer-sidebar-close");
+        const overlay = document.getElementById("farmer-sidebar-overlay");
 
-    // ----------------------------------------------------------
-    // Helpers
-    // ----------------------------------------------------------
+        function openSidebar() {
+            layout.classList.add("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "true");
+            closeButton.focus();
+        }
 
-    function showMessage(message, isError = false) {
-        messageElement.textContent = message;
-        messageElement.style.color = isError ? "#b42318" : "#16845b";
-    }
+        function closeSidebar() {
+            layout.classList.remove("sidebar-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
 
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
-    }
+        menuButton.addEventListener("click", openSidebar);
+        closeButton.addEventListener("click", () => {
+            closeSidebar();
+            menuButton.focus();
+        });
+        overlay.addEventListener("click", closeSidebar);
 
-    async function apiRequest(url, options = {}) {
-        const response = await fetch(url, {
-            ...options,
-            headers: {
-                "Accept": "application/json",
-                ...(options.body ? { "Content-Type": "application/json" } : {}),
-                ...options.headers
+        document.querySelectorAll(".farmer-nav-link").forEach(link => {
+            link.addEventListener("click", closeSidebar);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                layout.classList.contains("sidebar-open")
+            ) {
+                closeSidebar();
+                menuButton.focus();
             }
         });
 
-        const contentType = response.headers.get("content-type") || "";
-        let result;
 
-        if (contentType.includes("application/json")) {
-            result = await response.json();
-        } else {
-            const text = await response.text();
-            throw new Error(text || `Server returned HTTP ${response.status}.`);
-        }
+        // ==========================================================
+        // AUTHENTICATION
+        // ==========================================================
 
-        if (!response.ok) {
-            throw new Error(result.message || `Request failed: HTTP ${response.status}.`);
-        }
+        if (typeof protectPage === "function") {
+            const user = await protectPage();
 
-        return result;
-    }
+            if (!user) {
+                return;
+            }
 
-    // ----------------------------------------------------------
-    // Summary cards
-    // ----------------------------------------------------------
-
-    function updateSummary() {
-        const totalEggs = records
-            .filter(r => r.activity === "Egg Production")
-            .reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-
-        const totalMortality = records
-            .filter(r => r.activity === "Mortality")
-            .reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-
-        const totalFeed = records
-            .filter(r => r.activity === "Feed Consumption" && r.unit === "kg")
-            .reduce((sum, r) => sum + Number(r.quantity || 0), 0);
-
-        const totalExpenses = records
-            .filter(r => r.activity === "Expense")
-            .reduce((sum, r) => sum + Number(r.amount_ngn || 0), 0);
-
-        document.getElementById("eggs-total").textContent =
-            totalEggs.toLocaleString();
-
-        document.getElementById("mortality-total").textContent =
-            totalMortality.toLocaleString();
-
-        document.getElementById("feed-total").textContent =
-            totalFeed.toLocaleString() + " kg";
-
-        document.getElementById("expense-total").textContent =
-            "₦" + totalExpenses.toLocaleString();
-    }
-
-    // ----------------------------------------------------------
-    // Render table
-    // ----------------------------------------------------------
-
-    function renderRecords() {
-        const query = searchInput.value.trim().toLowerCase();
-        const selectedType = filterType.value;
-
-        const filtered = records.filter(record => {
-            const matchesSearch =
-                String(record.description || "").toLowerCase().includes(query) ||
-                String(record.notes || "").toLowerCase().includes(query) ||
-                String(record.activity || "").toLowerCase().includes(query);
-
-            const matchesType =
-                !selectedType || record.activity === selectedType;
-
-            return matchesSearch && matchesType;
-        });
-
-        if (filtered.length === 0) {
-            tableBody.innerHTML = `
-                <tr>
-                    <td colspan="7">
-                        ${records.length === 0
-                            ? "No records yet. Add your first farm activity above."
-                            : "No matching records found."}
-                    </td>
-                </tr>
-            `;
-            emptyMessage.hidden = true;
-            updateSummary();
-            return;
-        }
-
-        emptyMessage.hidden = true;
-
-        tableBody.innerHTML = filtered.map(record => {
-            const quantityText = record.quantity
-                ? Number(record.quantity).toLocaleString() +
-                  (record.unit ? " " + record.unit : "")
-                : "—";
-
-            const amountText = record.amount_ngn
-                ? "₦" + Number(record.amount_ngn).toLocaleString()
-                : "—";
-
-            return `
-                <tr>
-                    <td>${escapeHTML(record.record_date)}</td>
-                    <td>${escapeHTML(record.activity)}</td>
-                    <td>${escapeHTML(record.flock_name || "—")}</td>
-                    <td>${escapeHTML(quantityText)}</td>
-                    <td>${escapeHTML(amountText)}</td>
-                    <td>${escapeHTML(record.description)}</td>
-                    <td>
-                        <button
-                            type="button"
-                            class="button button-secondary"
-                            data-action="delete"
-                            data-id="${Number(record.id)}"
-                        >Delete</button>
-                    </td>
-                </tr>
-            `;
-        }).join("");
-
-        updateSummary();
-    }
-
-    // ----------------------------------------------------------
-    // Load records from the API
-    // ----------------------------------------------------------
-
-    async function loadRecords() {
-        if (isLoading) return;
-        isLoading = true;
-
-        try {
-            const result = await apiRequest(API_URL);
-            records = Array.isArray(result.data) ? result.data : [];
-            renderRecords();
-        } catch (error) {
-            showMessage("Could not load records: " + error.message, true);
-            tableBody.innerHTML = `
-                <tr>
-                    <td colspan="7">Could not load records. Please refresh the page.</td>
-                </tr>
-            `;
-        } finally {
-            isLoading = false;
-        }
-    }
-
-    // ----------------------------------------------------------
-    // Load user's flocks into the dropdown
-    // ----------------------------------------------------------
-    async function loadFlocks() {
-        try {
-            const result = await apiRequest("/api/flocks");
-            const flocks = Array.isArray(result.data) ? result.data : [];
-
-            const select = document.getElementById("record-flock");
-            select.innerHTML = '<option value="">— Select Flock (optional) —</option>';
-
-            flocks.forEach(flock => {
-                const option = document.createElement("option");
-                option.value = flock.id;
-                option.textContent = flock.name;
-                select.appendChild(option);
-            });
-        } catch (error) {
-            console.error("Could not load flocks:", error);
-        }
-    }
-
-
-    // ----------------------------------------------------------
-    // Create a new record
-    // ----------------------------------------------------------
-
-        // ----------------------------------------------------------
-    // Create a new record
-    // ----------------------------------------------------------
-
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
-
-        
-        const quantity = Number(document.getElementById("record-quantity").value) || 0;
-        const unitPrice = Number(document.getElementById("record-amount").value) || 0;
-
-        const selectedFlockId =
-            document.getElementById("record-flock").value;
-
-        const payload = {
-            record_date: document.getElementById("record-date").value,
-            activity: document.getElementById("record-type").value,
-            quantity: quantity,
-            unit: document.getElementById("record-unit").value || null,
-            amount_ngn: unitPrice,
-            description: document.getElementById("record-description").value.trim(),
-            notes: document.getElementById("record-notes").value.trim() || null,
-            flock_id: selectedFlockId ? Number(selectedFlockId) : null
-        };
-
-
-        if (!payload.record_date || !payload.activity || !payload.description) {
-            showMessage("Please complete all required fields.", true);
-            return;
-        }
-
-        const submitButton = form.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-
-        try {
-            await apiRequest(API_URL, {
-                method: "POST",
-                body: JSON.stringify(payload)
-            });
-
-            showMessage("Record saved successfully.");
-            form.reset();
-            document.getElementById("record-date").value =
-                new Date().toLocaleDateString("en-CA");
-
-            await loadRecords();
-        } catch (error) {
-            showMessage(error.message, true);
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-
-    // ----------------------------------------------------------
-    // Delete a record
-    // ----------------------------------------------------------
-
-    tableBody.addEventListener("click", async event => {
-        const button = event.target.closest("button[data-action='delete']");
-        if (!button) return;
-
-        const recordId = Number(button.dataset.id);
-        const record = records.find(r => Number(r.id) === recordId);
-
-        if (!record) {
-            showMessage("Record not found. Please refresh.", true);
-            return;
-        }
-
-        const confirmed = window.confirm(
-            `Delete the record from ${record.record_date} (${record.activity})?`
-        );
-        if (!confirmed) return;
-
-        button.disabled = true;
-
-        try {
-            await apiRequest(`${API_URL}/${recordId}`, {
-                method: "DELETE"
-            });
-
-            showMessage("Record deleted successfully.");
-            await loadRecords();
-        } catch (error) {
-            showMessage(error.message, true);
-            button.disabled = false;
-        }
-    });
-
-    // ----------------------------------------------------------
-    // Search & filter
-    // ----------------------------------------------------------
-
-    searchInput.addEventListener("input", renderRecords);
-    filterType.addEventListener("change", renderRecords);
-
-    // ----------------------------------------------------------
-    // Export CSV
-    // ----------------------------------------------------------
-
-    exportButton.addEventListener("click", () => {
-        if (records.length === 0) {
-            alert("There are no records to export.");
-            return;
-        }
-
-        const headers = [
-            "Date", "Activity", "Flock ID", "Quantity", "Unit",
-            "Amount (NGN)", "Description", "Notes"
-        ];
-
-        const escapeCSV = value =>
-            '"' + String(value ?? "").replace(/"/g, '""') + '"';
-
-        const rows = records.map(r => [
-            r.record_date,
-            r.activity,
-            r.flock_id ?? "",
-            r.quantity,
-            r.unit ?? "",
-            r.amount_ngn,
-            r.description,
-            r.notes ?? ""
-        ]);
-
-        const csvContent = [headers, ...rows]
-            .map(row => row.map(escapeCSV).join(","))
-            .join("\r\n");
-
-        const blob = new Blob(
-            ["\uFEFF" + csvContent],
-            { type: "text/csv;charset=utf-8;" }
-        );
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "layercare-farm-records.csv";
-        link.click();
-        URL.revokeObjectURL(url);
-    });
-// ----------------------------------------------------------
-// Initial load
-// ----------------------------------------------------------
-
-loadFlocks();
-loadRecords();
-});
-</script>
-<script src="../js/auth.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", async () => {
-        loadFlocks();
-        loadRecords();
-
-        const user = await protectPage();
-        if (user) {
-            // Optional: show the user's name somewhere
             console.log("Logged in as:", user.full_name);
         }
+
+
+        // ==========================================================
+        // FARM RECORDS
+        // ==========================================================
+
+        const API_URL = "/api/farm-records";
+
+        const form = document.getElementById("record-form");
+        const tableBody = document.getElementById("records-table-body");
+        const searchInput = document.getElementById("search-records");
+        const filterType = document.getElementById("filter-type");
+        const messageElement = document.getElementById("record-message");
+        const emptyMessage = document.getElementById("empty-records");
+        const exportButton = document.getElementById("export-csv");
+
+        let records = [];
+        let isLoading = false;
+
+        // IDs of the logged-in farmer's active flocks.
+        let activeFlockIds = new Set();
+
+        // Today's date
+        document.getElementById("record-date").value =
+            new Date().toLocaleDateString("en-CA");
+
+        // Footer year
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+
+
+        // ----------------------------------------------------------
+        // Helpers
+        // ----------------------------------------------------------
+
+        function showMessage(message, isError = false) {
+            messageElement.textContent = message;
+            messageElement.style.color = isError ? "#b42318" : "#16845b";
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        async function apiRequest(url, options = {}) {
+            const response = await fetch(url, {
+                ...options,
+                headers: {
+                    "Accept": "application/json",
+                    ...(options.body
+                        ? { "Content-Type": "application/json" }
+                        : {}),
+                    ...options.headers
+                }
+            });
+
+            const contentType = response.headers.get("content-type") || "";
+            let result;
+
+            if (contentType.includes("application/json")) {
+                result = await response.json();
+            } else {
+                const responseText = await response.text();
+                throw new Error(
+                    responseText || `Server returned HTTP ${response.status}.`
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || `Request failed: HTTP ${response.status}.`
+                );
+            }
+
+            return result;
+        }
+
+
+        // ----------------------------------------------------------
+        // Summary Cards
+        // ----------------------------------------------------------
+// ----------------------------------------------------------
+// Summary Cards — Active Flocks Only
+// ----------------------------------------------------------
+
+function updateSummary() {
+
+// Include only records associated with currently active flocks.
+const activeRecords = records.filter(record =>
+    record.flock_id !== null &&
+    record.flock_id !== undefined &&
+    activeFlockIds.has(String(record.flock_id))
+);
+
+const totalEggs = activeRecords
+    .filter(r => r.activity === "Egg Production")
+    .reduce(
+        (sum, r) => sum + Number(r.quantity || 0),
+        0
+    );
+
+const totalMortality = activeRecords
+    .filter(r => r.activity === "Mortality")
+    .reduce(
+        (sum, r) => sum + Number(r.quantity || 0),
+        0
+    );
+
+const totalFeed = activeRecords
+    .filter(r =>
+        r.activity === "Feed Consumption" &&
+        r.unit === "kg"
+    )
+    .reduce(
+        (sum, r) => sum + Number(r.quantity || 0),
+        0
+    );
+
+const totalExpenses = activeRecords
+    .filter(r => r.activity === "Expense")
+    .reduce(
+        (sum, r) => sum + Number(r.amount_ngn || 0),
+        0
+    );
+
+document.getElementById("eggs-total").textContent =
+    totalEggs.toLocaleString();
+
+document.getElementById("mortality-total").textContent =
+    totalMortality.toLocaleString();
+
+document.getElementById("feed-total").textContent =
+    totalFeed.toLocaleString() + " kg";
+
+document.getElementById("expense-total").textContent =
+    "₦" + totalExpenses.toLocaleString();
+}
+        // ----------------------------------------------------------
+        // Render Records Table
+        // ----------------------------------------------------------
+
+        function renderRecords() {
+
+            const query = searchInput.value.trim().toLowerCase();
+            const selectedType = filterType.value;
+
+            const filtered = records.filter(record => {
+
+                const matchesSearch =
+                    String(record.description || "").toLowerCase().includes(query) ||
+                    String(record.notes || "").toLowerCase().includes(query) ||
+                    String(record.activity || "").toLowerCase().includes(query) ||
+                    String(record.flock_name || "").toLowerCase().includes(query);
+
+                const matchesType =
+                    !selectedType || record.activity === selectedType;
+
+                return matchesSearch && matchesType;
+            });
+
+            if (filtered.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            ${records.length === 0
+                                ? "No records yet. Add your first farm activity above."
+                                : "No matching records found."}
+                        </td>
+                    </tr>
+                `;
+
+                emptyMessage.hidden = true;
+                updateSummary();
+                return;
+            }
+
+            emptyMessage.hidden = true;
+
+            tableBody.innerHTML = filtered.map(record => {
+
+                const quantityText = record.quantity !== null &&
+                    record.quantity !== undefined &&
+                    record.quantity !== ""
+                    ? Number(record.quantity).toLocaleString() +
+                      (record.unit ? " " + record.unit : "")
+                    : "—";
+
+                const amountText = record.amount_ngn !== null &&
+                    record.amount_ngn !== undefined &&
+                    record.amount_ngn !== ""
+                    ? "₦" + Number(record.amount_ngn).toLocaleString()
+                    : "—";
+
+                return `
+                    <tr>
+                        <td>${escapeHTML(record.record_date)}</td>
+                        <td>${escapeHTML(record.activity)}</td>
+                        <td>${escapeHTML(record.flock_name || "—")}</td>
+                        <td>${escapeHTML(quantityText)}</td>
+                        <td>${escapeHTML(amountText)}</td>
+                        <td>${escapeHTML(record.description)}</td>
+                        <td>
+                            <button
+                                type="button"
+                                class="button button-secondary"
+                                data-action="delete"
+                                data-id="${Number(record.id)}"
+                            >Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            updateSummary();
+        }
+
+
+        // ----------------------------------------------------------
+        // Load Records
+        // ----------------------------------------------------------
+
+        async function loadRecords() {
+
+            if (isLoading) return;
+
+            isLoading = true;
+
+            try {
+
+                const result = await apiRequest(API_URL);
+
+                records = Array.isArray(result.data)
+                    ? result.data
+                    : [];
+
+                renderRecords();
+
+            } catch (error) {
+
+                showMessage(
+                    "Could not load records: " + error.message,
+                    true
+                );
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            Could not load records. Please refresh the page.
+                        </td>
+                    </tr>
+                `;
+
+            } finally {
+                isLoading = false;
+            }
+        }
+
+
+        // ----------------------------------------------------------
+        // Load Flocks
+        // ----------------------------------------------------------
+// ----------------------------------------------------------
+// Load Active Flocks Only
+// ----------------------------------------------------------
+
+async function loadFlocks() {
+
+try {
+
+    const result = await apiRequest("/api/flocks");
+
+    const flocks = Array.isArray(result.data)
+        ? result.data
+        : [];
+
+    // Filter active flocks only.
+    const activeFlocks = flocks.filter(flock =>
+        String(flock.status || "").trim().toLowerCase() === "active"
+    );
+
+    // Keep active flock IDs for summary calculations.
+    activeFlockIds = new Set(
+        activeFlocks.map(flock => String(flock.id))
+    );
+
+    const select = document.getElementById("record-flock");
+
+    select.replaceChildren();
+
+    const placeholder = document.createElement("option");
+
+    placeholder.value = "";
+    placeholder.textContent = activeFlocks.length > 0
+        ? "— Select Flock (optional) —"
+        : "— No active flocks available —";
+
+    select.appendChild(placeholder);
+
+    activeFlocks.forEach(flock => {
+
+        const option = document.createElement("option");
+
+        option.value = String(flock.id);
+        option.textContent = flock.name;
+
+        select.appendChild(option);
     });
-</script>
+
+} catch (error) {
+
+    activeFlockIds.clear();
+
+    const select = document.getElementById("record-flock");
+
+    select.replaceChildren();
+
+    const option = document.createElement("option");
+
+    option.value = "";
+    option.textContent = "Unable to load active flocks";
+
+    select.appendChild(option);
+
+    console.error("Could not load active flocks:", error);
+
+    showMessage(
+        "Could not load active flocks: " + error.message,
+        true
+    );
+}
+}
+        // ----------------------------------------------------------
+        // Create a New Record
+        // ----------------------------------------------------------
+
+        form.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const quantityValue =
+                document.getElementById("record-quantity").value;
+
+            const amountValue =
+                document.getElementById("record-amount").value;
+
+            const quantity = quantityValue === ""
+                ? null
+                : Number(quantityValue);
+
+            const unitPrice = amountValue === ""
+                ? null
+                : Number(amountValue);
+
+            const selectedFlockId =
+                document.getElementById("record-flock").value;
+
+            const payload = {
+
+                record_date:
+                    document.getElementById("record-date").value,
+
+                activity:
+                    document.getElementById("record-type").value,
+
+                quantity: quantity,
+
+                unit:
+                    document.getElementById("record-unit").value || null,
+
+                amount_ngn: unitPrice,
+
+                description:
+                    document.getElementById("record-description").value.trim(),
+
+                notes:
+                    document.getElementById("record-notes").value.trim() || null,
+
+                flock_id:
+                    selectedFlockId ? Number(selectedFlockId) : null
+            };
+
+
+            if (
+                !payload.record_date ||
+                !payload.activity ||
+                !payload.description
+            ) {
+                showMessage(
+                    "Please complete all required fields.",
+                    true
+                );
+                return;
+            }
+
+            const submitButton =
+                form.querySelector('button[type="submit"]');
+
+            submitButton.disabled = true;
+
+            try {
+
+                await apiRequest(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+
+                showMessage("Record saved successfully.");
+
+                form.reset();
+
+                document.getElementById("record-date").value =
+                    new Date().toLocaleDateString("en-CA");
+
+                await loadRecords();
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+
+        // ----------------------------------------------------------
+        // Delete a Record
+        // ----------------------------------------------------------
+
+        tableBody.addEventListener("click", async event => {
+
+            const button = event.target.closest(
+                "button[data-action='delete']"
+            );
+
+            if (!button) return;
+
+            const recordId = Number(button.dataset.id);
+
+            const record = records.find(
+                r => Number(r.id) === recordId
+            );
+
+            if (!record) {
+                showMessage(
+                    "Record not found. Please refresh.",
+                    true
+                );
+                return;
+            }
+
+            const confirmed = window.confirm(
+                `Delete the record from ${record.record_date} (${record.activity})?`
+            );
+
+            if (!confirmed) return;
+
+            button.disabled = true;
+
+            try {
+
+                await apiRequest(`${API_URL}/${recordId}`, {
+                    method: "DELETE"
+                });
+
+                showMessage("Record deleted successfully.");
+
+                await loadRecords();
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+
+                button.disabled = false;
+            }
+        });
+
+
+        // ----------------------------------------------------------
+        // Search and Filter
+        // ----------------------------------------------------------
+
+        searchInput.addEventListener("input", renderRecords);
+        filterType.addEventListener("change", renderRecords);
+
+
+        // ----------------------------------------------------------
+        // Export CSV
+        // ----------------------------------------------------------
+
+        exportButton.addEventListener("click", () => {
+
+            if (records.length === 0) {
+                alert("There are no records to export.");
+                return;
+            }
+
+            const headers = [
+                "Date",
+                "Activity",
+                "Flock ID",
+                "Quantity",
+                "Unit",
+                "Amount (NGN)",
+                "Description",
+                "Notes"
+            ];
+
+            const escapeCSV = value =>
+                '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+            const rows = records.map(r => [
+                r.record_date,
+                r.activity,
+                r.flock_id ?? "",
+                r.quantity,
+                r.unit ?? "",
+                r.amount_ngn,
+                r.description,
+                r.notes ?? ""
+            ]);
+
+            const csvContent = [headers, ...rows]
+                .map(row => row.map(escapeCSV).join(","))
+                .join("\r\n");
+
+            const blob = new Blob(
+                ["\uFEFF" + csvContent],
+                { type: "text/csv;charset=utf-8;" }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "layercare-farm-records.csv";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(url);
+        });
+
+
+        // ----------------------------------------------------------
+        // Initial Load
+        // ----------------------------------------------------------
+
+        await loadFlocks();
+        await loadRecords();
+
+    });
+    </script>
 
 </body>
 </html>

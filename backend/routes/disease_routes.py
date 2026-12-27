@@ -311,13 +311,15 @@ def create_assessment():
     try:
         with get_db_connection() as connection:
 
-            # Verify flock ownership.
+            # Verify flock ownership and ensure it is active.
             if flock_id is not None:
                 flock = connection.execute(
                     """
                     SELECT id
                     FROM flocks
-                    WHERE id = ? AND user_id = ?
+                    WHERE id = ?
+                      AND user_id = ?
+                      AND LOWER(TRIM(status)) = 'active'
                     """,
                     (flock_id, user_id)
                 ).fetchone()
@@ -328,11 +330,10 @@ def create_assessment():
                     return jsonify({
                         "status": "error",
                         "message": (
-                            "The selected flock does not exist "
-                            "or does not belong to your account."
+                            "The selected flock is unavailable. "
+                            "Please select an active flock."
                         )
                     }), 400
-
             cursor = connection.execute(
                 """
                 INSERT INTO disease_assessments (

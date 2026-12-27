@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,466 +9,712 @@
 
     <title>Assessment Results | LayerCare</title>
 
-    <!-- Shared LayerCare stylesheet -->
+    <!-- Shared LayerCare stylesheets -->
     <link rel="stylesheet" href="../css/style.css">
-
-    <!-- Assessment result page stylesheet -->
     <link rel="stylesheet" href="../css/assessment-result.css">
     <link rel="icon" type="image/png" href="../assets/LayerCare_logo.png">
 </head>
 
-<body>
+<body class="farmer-dashboard-page">
 
     <!-- =====================================================
-         NAVIGATION
+         FARMER LAYOUT
     ====================================================== -->
 
-    <header class="navbar">
+    <div class="farmer-layout" id="farmer-layout">
 
-        <a href="../index.html" class="logo">
-            <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-            <span>LayerCare</span>
-        </a>
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
 
-        <nav class="nav-links" aria-label="Main navigation">
+        <aside class="farmer-sidebar" id="farmer-sidebar">
 
-            <a href="../index.html">Home</a>
+            <div class="farmer-sidebar-brand">
 
-            <a href="dashboard.html">Dashboard</a>
+                <a href="../index.html" class="farmer-brand">
 
-            <a href="disease-detection.html" class="active">
-                Disease Detection
-            </a>
+                    <img src="../assets/LayerCare_logo.png"
+                         alt="LayerCare Logo">
 
-            <a href="flock-management.html">Flocks</a>
+                    <span>LayerCare</span>
 
-            <a href="farm-records.html">Farm Records</a>
+                </a>
 
-            <a href="vaccination.html">Vaccination</a>
+                <button type="button"
+                        class="farmer-sidebar-close"
+                        id="farmer-sidebar-close"
+                        aria-label="Close navigation menu">
 
-            <a href="reports.html">Reports</a>
+                    &times;
 
-        </nav>
-
-    </header>
-
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-
-    <main class="dashboard-container result-page">
-
-        <!-- Page heading -->
-
-        <section class="result-welcome">
-
-            <div>
-
-                <span class="section-label">
-                    FLOCK HEALTH
-                </span>
-
-                <h1>Assessment Results</h1>
-
-                <p>
-                    Review the outcome and evidence collected
-                    during your poultry disease assessment.
-                </p>
+                </button>
 
             </div>
 
-            <a href="dashboard.html"
-               class="button button-secondary">
 
-                ← Back to Dashboard
+            <div class="farmer-sidebar-label">
+                FARM MANAGEMENT
+            </div>
 
-            </a>
 
-        </section>
+            <nav class="farmer-navigation"
+                 aria-label="Farmer navigation">
 
+                <a href="dashboard.html"
+                   class="farmer-nav-link">
 
-        <!-- =================================================
-             LOADING STATE
-        ================================================== -->
+                    <span class="farmer-nav-icon">⌂</span>
+                    <span>Dashboard</span>
 
-        <div id="result-loading"
-             class="result-message"
-             role="status">
+                </a>
 
-            <span class="loading-spinner"
-                  aria-hidden="true"></span>
 
-            <span>
-                Loading assessment results...
-            </span>
+                <a href="disease-detection.html"
+                   class="farmer-nav-link active"
+                   aria-current="page">
 
-        </div>
+                    <span class="farmer-nav-icon">✚</span>
+                    <span>Disease Detection</span>
 
+                </a>
 
-        <!-- =================================================
-             ERROR STATE
-        ================================================== -->
 
-        <section id="result-error"
-                 class="result-message result-error"
-                 role="alert"
-                 hidden>
+                <a href="flock-management.html"
+                   class="farmer-nav-link">
 
-            <h2>Unable to load this assessment</h2>
+                    <span class="farmer-nav-icon">🐔</span>
+                    <span>Flocks</span>
 
-            <p id="result-error-text">
-                The assessment could not be found.
-            </p>
+                </a>
 
-            <a href="disease-detection.html"
-               class="button button-primary">
 
-                Start a New Assessment
+                <a href="farm-records.html"
+                   class="farmer-nav-link">
 
-            </a>
+                    <span class="farmer-nav-icon">▤</span>
+                    <span>Farm Records</span>
 
-        </section>
+                </a>
 
 
-        <!-- =================================================
-             ASSESSMENT RESULT CONTENT
-        ================================================== -->
+                <a href="vaccination.html"
+                   class="farmer-nav-link">
 
-        <div id="result-content" hidden>
+                    <span class="farmer-nav-icon">💉</span>
+                    <span>Vaccination</span>
 
+                </a>
 
-            <!-- =============================================
-                 PRIMARY DISEASE RESULT
-            ============================================== -->
 
-            <section id="primary-result-card"
-                     class="primary-result-card">
+                <div class="farmer-nav-divider"></div>
 
-                <div class="result-card-top">
 
-                    <span class="result-eyebrow">
-                        PRIMARY ASSESSMENT RESULT
-                    </span>
+                <a href="reports.html"
+                   class="farmer-nav-link">
 
-                    <span id="result-status"
-                          class="status-badge status-warning">
+                    <span class="farmer-nav-icon">▥</span>
+                    <span>Reports</span>
 
-                        Under Review
+                </a>
 
-                    </span>
 
-                </div>
+                <a href="settings.html"
+                   class="farmer-nav-link">
 
+                    <span class="farmer-nav-icon">⚙</span>
+                    <span>Me / Settings</span>
 
-                <div class="primary-result-body">
+                </a>
 
-                    <div id="result-symbol"
-                         class="result-symbol"
-                         aria-hidden="true">
+            </nav>
 
-                        !
 
-                    </div>
+            <!-- Sidebar footer -->
 
+            <div class="farmer-sidebar-footer">
 
-                    <div>
-
-                        <h2 id="primary-disease">
-                            Assessment Pending
-                        </h2>
-
-                        <p id="primary-explanation"
-                           class="primary-explanation">
-
-                            Your assessment result will appear here.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <p id="result-caveat"
-                   class="result-caveat">
-
-                    This is a decision-support result, not a
-                    confirmed veterinary diagnosis.
-
-                </p>
-
-            </section>
-
-
-            <!-- =============================================
-                 FLOCK STATISTICS
-            ============================================== -->
-
-            <section class="result-stat-grid"
-                     aria-label="Flock information">
-
-
-                <article class="result-stat">
-
-                    <span>Total Birds</span>
-
-                    <strong id="total-birds">
-                        —
-                    </strong>
-
-                </article>
-
-
-                <article class="result-stat">
-
-                    <span>Affected Birds</span>
-
-                    <strong id="affected-birds">
-                        —
-                    </strong>
-
-                </article>
-
-
-                <article class="result-stat">
-
-                    <span>Deaths Reported</span>
-
-                    <strong id="dead-birds">
-                        —
-                    </strong>
-
-                </article>
-
-
-                <article class="result-stat">
-
-                    <span>Assessment ID</span>
-
-                    <strong id="assessment-id">
-                        —
-                    </strong>
-
-                </article>
-
-                <article class="result-stat">
-                    <span>Assessment Date</span>
-                    <strong id="assessment-date">—</strong>
-                </article>
-
-
-            </section>
-
-
-            <!-- =============================================
-                 EVIDENCE CONSIDERED
-            ============================================== -->
-
-            <section class="dashboard-panel result-panel">
-
-                <div class="panel-heading">
-
-                    <div>
-
-                        <h2>Evidence Considered</h2>
-
-                        <p>
-                            Information used by LayerCare
-                            to support its assessment.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div id="evidence-list" class="evidence-list"></div>
-
-
-                <p class="result-footnote">
-
-                    AI image predictions are supporting signals only.
-                    A model prediction does not establish that a bird
-                    has a disease, and a healthy-looking image does
-                    not rule disease out.
-
-                </p>
-
-            </section>
-
-
-            <!-- =============================================
-                 RECOMMENDED ACTIONS
-            ============================================== -->
-
-            <section class="dashboard-panel result-panel">
-
-                <div class="panel-heading">
-
-                    <div>
-
-                        <h2>Recommended Next Steps</h2>
-
-                        <p>
-                            Practical actions to consider while
-                            seeking appropriate veterinary advice.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <ul id="recommendations"
-                    class="recommendation-list">
-
-                    <li>
-                        Observe affected birds closely and
-                        record any changes.
-                    </li>
-
-                    <li>
-                        Provide clean drinking water and
-                        maintain clean housing.
-                    </li>
-
-                    <li>
-                        Limit the movement of birds, people
-                        and equipment between flocks.
-                    </li>
-
-                    <li>
-                        Contact a qualified poultry veterinarian
-                        for examination and any required testing.
-                    </li>
-
-                </ul>
-
-            </section>
-
-
-            <!-- =============================================
-                 VETERINARY DISCLAIMER
-            ============================================== -->
-
-            <section class="veterinary-notice">
-
-                <div class="notice-icon"
-                     aria-hidden="true">
-
-                    !
-
-                </div>
-
+                <img src="../assets/LayerCare_logo.png"
+                     alt="LayerCare"
+                     class="farmer-sidebar-footer-logo">
 
                 <div>
+                    <strong>LayerCare</strong>
+                    <span>Farm Management</span>
+                </div>
 
-                    <h2>Important Veterinary Notice</h2>
+            </div>
+
+        </aside>
+
+
+        <!-- Sidebar overlay -->
+
+        <div class="farmer-sidebar-overlay"
+             id="farmer-sidebar-overlay"></div>
+
+
+        <!-- =================================================
+             MAIN AREA
+        ================================================== -->
+
+        <div class="farmer-main-area">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="farmer-topbar">
+
+                <div class="farmer-topbar-left">
+
+                    <button type="button"
+                            class="farmer-menu-button"
+                            id="farmer-menu-button"
+                            aria-label="Open navigation menu"
+                            aria-expanded="false"
+                            aria-controls="farmer-sidebar">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </button>
+
+
+                    <div class="farmer-topbar-label">
+
+                        <h2>Assessment Results</h2>
+
+                    </div>
+
+                </div>
+
+
+                <a href="settings.html"
+                   class="farmer-topbar-profile">
+
+                    <span class="farmer-profile-icon">👤</span>
+                    <span>My Account</span>
+
+                </a>
+
+            </header>
+
+
+            <!-- =================================================
+                 MAIN CONTENT
+            ================================================== -->
+
+            <main class="dashboard-container result-page">
+
+                <!-- Page heading -->
+
+                <section class="result-welcome">
+
+                    <div>
+
+                        <span class="section-label">
+                            FLOCK HEALTH
+                        </span>
+
+                        <h1>Assessment Results</h1>
+
+                        <p>
+                            Review the outcome and evidence collected
+                            during your poultry disease assessment.
+                        </p>
+
+                    </div>
+
+                    <a href="dashboard.html"
+                       class="button button-secondary">
+
+                        ← Back to Dashboard
+
+                    </a>
+
+                </section>
+
+
+                <!-- =================================================
+                     LOADING STATE
+                ================================================== -->
+
+                <div id="result-loading"
+                     class="result-message"
+                     role="status">
+
+                    <span class="loading-spinner"
+                          aria-hidden="true"></span>
+
+                    <span>
+                        Loading assessment results...
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     ERROR STATE
+                ================================================== -->
+
+                <section id="result-error"
+                         class="result-message result-error"
+                         role="alert"
+                         hidden>
+
+                    <h2>Unable to load this assessment</h2>
+
+                    <p id="result-error-text">
+                        The assessment could not be found.
+                    </p>
+
+                    <a href="disease-detection.html"
+                       class="button button-primary">
+
+                        Start a New Assessment
+
+                    </a>
+
+                </section>
+
+
+                <!-- =================================================
+                     ASSESSMENT RESULT CONTENT
+                ================================================== -->
+
+                <div id="result-content" hidden>
+
+
+                    <!-- =============================================
+                         PRIMARY DISEASE RESULT
+                    ============================================== -->
+
+                    <section id="primary-result-card"
+                             class="primary-result-card">
+
+                        <div class="result-card-top">
+
+                            <span class="result-eyebrow">
+                                PRIMARY ASSESSMENT RESULT
+                            </span>
+
+                            <span id="result-status"
+                                  class="status-badge status-warning">
+
+                                Under Review
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="primary-result-body">
+
+                            <div id="result-symbol"
+                                 class="result-symbol"
+                                 aria-hidden="true">
+
+                                !
+
+                            </div>
+
+
+                            <div>
+
+                                <h2 id="primary-disease">
+                                    Assessment Pending
+                                </h2>
+
+                                <p id="primary-explanation"
+                                   class="primary-explanation">
+
+                                    Your assessment result will appear here.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <p id="result-caveat"
+                           class="result-caveat">
+
+                            This is a decision-support result, not a
+                            confirmed veterinary diagnosis.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- =============================================
+                         FLOCK STATISTICS
+                    ============================================== -->
+
+                    <section class="result-stat-grid"
+                             aria-label="Flock information">
+
+
+                        <article class="result-stat">
+
+                            <span>Total Birds</span>
+
+                            <strong id="total-birds">
+                                —
+                            </strong>
+
+                        </article>
+
+
+                        <article class="result-stat">
+
+                            <span>Affected Birds</span>
+
+                            <strong id="affected-birds">
+                                —
+                            </strong>
+
+                        </article>
+
+
+                        <article class="result-stat">
+
+                            <span>Deaths Reported</span>
+
+                            <strong id="dead-birds">
+                                —
+                            </strong>
+
+                        </article>
+
+
+                        <article class="result-stat">
+
+                            <span>Assessment ID</span>
+
+                            <strong id="assessment-id">
+                                —
+                            </strong>
+
+                        </article>
+
+                        <article class="result-stat">
+                            <span>Assessment Date</span>
+                            <strong id="assessment-date">—</strong>
+                        </article>
+
+
+                    </section>
+
+
+                    <!-- =============================================
+                         EVIDENCE CONSIDERED
+                    ============================================== -->
+
+                    <section class="dashboard-panel result-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Evidence Considered</h2>
+
+                                <p>
+                                    Information used by LayerCare
+                                    to support its assessment.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div id="evidence-list"
+                             class="evidence-list"></div>
+
+
+                        <p class="result-footnote">
+
+                            AI image predictions are supporting signals only.
+                            A model prediction does not establish that a bird
+                            has a disease, and a healthy-looking image does
+                            not rule disease out.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- =============================================
+                         RECOMMENDED ACTIONS
+                    ============================================== -->
+
+                    <section class="dashboard-panel result-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Recommended Next Steps</h2>
+
+                                <p>
+                                    Practical actions to consider while
+                                    seeking appropriate veterinary advice.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <ul id="recommendations"
+                            class="recommendation-list">
+
+                            <li>
+                                Observe affected birds closely and
+                                record any changes.
+                            </li>
+
+                            <li>
+                                Provide clean drinking water and
+                                maintain clean housing.
+                            </li>
+
+                            <li>
+                                Limit the movement of birds, people
+                                and equipment between flocks.
+                            </li>
+
+                            <li>
+                                Contact a qualified poultry veterinarian
+                                for examination and any required testing.
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <!-- =============================================
+                         VETERINARY DISCLAIMER
+                    ============================================== -->
+
+                    <section class="veterinary-notice">
+
+                        <div class="notice-icon"
+                             aria-hidden="true">
+
+                            !
+
+                        </div>
+
+
+                        <div>
+
+                            <h2>Important Veterinary Notice</h2>
+
+                            <p>
+
+                                LayerCare is a decision-support tool,
+                                not a veterinary diagnostic service.
+
+                                If birds are dying suddenly, deaths are
+                                increasing, or severe respiratory or
+                                neurological signs are present, contact
+                                a qualified veterinarian or local
+                                animal-health authority promptly.
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                         PAGE ACTIONS
+                    ============================================== -->
+
+                    <div class="result-actions">
+
+
+                        <a href="disease-detection.html"
+                           class="button button-primary">
+
+                            Start New Assessment
+
+                        </a>
+
+
+                        <a href="dashboard.html"
+                           class="button button-secondary">
+
+                            Back to Dashboard
+
+                        </a>
+
+
+                        <button id="print-result"
+                                type="button"
+                                class="button button-secondary">
+
+                            Print Results
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+            </main>
+
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+
+            <footer class="footer">
+
+                <div class="footer-content">
+
+                    <a href="../index.html"
+                       class="logo footer-logo">
+
+                        <div class="logo">
+                            <img src="../assets/LayerCare_logo.png"
+                                 alt="LC">
+                        </div>
+
+                        <span>LayerCare</span>
+
+                    </a>
+
 
                     <p>
+                        Supporting better layer chicken health
+                        and farm record management.
+                    </p>
 
-                        LayerCare is a decision-support tool,
-                        not a veterinary diagnostic service.
 
-                        If birds are dying suddenly, deaths are
-                        increasing, or severe respiratory or
-                        neurological signs are present, contact
-                        a qualified veterinarian or local
-                        animal-health authority promptly.
+                    <p class="copyright">
+
+                        © <span id="current-year">2026</span>
+                        LayerCare. All rights reserved.
 
                     </p>
 
                 </div>
 
-            </section>
-
-
-            <!-- =============================================
-                 PAGE ACTIONS
-            ============================================== -->
-
-            <div class="result-actions">
-
-
-                <a href="disease-detection.html"
-                   class="button button-primary">
-
-                    Start New Assessment
-
-                </a>
-
-
-                <a href="dashboard.html"
-                   class="button button-secondary">
-
-                    Back to Dashboard
-
-                </a>
-
-
-                <button id="print-result"
-                        type="button"
-                        class="button button-secondary">
-
-                    Print Results
-
-                </button>
-
-
-            </div>
+            </footer>
 
 
         </div>
 
-    </main>
-
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer class="footer">
-
-        <div class="footer-content">
-
-            <a href="../index.html"
-               class="logo footer-logo">
-
-                <div class="logo">
-<img src="../assets/LayerCare_logo.png" alt="LC">
-</div>
-
-                <span>LayerCare</span>
-
-            </a>
-
-
-            <p>
-                Supporting better layer chicken health
-                and farm record management.
-            </p>
-
-
-            <p class="copyright">
-
-                © <span id="current-year">2026</span>
-                LayerCare. All rights reserved.
-
-            </p>
-
-        </div>
-
-    </footer>
+    </div>
 
 
     <!-- =====================================================
          JAVASCRIPT
     ====================================================== -->
 
+    <script src="../js/visitor_tracking.js" defer></script>
     <script src="../js/assessment-result.js" defer></script>
+
+
+    <!-- Sidebar functionality -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const layout = document.getElementById("farmer-layout");
+
+            const menuButton = document.getElementById("farmer-menu-button");
+
+            const closeButton = document.getElementById("farmer-sidebar-close");
+
+            const overlay = document.getElementById("farmer-sidebar-overlay");
+
+            const sidebarLinks = document.querySelectorAll(
+                ".farmer-navigation .farmer-nav-link"
+            );
+
+
+            function openSidebar() {
+
+                layout.classList.add("sidebar-open");
+
+                menuButton.setAttribute("aria-expanded", "true");
+
+                closeButton.focus();
+
+            }
+
+
+            function closeSidebar() {
+
+                layout.classList.remove("sidebar-open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+                menuButton.focus();
+
+            }
+
+
+            menuButton.addEventListener("click", function () {
+
+                openSidebar();
+
+            });
+
+
+            closeButton.addEventListener("click", function () {
+
+                closeSidebar();
+
+            });
+
+
+            overlay.addEventListener("click", function () {
+
+                closeSidebar();
+
+            });
+
+
+            sidebarLinks.forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    layout.classList.remove("sidebar-open");
+
+                    menuButton.setAttribute("aria-expanded", "false");
+
+                });
+
+            });
+
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape" &&
+                    layout.classList.contains("sidebar-open")) {
+
+                    closeSidebar();
+
+                }
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>
