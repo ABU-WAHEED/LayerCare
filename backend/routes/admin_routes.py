@@ -1,3 +1,10 @@
+import os
+import secrets
+
+from werkzeug.security import (
+    check_password_hash,
+    generate_password_hash
+)
 
 from functools import wraps
 
@@ -9,13 +16,12 @@ from flask import (
     g
 )
 
-from werkzeug.security import check_password_hash
-
 from database import get_db_connection
 
 from routes.auth_routes import (
     create_session_record,
-    is_session_valid
+    is_session_valid,
+    is_valid_email
 )
 
 from services.admin_dashboard_service import (
@@ -60,6 +66,143 @@ admin_bp = Blueprint(
     url_prefix="/api/admin"
 )
 
+
+# ============================================================
+# ADMINISTRATOR REGISTRATION
+# ============================================================
+
+@admin_bp.post("/register")
+def register_admin():
+    """
+    Create an administrator account using a private setup key.
+    Multiple administrator accounts are permitted.
+    """
+
+    setup_key = os.environ.get("ADMIN_SETUP_KEY", "")
+
+    if len(setup_key) < 32:
+        return jsonify({
+            "status": "error",
+            "message": "Administrator registration is not currently enabled."
+        }), 503
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "status": "error",
+            "message": "A valid JSON request body is required."
+        }), 400
+
+    submitted_key = request.headers.get("X-Admin-Setup-Token", "")
+
+    if not isinstance(submitted_key, str) or not secrets.compare_digest(
+        submitted_key, setup_key
+    ):
+        return jsonify({
+            "status": "error",
+            "message": "The administrator setup key is invalid."
+        }), 403
+
+    full_name = data.get("full_name")
+    email = data.get("email")
+    password = data.get("password")
+    confirm_password = data.get("confirm_password")
+
+    if not isinstance(full_name, str):
+        return jsonify({
+            "status": "error",
+            "message": "Enter a valid full name."
+        }), 400
+
+    full_name = full_name.strip()
+
+    if not 2 <= len(full_name) <= 100:
+        return jsonify({
+            "status": "error",
+            "message": "Full name must contain between 2 and 100 characters."
+        }), 400
+
+    if not isinstance(email, str):
+        return jsonify({
+            "status": "error",
+            "message": "Enter a valid email address."
+        }), 400
+
+    email = email.strip().lower()
+
+    if len(email) > 254 or not is_valid_email(email):
+        return jsonify({
+            "status": "error",
+            "message": "Enter a valid email address."
+        }), 400
+
+    if not isinstance(password, str) or not 12 <= len(password) <= 128:
+        return jsonify({
+            "status": "error",
+            "message": "Password must contain between 12 and 128 characters."
+        }), 400
+
+    if not isinstance(confirm_password, str) or password != confirm_password:
+        return jsonify({
+            "status": "error",
+            "message": "The passwords do not match."
+        }), 400
+
+    password_hash = generate_password_hash(password)
+
+    try:
+        with get_db_connection() as connection:
+
+            connection.execute("BEGIN IMMEDIATE")
+
+            existing_email = connection.execute(
+                """
+                SELECT id
+                FROM users
+                WHERE LOWER(email) = ?
+                LIMIT 1
+                """,
+                (email,)
+            ).fetchone()
+
+            if existing_email is not None:
+                return jsonify({
+                    "status": "error",
+                    "message": "An account with this email address already exists."
+                }), 409
+
+            cursor = connection.execute(
+                """
+                INSERT INTO users (
+                    full_name,
+                    email,
+                    password_hash,
+                    role
+                )
+                VALUES (?, ?, ?, 'admin')
+                """,
+                (full_name, email, password_hash)
+            )
+
+            admin_id = cursor.lastrowid
+
+        return jsonify({
+            "status": "success",
+            "message": "Administrator account created successfully.",
+            "data": {
+                "id": admin_id,
+                "full_name": full_name,
+                "email": email,
+                "role": "admin"
+            }
+        }), 201
+
+    except Exception:
+        return jsonify({
+            "status": "error",
+            "message": "Unable to create the administrator account."
+        }), 500
 
 # ============================================================
 # ADMIN SESSION VALIDATION

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Registration | LayerCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .admin-register-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-register-container h1 {
+            margin-bottom: 8px;
+            text-align: center;
+            color: #173f70;
+            font-size: 25px;
+        }
+
+        .admin-register-description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .admin-register-form .form-group {
+            margin-bottom: 17px;
+        }
+
+        .admin-register-form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .admin-register-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .admin-register-form input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+        }
+
+        .admin-register-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-register-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .admin-register-message {
+            display: none;
+            margin-top: 17px;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .admin-register-message.success {
+            display: block;
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .admin-register-message.error {
+            display: block;
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .admin-register-warning {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            .admin-register-container {
+                margin: 20px auto;
+                padding: 22px;
+                width: calc(100% - 44px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-register-container">
+
+        <h1>Administrator Registration</h1>
+
+        <p class="admin-register-description">
+            Create a LayerCare administrator account.
+        </p>
+
+        <form id="adminRegisterForm" class="admin-register-form">
+
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    maxlength="254"
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    minlength="12"
+                    maxlength="128"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    required
+                    minlength="12"
+                    maxlength="128"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="setup_key">Administrator Setup Key</label>
+                <input
+                    type="password"
+                    id="setup_key"
+                    name="setup_key"
+                    required
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                type="submit"
+                id="registerButton"
+                class="admin-register-button"
+            >
+                Create Administrator Account
+            </button>
+
+            <div
+                id="registerMessage"
+                class="admin-register-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+        <p class="admin-register-warning">
+            This is an administrator setup page. Registration
+requires an authorized administrator setup key.
+        </p>
+
+    </main>
+<script>
+
+const adminRegisterForm = document.getElementById("adminRegisterForm");
+const registerButton = document.getElementById("registerButton");
+const registerMessage = document.getElementById("registerMessage");
+
+adminRegisterForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    registerMessage.className = "admin-register-message";
+    registerMessage.textContent = "";
+
+    const fullName = document.getElementById("full_name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
+    const setupKey = document.getElementById("setup_key").value;
+
+    if (password !== confirmPassword) {
+        showMessage("The passwords do not match.", "error");
+        return;
+    }
+
+    if (password.length < 12) {
+        showMessage(
+            "Password must contain at least 12 characters.",
+            "error"
+        );
+        return;
+    }
+
+    const registrationData = {
+        full_name: fullName,
+        email: email,
+        password: password,
+        confirm_password: confirmPassword
+    };
+
+    registerButton.disabled = true;
+    registerButton.textContent = "Creating Account...";
+
+    try {
+        const response = await fetch("/api/admin/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Setup-Token": setupKey
+            },
+            credentials: "same-origin",
+            body: JSON.stringify(registrationData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Administrator registration failed."
+            );
+        }
+
+        showMessage(
+            "Administrator account created successfully. " +
+            "You can now use your credentials on the existing admin login page.",
+            "success"
+        );
+
+        adminRegisterForm.reset();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+
+    } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Create Administrator Account";
+    }
+});
+
+function showMessage(message, type) {
+    registerMessage.textContent = message;
+    registerMessage.className = `admin-register-message ${type}`;
+}
+
+</script>
+</body>
+</html>
